@@ -42,3 +42,13 @@ Stickman-Kampfspiel (Mixed Martial Arts) im Neon-Look, iPad quer, 1 Spieler gege
 
 - Upgrades zwischen den Wellen, freischaltbare Stile (z. B. Capoeira, Karate), Herausforderungen
 - 2-Spieler-Modus (gegenüber an einem iPad oder zwei iPads), Feinschliff und Balancing
+
+## Release 4 (geplant)
+
+- Story-Modus „Weg der Neonfaust“: Karte mit 12 Stationen über alle Arenen, kurze Dialogtafeln vor den Bossen, eigene Siegbedingungen je Station (z. B. „nur Würfe“, „überlebe 60 s“, „besiege den Meister ohne Super“)
+- Trainings-Dojo: Bewegungsliste je Stil, Kombo-Aufgaben mit Anzeige der Eingaben, Trainingspuppe mit einstellbarem Verhalten (stehen, blocken, angreifen)
+- Tägliche Herausforderung: jeden Tag dieselbe zufällige Wellenfolge für alle (Seed aus dem Datum), eigener Tagesrekord
+- Kämpfer-Garderobe: Farben, Stirnbänder, Gürtel, Siegerposen und Treffer-Effekte, freigeschaltet durch Erfolge
+- Erfolge (z. B. „100er-Kombo“, „Boss ohne Treffer“, „5 Konter in einer Welle“) mit Übersichtsseite
+- Dynamische Musik per WebAudio: eigener Loop je Arena, wird bei Bossen und hoher Kombo intensiver
+- Bedienung: Linkshänder-Layout, einstellbare Button-Größe und -Transparenz, Schwierigkeitsstufen (Leicht/Normal/Meister)
