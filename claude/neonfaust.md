@@ -28,11 +28,15 @@ Stickman-Kampfspiel (Mixed Martial Arts) im Neon-Look, iPad quer, 1 Spieler gege
 - Items: Heiltee, Chi-Kugel, Feuerhandschuhe, Windsandalen, Eisenhemd
 - Kombo-Zähler, Punkte, Rekord, Titelbild mit Stilwahl, Pause, Game Over, Revanche
 
-## Release 2 (geplant)
+## Release 2 (fertig)
 
-- Mehr Gegnertypen (Schildträger, Speerkämpfer, Bogenschützen), echte Bosse mit eigenen Mustern
-- Waffen zum Aufheben (Bo-Stab, Nunchaku, Schwert), Würfe für alle Stile, Konter-Fenster
-- Arena-Wechsel (Dojo, Bambuswald, Hafen), Hindernisse
+- Gegnertypen: Schildträger (Schild blockt Schläge von vorn, bricht nach 2 Tritten/Spezials/Schwerthieben; Würfe, Super und Angriffe von hinten gehen durch), Speerkämpfer (Reichweite 168), Bogenschützen (halten Abstand, schießen blockbare Pfeile, man kann drüberspringen). Freischaltung ab Welle 2/3/4.
+- Bosse alle 5 Wellen, im Wechsel: Eisenbulle (Sturmangriff quer durch die Arena, danach benommen an der Wand), Schattenfuchs (Teleport hinter den Spieler + Kombo), Donnermönch (Stampfsprung mit Schockwelle oder 3 Energiekugeln). Boss-Leiste im HUD, unter 50 % Leben schneller, nach 5 Treffern am Stück kurz unverwundbar gegen Unterbrechung („Wut!“).
+- Waffen zum Aufheben: Bo-Stab (Reichweite, Rundumschlag), Nunchaku (schnell), Schwert (stark, bricht Schilde); ersetzen die Schlag-Kombo, zerbrechen nach 24/30/18 Treffern.
+- Würfe für alle Stile: Block halten + Schlag direkt am Gegner (nicht bei Bossen).
+- Konter: Block innerhalb von 0,22 s vor dem Treffer betäubt den Angreifer, +15 Super-Leiste.
+- 3 Arenen, Wechsel alle 3 Wellen: Dojo-Dach, Bambuswald, Hafen.
+- Zerbrechliche Vasen/Kisten (ab Welle 2) mit Waffen oder Items.
 
 ## Release 3 (geplant)
 
