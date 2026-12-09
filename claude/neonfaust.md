@@ -38,10 +38,15 @@ Stickman-Kampfspiel (Mixed Martial Arts) im Neon-Look, iPad quer, 1 Spieler gege
 - 3 Arenen, Wechsel alle 3 Wellen: Dojo-Dach, Bambuswald, Hafen.
 - Zerbrechliche Vasen/Kisten (ab Welle 2) mit Waffen oder Items.
 
-## Release 3 (geplant)
+## Release 3 (fertig)
 
-- Upgrades zwischen den Wellen, freischaltbare Stile (z. B. Capoeira, Karate), Herausforderungen
-- 2-Spieler-Modus (gegenüber an einem iPad oder zwei iPads), Feinschliff und Balancing
+- Upgrades nach jeder Welle: 3 Karten zur Wahl (Leben, Schaden, Tempo, Super-Ladung, Abklingzeit, Lebensraub, Kritisch, Item-Glück, Konter-Fenster).
+- Freischaltbare Stile: Karate (Welle 4 erreichen), Capoeira (ersten Boss besiegen). Insgesamt 7 Stile.
+- Herausforderungen pro Welle (z. B. 12er-Kombo, 2 Würfe, 2 Konter, 5 Luft-Treffer, 3 Finisher, 2 Waffentreffer, max. 3 Treffer kassieren) mit Bonus.
+- 2-Spieler-Koop an einem iPad: eigene Buttons links/rechts, eigene Leisten; Wiederbeleben nach der Welle mit 40 % Leben; Gegner ×1,3 stärker/zahlreicher.
+- Flüssigere Bewegung: Beschleunigung statt Sofort-Tempo, Rutschstaub, Landung mit Abfedern, Kampfhaltung mit Atmen, Lauf-Neigung, geglättete Posen und Drehungen.
+- Mehr Kombos: je Stil Finisher nach PPK und PPPK, Doppeltritt (KK), Luftschläge und Sturztritt, Sprung-Abbruch nach Launcher, Jonglieren in der Luft; Kombo-Liste im Pausenmenü.
+- Offen: Gegenüber-Modus / zwei iPads, Balancing auf echtem Gerät.
 
 ## Release 4 (geplant)
 
