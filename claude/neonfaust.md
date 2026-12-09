@@ -48,6 +48,17 @@ Stickman-Kampfspiel (Mixed Martial Arts) im Neon-Look, iPad quer, 1 Spieler gege
 - Mehr Kombos: je Stil Finisher nach PPK und PPPK, Doppeltritt (KK), Luftschläge und Sturztritt, Sprung-Abbruch nach Launcher, Jonglieren in der Luft; Kombo-Liste im Pausenmenü.
 - Offen: Gegenüber-Modus / zwei iPads, Balancing auf echtem Gerät.
 
+## Release 3.5 (fertig)
+
+- 3 neue freischaltbare Champions (insgesamt 10):
+  - Ninjutsu (3 Herausforderungen schaffen): Doppelsprung, Shuriken-Fächer, Rauchschritt-Teleport, Super „Schattenklone“ springt zwischen Gegnern.
+  - Sumo (Welle 8 erreichen): 160 Leben, nur halber Rückstoß, Würfe, Tachi-Ai-Ansturm, Super „Yokozuna-Sturm“ mit Schockwelle.
+  - Wing Chun (25er-Kombo schaffen): Kettenfäuste, Einzoll-Schlag, Spezial „Bong-Sau-Konter“ fängt Angriffe ab und kontert.
+- Neue Kombos für alle Stile: Tritt·Schlag, Tritt·Tritt·Schlag (Finisher), Laufen+Schlag (Sturmangriff), Block+Tritt (Fußfeger).
+- Kombo-Wertungen bei 10/20/30/50/75/100 Treffern mit Punkte- und Super-Bonus.
+- Schwierigkeitsstufen Leicht / Normal / Meister (Gegnerstärke, Leben, Punkte-Multiplikator).
+- Beste Kombo wird gespeichert, „NEU“-Marke für frisch freigeschaltete Champions, kompaktere Champion-Auswahl.
+
 ## Release 4 (geplant)
 
 - Story-Modus „Weg der Neonfaust“: Karte mit 12 Stationen über alle Arenen, kurze Dialogtafeln vor den Bossen, eigene Siegbedingungen je Station (z. B. „nur Würfe“, „überlebe 60 s“, „besiege den Meister ohne Super“)
