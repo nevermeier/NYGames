@@ -128,9 +128,14 @@ Pixel-Art-Run-and-Gun mit zerstörbarem Gelände, iPad quer, 1 Spieler. Idee des
   - Spektra (86): Prismastrahl (durchschlägt bis zu 3 Gegner) · Blendblitz (weißer Blitz, alle Gegner im Bild 2,5 s geblendet, Bosse nehmen Schaden).
 - Zusätzlich: Erfolge-Raster mit 5 Spalten, Erfolg „Voller Kader“ zählt jetzt alle Helden, eigene Effekte für die neuen Kräfte (Schallringe, Wurzeln, Kristallspitzen, Prisma-Strahl, Blendung).
 
+## Release 4.1 (fertig)
+
+- **Fahrzeuge und Bosse in doppelter Pixeldichte**: Jeep, Kampfroboter, Panzer STAHLKOLOSS, Kampfhubschrauber HORNISSE, Bunker-Kanone und Endboss MAMMUTWERK werden einmal je Zustand (Laufbild, Mündungsfeuer, Warnblinken, Trefferblitz, Fahrer) als 2×-Sprite mit Licht-/Schattenkante und dunklem Umriss vorgerendert (`bake`, Zwischenspeicher `bakeCache`, max. 400 Einträge). Neue Details: Scheinwerfer, Rücklicht, Felgen, Kettenglieder, Nieten, Sehschlitze, Fensterreflexe.
+- Der Fahrer sitzt sichtbar im Fahrzeug: sein Kopf wird aus seinem eigenen Figuren-Sprite (mit Gesicht und Farbvariante) übernommen.
+- Hubschrauber-Rotor mit Bewegungsunschärfe, Kanonenrohr mit Umriss und Bändern.
+
 ## Geplant / Ideen
 
-- Fahrzeuge und Bosse ebenfalls auf doppelte Pixeldichte umstellen
 
 - Weitere Fahrzeuge (Boot, steuerbarer Heli)
 - Koop-Kombos (z. B. Gravita + Granit), Online-Rangliste für die Tagesmission ist ohne Server nicht möglich
