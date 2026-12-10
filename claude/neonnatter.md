@@ -97,10 +97,33 @@ Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen. Vor
 - **Schneller größer**: Dicke `rad = 8 + 6,6·ln(1 + m/11)`, je Stufe zusätzlich +3,5 % (`radOf`), Dicke passt sich schneller an (dt·4); Länge `m<600: 50 + 3,8·m`, sonst `2330 + 3,8·(m−600)^0,86`; natürliche Lichtpunkte ×1,25 für alle
 - **Mehr Körperdetails**: Drache mit laufenden Beinen und Krallen (ab 2: ein Paar, ab 4: zwei, ab 7: drei), Mähne am Hals (ab 5, ab 8 golden), Randschuppen (ab 3), helle Bauchwinkel (ab 4), Leuchtkristalle auf dem Rücken (ab 6); Gift: Randschuppen (ab 5), leuchtende Giftdrüsen (ab 3); Sand: Randschuppen (ab 2); Ranke: Moosflecken (ab 4); Techno: leuchtende Kernleitung (ab 5); alle Arten ab Stufe 4: Energiepuls läuft vom Kopf zum Schwanz, schneller je Stufe
 
+## Release 2.0 (fertig): Spezialfähigkeiten + vier neue Arten
+
+- **Spezialfähigkeit je Art** (Tabelle `AB`, Funktion `useAb`): runder Knopf über dem Boost (100 px, Abklingring, pulsiert und klingt, wenn bereit); Tastatur E oder Umschalt. Jede Stufe: +10 % Kraft (Reichweite/Dauer), −3,5 % Abklingzeit; neue Zeile „Spezialkraft“ in der Fähigkeitenkarte
+  - Drache **Feueratem** (9 s, 1,3 s Dauer): Kegel verbrennt fremde Körper zu Futter (Spieler nimmt halben Schaden, nie unter Masse 10)
+  - Gift **Giftwolke** (10 s): Wolke 4,5 s, bremst auf 55 %, saugt Masse ab (60 % an den Verursacher)
+  - Sand **Sandsturm** (8 s, 2,2 s): Tempo ×1,55 ohne Boost-Kosten, Sog ×1,6
+  - Meer **Strudel** (9 s, 2,6 s): zieht Lichtpunkte im Umkreis 320 + 3·r schnell heran
+  - Ranke **Dornenwand** (12 s): Körperspur wird für 4,5 s+ zur tödlichen Hecke (Kills zählen für den Verursacher)
+  - Techno **Laserschnitt** (9 s): Strahl schneidet Gegner ab dem Treffpunkt ab, Rest wird Futter; Kopftreffer erledigt
+  - Frost **Frostnova** (11 s): Eiswelle friert Gegner im Umkreis ein (Tempo 22 %, kaum lenkbar; Spieler nur 0,9 s)
+  - Glut **Lavasprint** (10 s, 1,4 s): Tempo ×1,9, tödliche Lavaspur (3,2 s)
+  - Krabbler **Sprungbiss** (6 s): Satz nach vorn, beißt 16 % Masse am Landepunkt ab
+  - Geist **Phasengang** (12 s, 2,4 s): durch Körper gleiten, Jäger-KI ignoriert dich
+- KI nutzt Fähigkeiten ab Stufe 1 (nicht Dornenwand und Laser); Zustände sichtbar (gefroren eisblau, vergiftet grün, brennt orange)
+- **Neue Arten** (je 10 Stufen, gleiche Schwellen):
+  - **Frost** (Eisdrache, Panzer & Wendigkeit): Frostwurm … Ewigfrostdrache – Eisfacetten, Eiszapfen-Kamm, Kristallflügel, Schneeflocken, Polarlicht
+  - **Glut** (Lavadrache, Turbo): Glutwurm … Weltenbrand – Basaltkörper mit glühenden Lavarissen, Funken, Feuerschweif
+  - **Krabbler** (Tausendfüßler, Wendigkeit & Beute): Larvling … Krabbelkaiser – runde Segmente, Beinpaar je Segment, Fühler, Beißzangen, Leuchtsegmente, Insektenflügel, Schwanzstachel
+  - **Geist** (Phantom, Sog & Wachstum): Irrlicht … Ewiges Phantom – halbdurchsichtig, Schleier, Nebelfetzen, kreisende Seelenlichter, leuchtende Augen
+- Drachen-Arten (Drache, Frost, Glut, `DRG`) teilen Beine, Mähne, Schuppen, Bauchwinkel, Kristalle und Schwanzspitze; neue Flügelstile `crystal` und `bug`
+- Titel: 10 Arten in 5×2-Raster mit Fähigkeit, „NEU“-Schild für noch nicht gespielte Arten (`save.tried`); Startmeldung erklärt die Fähigkeit; Schlangenbuch und Pause beschreiben sie; Kamerawackeln bei Laser, Nova, Biss
+
 ## Release 2 (geplant)
 
 - KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling
-- Power-ups: Magnet, Geist (kurz durch Körper fahren), Schild, Doppelfutter
+- Power-ups: Magnet, Schild, Doppelfutter
+- Balancing der Spezialfähigkeiten nach Spieltest auf dem iPad
 - Skins/Muster zum Freischalten
 
 ## Release 3 (geplant)
