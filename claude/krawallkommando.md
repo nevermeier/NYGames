@@ -7,7 +7,7 @@ Pixel-Art-Run-and-Gun mit zerstörbarem Gelände, iPad quer, 1 Spieler. Idee des
 
 ## Entscheidungen (Rückfragen)
 
-- Spieler: 1 Spieler (Koop später)
+- Spieler: 1 Spieler, seit Release 3 wahlweise 2 Spieler Koop an einem iPad
 - Optik: Pixel-Art
 - Thema: Action-Söldner und Superhelden. Wunsch „Marvel-Helden“, umgesetzt als eigene Helden ohne geschützte Namen oder Kostüme.
 
@@ -34,8 +34,10 @@ Pixel-Art-Run-and-Gun mit zerstörbarem Gelände, iPad quer, 1 Spieler. Idee des
 - Levels prozedural aus Abschnitten: flach, Stufe, Grube, Brücke, Bunker (nur linke Tür, rechte Wand trägt), Turm mit Leiter, Hügel, Fässer, Kisten, Minenfeld, Garage mit Fahrzeug, Geheimkammer (rotes X), Checkpoint, Boss-Arena (40 Kacheln) jeder 3. Einsatz, Ziel.
 - Steuerung: Pointer Events mit Multi-Touch, `pointercancel`/`lostpointercapture` lösen Buttons. Stick links unter dem Daumen (nach oben wischen = springen, auf der Leiter klettern). Rechts FEUER, SPRUNG, SPEZIAL (im Fahrzeug: RAUS). Tastatur: Pfeile/WASD, Leertaste, J/X, K/C, Q, P, Enter.
 - Sound per WebAudio-Synth nach dem ersten Tap.
-- `localStorage` `krawallkommando.v1` (try/catch, fehlende Felder werden aufgefüllt): best, bestLevel, rescued, easy, lead (Start-Held), seen (gezeigte Hinweise), bosses, known (für „NEU“-Markierung).
-- Test-Schnittstelle `window.__kk`: state, L, level, boss, player, squad, enemies, vehicles, start(l), hero(id), warp(x), fire(on), spec(), jump(), move(d).
+- `localStorage` `krawallkommando.v1` (try/catch, fehlende Felder werden aufgefüllt): best, bestLevel, rescued, easy, lead/lead2 (Start-Held P1/P2), coop, seen (gezeigte Hinweise), bosses, known (für „NEU“-Markierung), camp (Sterne je Kampagnen-Einsatz 0–12), daily {date,best,done}, dailyLast, dailyStreak, dailyDone, ach (Erfolge), hk (Abschüsse je Held), skin (gewählte Farbe je Held), kills, road.
+- Mehrspieler-Aufbau (seit R3): `players[]` statt eines Spielers; jeder Spieler hat eigenes Eingabe-Objekt (`inps[k]`), Touch-Zustand (`tch[k]`), Steuer-Layout (`ctrls[k]`) und eigenen Trupp (`P.squad`, `squad[0]` = aktiver Held). Gegner zielen per `targetOf(e)` auf den nächsten Spieler; Treffer über `playerAt`/`playerOverlap`. Geteilte Kamera folgt der Mitte, `leash()` hält beide Spieler im Bild.
+- Modi: `mode` = endless / camp / daily, `startRun(mode,k)` baut Spieler und Trupps, `startLevel()` wendet Tagesmodifikator (`MOD`, `G` ist dafür `let`) und Kulisse an. Die Tagesmission erzeugt ihr Level mit festem Seed (`withSeed` ersetzt `Math.random` nur während `genLevel`).
+- Test-Schnittstelle `window.__kk`: state, L, level, boss, player, players, squad, enemies, vehicles, mode, campK, save, start(l,coop), camp(k,coop), daily(coop), hero(id,k), warp(x,k), fire(on,k), spec(k), jump(k), move(d,k), toMap(), toAch(), toTitle().
 
 ## Release 1 (fertig)
 
@@ -95,9 +97,26 @@ Pixel-Art-Run-and-Gun mit zerstörbarem Gelände, iPad quer, 1 Spieler. Idee des
   - Titel mit 14er-Heldenraster: antippen = Start-Held, „NEU“-Markierung, Info-Box
 - **Extras:** Hinweise beim ersten Auftauchen von Gegnern, Fahrzeugen und Bossen; Abschussserien-Meldungen; Zeitlupe bei Bosssieg.
 
-## Release 3 (geplant)
+## Release 3 (fertig)
 
-- 2-Spieler-Koop an einem iPad
-- Kampagnen-Karte mit Gebieten (Dschungel, Wüste, Schneebasis, Stadt) und Endboss
-- Tagesmission mit Seed aus dem Datum, Helden-Erfolge mit Farbvarianten
-- Ideen: weitere Fahrzeuge (Boot, Heli zum Fliegen), Helden-Kombos im Koop, Gefangenen-Rettung unter Zeitdruck
+- **2-Spieler-Koop an einem iPad** (Titel: Knopf „1 SPIELER / 2 SPIELER (KOOP)“):
+  - Linke Bildschirmhälfte steuert Spieler 1 (gelb), rechte Spieler 2 (blau): je eigener Stick und eigene FEUER/SPRUNG/SPEZIAL-Knöpfe (80 % Größe).
+  - Jeder hat einen eigenen Trupp (3 Helden, max. 6) und eine eigene Heldenkarte (P1 links, P2 rechts gespiegelt). Startheld je Spieler im Titel wählbar („WAHL FÜR P1/P2“).
+  - Wer keine Helden mehr hat, ist „RAUS“. Der nächste befreite Gefangene holt ihn zurück; neue Helden landen beim Partner. Game Over erst, wenn beide raus sind.
+  - Geteilte Kamera mit Leine, Gegner greifen den nächsten Spieler an, Bosse haben im Koop 40 % mehr Leben.
+  - Tastatur Koop: P1 WASD, Leertaste, F, G, Q · P2 Pfeile, L, K, O.
+- **Kampagnen-Karte** (Titel: KAMPAGNE): 4 Gebiete mit je 3 Einsätzen (3. = Boss) plus Endkampf.
+  - Dschungel, Wüste, Schneebasis (neu: Schnee auf dem Boden, Tannen, Schneefall), Stadt (neu: Skyline mit Fenstern, Asphalt) und die Festung bei Nacht.
+  - Bis zu 3 Sterne je Einsatz: geschafft · alle Gefangenen befreit · kein Held verloren. Einsätze werden der Reihe nach freigeschaltet und sind wiederholbar.
+  - Endboss MAMMUTWERK (210 TP, 15 000 Punkte): wandelnde Festung mit Granatsalven, Raketen, MG im Nahbereich und Stampfwelle (springt hoch, dann laufen Explosionen über den Boden – drüberspringen). Ab 50 % ruft er Nachschub.
+- **Tagesmission** (Titel: TAGESMISSION): jeden Tag dasselbe Level aus dem Datums-Seed (Einsatzstärke 3–7, Kulisse zufällig), fester Trupp aus allen 14 Helden (auch gesperrte zum Ausprobieren) und ein Tagesmodifikator: Mondschwerkraft, Großkaliber, Schnellfeuer oder Hundestaffel. Tagesrekord und Tagesserie (Tage in Folge geschafft) werden gespeichert.
+- **Erfolge & Heldenfarben** (Titel: ERFOLGE): 14 Erfolge mit Meldung beim Freischalten (z. B. Bossjäger, Unverwundbar, Waffenbrüder, Kriegsende, Pflichtbewusst). Abschüsse werden pro Held gezählt: ab 50 die Farbe „Nacht“, ab 200 „Gold“; im Erfolge-Bildschirm Held antippen = Farbe wechseln.
+- **Siegerpose**: Helden reißen beim Heli-Abflug den Arm hoch; die Auswertung zeigt die aktiven Helden jubelnd.
+- **Neuer Titel**: Heldenraster, drei Modus-Knöpfe mit Fortschritt (Sterne, Rekord, Tagesmodifikator) und eine Optionszeile (Spielerzahl, Schwierigkeit, Erfolge).
+- **Behoben**: Stirbt man im Bosskampf, landet der nächste Held am Arena-Eingang statt am Checkpoint (vorher sperrte die Kamera die Arena und der Held war unsichtbar). Alte Meldungen werden beim Einsatzstart geleert.
+
+## Geplant / Ideen
+
+- Weitere Fahrzeuge (Boot, steuerbarer Heli)
+- Koop-Kombos (z. B. Gravita + Granit), Online-Rangliste für die Tagesmission ist ohne Server nicht möglich
+- Gefangenen-Rettung unter Zeitdruck, Geheimlevel in der Kampagne
