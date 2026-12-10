@@ -104,6 +104,23 @@ Stickman-Kampfspiel (Mixed Martial Arts) im Neon-Look, iPad quer, 1 Spieler gege
   - **Krav Maga**: Knie, Ellbogen, Takedown, Spezial „Abwehr-Gegenschlag“ (unverwundbar + Knie-Serie, bricht Schilde). Freischalten: insgesamt 10 Konter (`rec.parT`).
 - Champion-Auswahl mit 8 Spalten (16 Champions), lange Namen etwas kleiner.
 
+## Release 3.9 (fertig): Kombos aller Champions überarbeitet
+
+- **Posen-Folgen in Kombos** (`seq`): Mehrfach-Treffer wechseln pro Treffer die Technik statt eine Pose zu halten, mit weichem Übergang (Nachschwingen → Ausholen → Treffer). Einzel-Posen-Serien holen bei jedem Treffer neu aus. Trefferzone, Funken und Schweif folgen der aktuellen Technik.
+- **8 neue Posen:** Rückhand (`bfist`), Drehferse (`heel`), Seitwärtstritt (`sidek`), Flugtritt (`flyk`), Ellbogen von oben (`elbowD`), Tigerklaue (`tiger`), Kranich (`crane`), Schulterramme (`shoulder`).
+- **Änderungen je Champion** (Tabelle `RW`):
+  - Kung Fu: „Fünf Tiere“ (Tiger, Kranich, Handfläche, Handkante, Steigtritt), „Drehender Doppeltritt“, Kranichschnabel in Kranichhaltung, Phönix-Wirbel mit Drehferse.
+  - Boxen: Eins-Zwei-Knockout als Jab-Cross-Haken, Haken-Hagel mit 8 Treffern aus allen Schlägen.
+  - Muay Thai: Ellbogen-Regen von der Seite und von oben, Rundtritt-Sense als Low-Kick + hoher Rundtritt, Clinch-Knie endet mit Ellbogen, „Acht Waffen“ nutzt wirklich Faust, Ellbogen, Knie und Schienbein.
+  - Taekwondo: Dreifach-Tritt (Front, hoch, Drehferse), neuer „Yop-Chagi“ (Seitwärtstritt), Tornado-Tritt mit Flugtritt und Axt-Tritt.
+  - Judo: neuer Wurf „Uchi-Mata“ (Tritt · Tritt), Fegetritt heißt „De-Ashi-Barai“, stärkere Kreis- und O-Soto-Würfe.
+  - Karate: „Ura-Ken“ (Rückhand, bricht Schilde), Yoko-Geri-Kette mit Seitwärtstritt und Drehferse, Tausend Fäuste mit 12 Treffern.
+  - Capoeira: „Queixada“ (Drehtritt mit Ausweichen), Martelo-Kette mit Drehferse.
+  - Ninjutsu: Schattenschnitt aus Handkante, Klaue und Ellbogen, Sichelwirbel mit Drehferse, stärkerer Fallender Mond.
+  - Sumo: Ansturm und Kopfstoß als Schulterramme, Hundert Hände mit Abschluss-Ramme.
+  - Wing Chun: Tan-Da als Abwehr + Faust, Biu-Jee als Fingerstoß, Kettenfaust endet mit Handfläche, Super endet mit Stopptritt.
+  - Kenjutsu, Fechten, Langschwert, Bōjutsu, Kali, Krav Maga: Finisher und Supers wechseln die Hieb-/Stich-/Schlagrichtung pro Treffer.
+
 ## Release 4 (geplant)
 
 - Story-Modus „Weg der Neonfaust“: Karte mit 12 Stationen über alle Arenen, kurze Dialogtafeln vor den Bossen, eigene Siegbedingungen je Station (z. B. „nur Würfe“, „überlebe 60 s“, „besiege den Meister ohne Super“)

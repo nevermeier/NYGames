@@ -282,7 +282,15 @@ const P={
  thrust:{l:22,fa:[92,90],ba:[-50,-80],fl:[44,20],bl:[-42,-14]},
  lunge:{l:34,fa:[94,92],ba:[-84,-110],fl:[72,34],bl:[-70,-22]},
  sheath:{l:22,fa:[24,118],ba:[30,112],fl:[44,30],bl:[-40,-26]},
- hurtL:{l:20,fa:[50,100],ba:[-20,10],fl:[50,-24],bl:[-10,-14]}
+ hurtL:{l:20,fa:[50,100],ba:[-20,10],fl:[50,-24],bl:[-10,-14]},
+ bfist:{l:2,fa:[106,70],ba:[24,140],fl:[24,8],bl:[-26,-10]},
+ heel:{l:-36,fa:[24,120],ba:[-44,20],fl:[98,92],bl:[-2,0]},
+ sidek:{l:-42,fa:[16,96],ba:[64,140],fl:[94,90],bl:[6,-4]},
+ flyk:{l:-12,fa:[64,160],ba:[-30,40],fl:[98,92],bl:[34,-84]},
+ elbowD:{l:28,fa:[152,-118],ba:[20,120],fl:[32,12],bl:[-30,-14]},
+ tiger:{l:20,fa:[104,58],ba:[74,58],fl:[38,14],bl:[-36,-16]},
+ crane:{l:-6,fa:[146,118],ba:[-64,-118],fl:[58,-92],bl:[-2,0]},
+ shoulder:{l:36,fa:[28,64],ba:[10,40],fl:[52,22],bl:[-52,-12]}
 };
 /* Kampfhaltungen je Stil: [Haltung, 2. Haltung (Wiegen), Tempo, Hüpfhöhe] */
 const STN={kf:[{l:8,fa:[82,100],ba:[22,150],fl:[30,10],bl:[-30,-14]},null,3.6,0],
@@ -300,7 +308,10 @@ const STN={kf:[{l:8,fa:[82,100],ba:[22,150],fl:[30,10],bl:[-30,-14]},null,3.6,0]
  km:[{l:12,fa:[52,160],ba:[42,156],fl:[22,8],bl:[-26,-10]},null,7,3]};
 const tipOf=p=>p.fl[0]>60?'ff':p.ba[0]>p.fa[0]?'bh':'fh';
 const M=(kind,pose,dmg,o={})=>{const m=Object.assign({kind,pose,dmg,dur:.3,a:.09,b:.17,r:84,kb:220,up:0,hits:1,tip:tipOf(P[pose])},o);if(m.can==null)m.can=kind==='P'||kind==='K'||!!m.jc;
- const q=P[pose];if(!m.zone)m.zone=/sweep|lkick|low/.test(pose)?'l':m.tip==='ff'?(q.fl[0]>=105?'h':q.fl[0]>=72?'b':'l'):((m.tip==='fh'?q.fa[0]:q.ba[0])>=84?'h':'b');return m;};
+ if(!m.zone)m.zone=zoneOf(pose);return m;};
+function zoneOf(k){const q=P[k],tp=tipOf(q);return /sweep|lkick|low/.test(k)?'l':tp==='ff'?(q.fl[0]>=105?'h':q.fl[0]>=72?'b':'l'):((tp==='fh'?q.fa[0]:q.ba[0])>=84?'h':'b');}
+/* Pose des aktuellen Treffers bei Mehrfach-Treffern: seq-Liste oder alt-Wechsel */
+const hitPose=(m,i)=>m.seq?m.seq[i%m.seq.length]:m.alt&&i%2?m.alt:m.pose;
 
 /* ---------- Kampfstile ---------- */
 const ST=[
@@ -467,6 +478,26 @@ const ST=[
  S:M('S','knee',7,{n:'Abwehr-Gegenschlag',pre:'block',inv:.3,hits:3,dur:.74,a:.3,b:.64,r:80,dash:160,kb:60,fk:560,fu:380,brk:1,cd:2.8}),
  U:M('U','jab',6,{n:'Überlebensinstinkt',alt:'knee',hits:10,dur:1.3,a:.1,b:1.16,r:92,dash:120,kb:50,fk:820,fu:420})}
 ];
+/* Release 3.9: Kombo-Überarbeitung aller Champions (seq = Posen-Folge je Treffer) */
+const RW={
+ kf:{K2:{n:'Drehender Doppeltritt',seq:['hkick','heel']},F2:{n:'Fünf Tiere',seq:['tiger','crane','palm','chop','upk'],hits:5,dmg:7,dur:.82,b:.66,fu:380},KP:{pose:'crane',n:'Kranichschnabel',up:200},F3:{n:'Phönix-Wirbel',seq:['spin','heel','upk']},U:{n:'Drachenwelle'}},
+ bx:{F2:{seq:['jab','cross','hook']},U:{seq:['jab','cross','hook','upper','hook','cross'],hits:8,dmg:6}},
+ mt:{F2:{n:'Ellbogen-Regen',seq:['elbow','elbowD','elbow']},KP:{n:'Dreh-Ellbogen',pose:'elbowD',up:60},S:{seq:['knee','knee','elbowD']},
+     F3:{n:'Rundtritt-Sense',seq:['lkick','rkick'],hits:2,dmg:12,dur:.68,a:.14,b:.42,kb:120,fk:800,fu:280},U:{seq:['jab','elbow','knee','rkick','elbowD','knee','cross','rkick']}},
+ tk:{F2:{n:'Dreifach-Tritt',seq:['fkick','hkick','heel']},KP:{n:'Yop-Chagi',pose:'sidek',r:126,kb:470},F3:{seq:['spin','hkick','heel','spin']},U:{seq:['spin','flyk','spin','hkick','heel','axe']}},
+ jd:{K2:{n:'Uchi-Mata',pose:'grab',grab:1,land:17,dur:.56,a:.13,b:.23,r:76},F2:{n:'Kreiswurf',land:28},K:{n:'De-Ashi-Barai'},F3:{n:'O-Soto-Gari',land:16}},
+ ka:{K2:{n:'Mawashi-Geri'},F3:{n:'Yoko-Geri-Kette',pose:'sidek',seq:['sidek','heel']},KP:{n:'Ura-Ken',pose:'bfist',brk:1,up:60},U:{seq:['jab','cross','bfist','chop','fkick','cross'],hits:12,dmg:6}},
+ ca:{F2:{n:'Martelo-Kette',seq:['hkick','heel','rkick']},KP:{n:'Queixada',pose:'heel',spin:1,inv:.18,kb:440,r:114},F3:{seq:['spin','upk','spin']},U:{seq:['spin','upk','spin','heel']}},
+ nj:{K2:{seq:['spin','heel']},F2:{n:'Schattenschnitt',seq:['chop','tiger','chop','elbowD']},F3:{n:'Fallender Mond',dmg:16}},
+ su:{S:{pose:'shoulder'},F2:{n:'Hundert Hände',seq:['palm','palm','cross','palm','shoulder']},F1:{n:'Kopfstoß',pose:'shoulder',up:740},U:{seq:['palm','shoulder','palm','palm','cross','shoulder']}},
+ wc:{KP:{n:'Tan-Da',seq:['bong','chain']},F1:{n:'Biu-Jee',pose:'tiger'},F2:{seq:['chain','chain','chain','palm']},U:{seq:['chain','chain','chain','palm','chain','fkick']}},
+ kj:{F2:{seq:['cutD','cutU','hcut','cutD']},U:{seq:['hcut','cutD','cutU','thrust','hcut','cutD']}},
+ fe:{F2:{seq:['thrust','lunge','thrust','lunge','lunge']},U:{seq:['thrust','lunge','cutU','thrust']}},
+ ls:{F2:{seq:['hcut','cutD','cutU']},U:{seq:['spin','cutD','hcut']}},
+ bj:{F2:{seq:['hcut','cutD','thrust','cutU']},U:{seq:['spin','thrust','spin','cutU']}},
+ kl:{F2:{seq:['cutD','cutU','hcut','thrust']},F3:{seq:['spin','cutD','spin','cutU']},U:{seq:['cutD','cutU','hcut','thrust']}},
+ km:{F2:{n:'Handballen-Kette',seq:['palm','elbow','knee','elbowD']},U:{seq:['jab','cross','elbow','knee','elbowD','knee']}}};
+for(const s of ST){const r=RW[s.id];if(!r)continue;for(const k in r){const m=s[k],o=r[k];if(!m)continue;Object.assign(m,o);if(o.pose){m.tip=tipOf(P[m.pose]);m.zone=zoneOf(m.pose);}if(m.alt&&m.seq)delete m.alt;}}
 const FX={kf:'ring',bx:'burst',mt:'burst',tk:'wind',jd:'quake',ka:'ring',ca:'wind',nj:'smoke',su:'quake',wc:'burst',kj:'slash',fe:'ring',ls:'slash',bj:'wind',kl:'slash',km:'burst'};
 for(const s of ST){s.fx=FX[s.id]||'burst';const k=STN[s.id];if(k){s.stance=k[0];s.stance2=k[1];s.bob=[k[2],k[3]];}else if(s.blade){s.stance=P.kamae;s.bob=[3.4,0];}}
 for(const s of ST)s.R=M('P',s.blade?'thrust':s.P[1].pose,12,{n:s.blade?'Sturmstich':'Sturmangriff',wp:s.blade?1:0,dur:.44,a:.1,b:.26,r:s.blade?140:94,dash:460,kb:520,up:180});
@@ -635,7 +666,7 @@ function upAtk(f,dt){
    if((m.aoe?Math.abs(dx):dx)<reach&&(m.aoe||dx>-26)&&Math.abs(t.y-f.y)<130*Math.max(f.sc,t.sc)){
     f.hs.add(t);
     const crit=f.pl&&Math.random()<.1*UP('crit');
-    const o={zone:m.zone,fin:last&&'FSU'.includes(m.kind),dmg:m.dmg*f.pw*fm*(crit?2:1),kb:last&&m.fk?m.fk:m.kb,up:last&&m.fu!=null?m.fu:m.up,dir:m.aoe?(Math.sign(t.x-f.x)||f.f):f.f,land:m.land,ub:m.grab,nm:m.kind==='U',wp:m.wp,brk:m.brk,crit};
+    const o={zone:m.hits>1?zoneOf(hitPose(m,seg)):m.zone,fin:last&&'FSU'.includes(m.kind),dmg:m.dmg*f.pw*fm*(crit?2:1),kb:last&&m.fk?m.fk:m.kb,up:last&&m.fu!=null?m.fu:m.up,dir:m.aoe?(Math.sign(t.x-f.x)||f.f):f.f,land:m.land,ub:m.grab,nm:m.kind==='U',wp:m.wp,brk:m.brk,crit};
     const r=hit(t,f,o);
     if(r===1&&m.grab)throwT(f,t);
     if(r&&m.dive){f.vy=-640;f.vx=-f.f*120;end(f);return;}
@@ -1039,7 +1070,11 @@ function poseAtk(f){
  const m=f.mv,t=f.t,base=f.y<GY-2?P.jump:P.idle;let p1=P[m.pose];
  if(m.slam)return p1;
  if(f.thrown)p1=P.throwP;
- if(m.alt&&t>=m.a&&t<=m.b&&f.seg%2)p1=P[m.alt];
+ if(m.hits>1&&t>=m.a&&t<=m.b&&!m.slam){const sl=(m.b-m.a)/m.hits,i=Math.min(m.hits-1,Math.floor((t-m.a)/sl)),k=(t-m.a-i*sl)/sl,ck=hitPose(m,i),cur=P[ck];f.cp=ck;
+  if(f.thrown)return P.throwP;
+  const pk=i?hitPose(m,i-1):null;if(pk&&pk!==ck)return k<.4?lpu(fol(P[pk]),cur,back(k/.4)):cur;
+  return k<.35?lpu(coil(cur),cur,back(k/.35)):cur;}
+ f.cp=m.pose;
  if(t<m.a){const k=t/m.a;if(m.pre)return k<.7?lp(base,P[m.pre],eio(k/.7)):lpu(P[m.pre],p1,back((k-.7)/.3));
   if(m.a>=.1){const c=coil(p1);return k<.45?lp(base,c,eio(k/.45)):lpu(c,p1,back((k-.45)/.55));}return lpu(base,p1,back(k));}
  if(t<=m.b||m.dive){if(m.dive||m.hits>1)return p1;const k=(t-m.a)/Math.max(.01,m.b-m.a);return lpu(p1,{l:p1.l+4,fa:[p1.fa[0]+6,p1.fa[1]+4],ba:p1.ba,fl:p1.fl,bl:p1.bl},Math.sin(k*Math.PI)*.6);}
@@ -1119,7 +1154,7 @@ function drawF(f){
  else if(f.rb&&f.rb.length)f.rb.splice(0,2);
  if(f.rb&&f.rb.length>1){const rb=f.rb,col=f.st.blade?f.c:IT[f.wpn?f.wpn.t:'sword'].c;g.globalAlpha=.32;g.fillStyle=col;g.beginPath();g.moveTo(rb[0][0],rb[0][1]);for(const q of rb)g.lineTo(q[0],q[1]);for(let i=rb.length-1;i>=0;i--)g.lineTo(rb[i][2],rb[i][3]);g.closePath();g.fill();
   g.globalAlpha=.85;g.strokeStyle='#ffffff';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(rb[0][0],rb[0][1]);for(const q of rb)g.lineTo(q[0],q[1]);g.stroke();g.globalAlpha=1;}
- if(f.state==='atk'&&f.t>=m.a&&f.t<=m.b&&!tilted&&!m.slam&&!sm){const tp=pts[m.alt&&f.seg%2?tipOf(P[m.alt]):m.tip];f.tr.push([f.x+tp[0],f.y+tp[1]]);if(f.tr.length>8)f.tr.shift();}
+ if(f.state==='atk'&&f.t>=m.a&&f.t<=m.b&&!tilted&&!m.slam&&!sm){const tp=pts[f.cp?tipOf(P[f.cp]):m.tip];f.tr.push([f.x+tp[0],f.y+tp[1]]);if(f.tr.length>8)f.tr.shift();}
  else if(f.tr.length)f.tr.shift();
  if(f.tr.length>1){const tc=f.st.blade?f.c:f.pl&&m&&m.wp?IT[f.wpn?f.wpn.t:'sword'].c:f.c;g.lineCap='round';for(let i=1;i<f.tr.length;i++){const q=i/f.tr.length;g.globalAlpha=q*.55;g.strokeStyle=tc;g.lineWidth=14*q*s;g.beginPath();g.moveTo(f.tr[i-1][0],f.tr[i-1][1]);g.lineTo(f.tr[i][0],f.tr[i][1]);g.stroke();}g.globalAlpha=1;}
  if(tilted)return;
