@@ -72,6 +72,23 @@ Stickman-Kampfspiel (Mixed Martial Arts) im Neon-Look, iPad quer, 1 Spieler gege
   - Waffe ×3, Waffe·Waffe·Tritt (Klingenwirbel / Stab-Heber / Nunchaku-Sturm), Waffe in der Luft (Fallschnitt).
 - Größere Oberfläche: größere Leisten, Schrift und Buttons; Button-Feld mit 7 Tasten.
 
+## Release 3.7 (fertig): Klingen-Champions und flüssigere Animationen
+
+- 3 Klingen-Champions, die nur mit dem Schwert kämpfen (13 Champions insgesamt). Schlag/Tritt heißen bei ihnen Hieb, Schnitt, Stich oder Stoß. Aufgehobene Waffen schärfen die Klinge (+30 Super-Leiste).
+  - Kenjutsu (Katana, sofort spielbar): Kesagiri, Tsubame-Gaeshi, Kirikaeshi, Spezial „Iai-Blitzschnitt“ (Ziehschnitt mit Ausweichen), Super „Mondklinge“ mit Klingenwelle.
+  - Fechten (Rapier, 40 Gegner insgesamt besiegen): längste Reichweite, Stich-Serien, Ausfall, Flèche, Spezial „Parade-Riposte“, Super „Hundert Stiche“.
+  - Langschwert (2 Bosse besiegen): Zornhau, Zwerchhau, Schielhau, Krumphau-Wirbel, Spezial „Scheitelhau“ mit Schockwelle, Super „Sturm der Klingen“.
+  - Eigene Kampfhaltung (Kamae) im Stand und beim Laufen; Katana, Rapier und Langschwert sind unterschiedlich gezeichnet.
+- Flüssigere Animationen (aus der Recherche: kurze Ausholbewegung, längeres Nachschwingen, Wischeffekte, Treffer-Freeze):
+  - Ausholbewegung vor langsameren Angriffen, leichtes Überschwingen beim Treffen, weiches Zurückfedern.
+  - Klingen-Wischspur (gefüllter Bogen) bei allen Waffenhieben.
+  - Squash & Stretch bei Treffern, Landungen und Angriffsbeginn.
+  - Nachbilder bei schnellen Dashes und Teleports.
+  - Kamera-Zoom-Stoß bei Finishern und Superattacken.
+  - Zwei Treffer-Reaktionen (nach hinten geschleudert / nach vorn gekrümmt).
+- Champion-Auswahl jetzt 7 Karten breit, Werte im Infokasten; „Kämpfen“ steht über der Kombo-Liste.
+- Recherche-Quellen: [Kenjutsu](https://en.wikipedia.com/wiki/Kenjutsu), [Iaido](https://fightingarts.com/iaido/), [Melee-Animation](https://www.slynyrd.com/blog/2018/9/8/pixelblog-9-melee-attacks), [Juicy Attacks](https://www.gdquest.com/library/juicy_attack), [12 Animationsprinzipien in Spielen](https://www.gamedeveloper.com/production/the-12-principles-of-animation-in-video-games).
+
 ## Release 4 (geplant)
 
 - Story-Modus „Weg der Neonfaust“: Karte mit 12 Stationen über alle Arenen, kurze Dialogtafeln vor den Bossen, eigene Siegbedingungen je Station (z. B. „nur Würfe“, „überlebe 60 s“, „besiege den Meister ohne Super“)
