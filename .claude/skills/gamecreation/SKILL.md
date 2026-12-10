@@ -10,12 +10,22 @@ Input: 1–2 Zeilen Spielidee (z. B. „Snake für 2 Spieler gegenüber“). Out
 ## 1. Idee verstehen und kurz nachfragen
 
 - Idee in einem Satz zurückspiegeln: Genre, Ziel, Kernmechanik.
-- Höchstens 3 Rückfragen in EINEM AskUserQuestion-Aufruf, nur wenn sie das Spiel wirklich verändern:
-  - Spieler: allein / 2 Spieler gegenüber an einem iPad / jeder auf eigenem iPad im selben WLAN
-  - Optik: Pixel-Art, flach-bunt, Neon …
-  - MVP-Umfang: was muss im ersten Release drin sein?
+- Rückfragen, bis genug feststeht, um ein sauberes, gutes Spiel zu bauen. Prüfe selbst, welche dieser Punkte die Idee schon beantwortet, und frage nur die offenen, bauentscheidenden:
+  1. Spielziel und Kernmechanik
+  2. Spieler und Modus: allein gegen KI / 2 Spieler gegenüber an einem iPad / jeder auf eigenem iPad (online)
+  3. Touch-Steuerung (Joystick + Tasten, Tippen/Wischen, Ziehen)
+  4. Optik und Stimmung (Pixel-Art, flach-bunt, Neon, Comic …)
+  5. Fortschritt: Level, Wellen, Kampagne oder endlos
+  6. Rundenlänge
+  7. Schwierigkeit und KI
+  8. Belohnungen und Freischaltbares
+  9. Sound und Musik
+  10. MVP-Umfang: was muss ins erste Release?
+- Wie viele Fragen nötig sind, entscheidest du selbst: so viele wie nötig, so wenige wie möglich (bei einer knappen Idee meist 5–10). Bündeln, je AskUserQuestion-Aufruf bis zu 4 Fragen; mehrere Runden sind ok, auch wenn sich aus Antworten Neues ergibt.
+- Erst bauen, wenn die Punkte 1–5 und 10 geklärt oder bewusst per Standard entschieden sind. Die getroffenen Entscheidungen oben im Plan als kurze Spielkonzept-Liste festhalten.
 - Keine Antwort oder unbeaufsichtigt: Standard nehmen (2 Spieler gegenüber an einem iPad, Querformat, Pixel-Art) und oben im Plan nennen.
 - Die Rückfragen können parallel zur Recherche (Schritt 2) laufen.
+- Kommt die Idee aus der Spielebibliothek mit „Schon geklärt (aus der Spielebibliothek)“: diese Antworten übernehmen, nicht erneut fragen; nur noch offene, bauentscheidende Punkte fragen.
 
 ## 2. Recherche zu ähnlichen Spielen (Pflicht)
 
@@ -69,8 +79,13 @@ Vor dem Plan im Internet nach ähnlichen Spielen suchen, damit das Ergebnis so g
 ## 7. Veröffentlichen und festhalten
 
 - Mit `publish_files` als Artifact veröffentlichen (Titel = Spielname, Icon z. B. „game“). Spätere Releases: dasselbe Artifact neu veröffentlichen.
+- In die Spielebibliothek eintragen: im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen (`id` = Ordnername, `t`, `d`, `g`, `p`, `u` = ID aus dem Artifact-Link, `up` = jetzt (ISO, UTC), `v` = "1.0", `n` = 1, `log` = [{v:"1.0", at: wie up, t: "Erstes Release: …"}], `art` = passendes oder neues Cover-Motiv in `MOT`, `c` = 4 Farben aus dem Spiel, `repo:1`, `f` = 3–6 kurze Punkte „schon eingebaut“, `i` = 3–5 Ideen für das nächste Release) und die Bibliothek mit `edit_version` neu veröffentlichen (Slug in `claude/bibliothek.md`).
+- Live-Bibliothek nur gezielt ändern: Live-Stand lesen und die neue Zeile mit `edit_version` in `GAMES` einfügen – nie die ganze Seite aus dem Repo veröffentlichen.
 - Projekt-Doc `claude/<spielname>.md` schreiben/aktualisieren: Artifact-Link, Entscheidungen aus den Rückfragen, Recherche-Erkenntnisse mit Quellen, Technik, Release 1 (fertig), Release 2/3 (geplant).
 
 ## 8. Abschluss
+
+- Arbeits-Branch pushen, Pull Request gegen den Standard-Branch erstellen und mergen (squash); bei Konflikt den Standard-Branch hereinmergen, beide Änderungen behalten, erneut mergen.
+
 
 Kurz: was spielbar ist, wie man startet (z. B. „iPad quer halten, jeder nimmt eine Seite“), und als nächster Schritt das Angebot, Release 2 zu bauen.

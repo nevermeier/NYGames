@@ -1,0 +1,90 @@
+# NY Games Bibliothek
+
+Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öffnet das Spiel-Artifact über seinen festen Link (`https://claude.ai/artifact/<id>` ohne Versionsangabe) – damit startet immer die neueste veröffentlichte Version.
+
+- Artifact: https://claude.ai/artifact/Lzuxjr17RRcYHdE2N22HLu
+- Quelle: `games/bibliothek/index.html`
+
+## Funktionen (Release 1)
+
+- Hero-Kachel „Weiterspielen“ (zuletzt gespielt) bzw. „Neu in der Bibliothek“, darunter Leiste mit weiteren zuletzt gespielten Spielen
+- Raster aus illustrierten SVG-Covern (je Spiel eigenes Motiv und Farben), Suche, Filter (Favoriten, Arcade, Kampf, Duell, Rennen, Strategie, 2 Spieler), Sortierung (neu, zuletzt gespielt, A–Z)
+- Favoriten (Herz) und „zuletzt gespielt“ in `localStorage` (`nygames.lib.v1`), nur auf dem jeweiligen Gerät
+- „Neu“-Marke für Spiele, die in den letzten 3 Tagen aktualisiert wurden (Feld `up`)
+
+## Release 2 (fertig): Spiele verbessern und neue anlegen
+
+- Stift-Button auf jedem Cover → Dialog „<Spiel> verbessern“, Button „Neues Spiel“ oben rechts und als gestrichelte Kachel am Ende des Rasters → Dialog „Neues Spiel anlegen“.
+- 3 Schritte: Wunsch/Idee eingeben (mit Vorschlags-Chips, Entwurf wird gemerkt) → bis zu 3 Rückfragen mit Antwort-Chips oder eigener Antwort → fertiger Auftrag mit „Kopieren“ und „Claude Code öffnen“.
+- Rückfragen erzeugt Claude über die Artifact-Fähigkeit `sample` (schnelles Modell, Einwilligung beim ersten Mal). Ohne sie erscheinen feste Standard-Rückfragen.
+- Der Auftrag beginnt mit `/feature <Spiel>` bzw. `/gamecreation <Idee>`, enthält Artifact-Link, Quellpfad (oder Hinweis „Noch nicht im Repo“), die geklärten Antworten und den Schritt, die Bibliothek nachzuziehen. Beide Skills übernehmen diese Antworten, ohne erneut zu fragen.
+
+## Release 3 (fertig): Direktstart in Claude Code
+
+- Im letzten Schritt des Dialogs startet „Jetzt starten“ den Auftrag direkt, ohne Kopieren.
+- Technik: geplante Aufgabe „NYGames: Auftrag aus der Spielebibliothek“ (`trig_0118cWGpvnJREXDMi9aPpNs3`, ohne Zeitplan, nur auf Abruf). Sie startet pro Aufruf eine neue Sitzung in der Umgebung „NYGames“ mit dem Repo. Die Seite ruft über die Fähigkeit `mcp` den Connector „Claude Code Remote“ mit dem Werkzeug `fire_trigger` auf und hängt den Auftrag als Nachricht an.
+- Die Sitzung ruft den Skill `feature` bzw. `gamecreation` auf, stellt Rückfragen in der Sitzung (der Nutzer antwortet in Claude Code), veröffentlicht das Spiel, zieht die Bibliothek nach, committet und legt einen Pull Request an. Am Ende kommt eine Push-Mitteilung.
+- „Deine Aufträge an Claude Code“ unter der Hero-Kachel listet die Aufträge der letzten 7 Tage (`localStorage` `nygames.lib.jobs.v1`).
+- Ohne Connector bzw. außerhalb von claude.ai zeigt die Seite einen Hinweis. „Kopieren“ bleibt als Ausweg.
+- Bekannte Grenze: An die geplante Aufgabe lassen sich in dieser Organisation keine Connectoren hängen. Die Sitzung veröffentlicht deshalb mit dem eingebauten Artifact-Werkzeug. Klappt das nicht, steht es in der Zusammenfassung und im Pull Request.
+- Wer den Prompt der Aufgabe ändern will: `update_trigger` mit der ID oben. Wird die Aufgabe neu angelegt, die ID in `TRIGGER` in `games/bibliothek/index.html` anpassen.
+
+## Release 4 (fertig): Info-Blase und passende Vorschläge
+
+- Jedes Cover hat drei Knöpfe; ganz links ⓘ öffnet eine Info-Blase „Schon eingebaut“ (Feld `f`, 3–6 Punkte) mit Button „Verbessern“.
+- Im Dialog „Verbessern“: aufklappbare Liste „Schon eingebaut“, darunter „Vorschläge passend zu <Spiel>“ aus dem Feld `i` (meist die geplanten Releases aus dem Projekt-Doc). Dazu holt die Seite über `sample` 3 weitere Ideen von Claude, die auf den vorhandenen Features aufbauen (mit ✦ markiert). Allgemeine Chips bleiben darunter.
+- Die Feature-Liste geht in die Rückfragen an Claude und in den Auftrag ein („Schon eingebaut (laut Bibliothek)“).
+- Quellen für `f`: Projekt-Docs (Neonfaust, Neonnatter), `claude:search`-Beschreibungen und Menütexte der Artifacts (Stand 10.12.2026). Schlängel-Duell ist nur geteilt, Details unbekannt.
+
+## Release 4.1 (fertig): Dark Mode
+
+- Standard ist dunkel. Der Mond-Knopf im Kopf schaltet Dunkel → Hell → Wie das System; die Wahl wird gespeichert (`localStorage` `nygames.lib.theme`).
+- Das Theme wird schon im `<head>` gesetzt (kein Aufblitzen) und gegen das `data-theme` des Viewers gehalten; bei „Wie das System“ gilt wieder die Vorgabe des Viewers bzw. des Geräts.
+- Farben in Blau: dunkel Nachtblau (Grund #0a1222, Karten #142039, Linien #2a3a5a), hell kühles Blaugrau (#eef2f8). Akzent bleibt Koralle #ff6b4a, Text darauf #0b1630. Schatten über `--shadow` je Theme, `theme-color` passend.
+
+## Release 5 (fertig): Versionen, Update-Verlauf, PR + Merge
+
+- Katalog-Felder je Spiel: `v` (Version), `n` (Anzahl Updates), `up` (letztes Update, ISO/UTC), `log` (letzte Updates `{v, at, t}`, neuestes zuerst). `at` (nur Datum) entfällt.
+- Karten zeigen „v3.9 · heute 03:12“ (Ortszeit), die Hero-Kachel ebenso. Sortierung „Neueste zuerst“ nach `up`.
+- Info-Blase: Version groß, Anzahl Updates, „zuletzt TT.MM.JJJJ, HH:MM Uhr“, die letzten 3 Updates mit Version, Text, Datum und Uhrzeit, darunter „Schon eingebaut“.
+- Neuer Abschnitt „Letzte Updates“ auf der Startseite: die 10 neuesten Updates aller Spiele als Leiste.
+- Quellen der Startdaten: Git-Verlauf für Neonfaust (9 Updates, v3.9), Neonnatter (6, v1.8) und Krawallkommando (2, v2.0); `updated_at` der Artifacts für alle anderen (v1.0, 1 erfasstes Update – frühere Änderungen sind nicht bekannt).
+- Neues Spiel aufgenommen: Krawallkommando (Pixel-Run-and-Gun, eigenes Cover-Motiv `boom`).
+- Verbessern startet je Auftrag eine **neue Claude-Code-Sitzung** (Button „Claude-Code-Sitzung starten“). Die geplante Aufgabe verlangt jetzt: Version hochzählen, `log` fortschreiben, Pull Request erstellen **und mergen** (squash); bei Konflikt Standard-Branch hereinmergen und erneut versuchen.
+
+### 5.1 Fix: Sitzungsstart
+- Die geplante Aufgabe behandelt den `<routine-fire-payload>` jetzt ausdrücklich als Auftrag. Vorher beendete die Sitzung ihren ersten Zug mit „kein Auftrag angekommen“ (Push-Mitteilung) und arbeitete erst danach weiter.
+- Sitzungslink: Die Antwort von `fire_trigger` liefert `cse_…`; die Bibliothek baut daraus `https://claude.ai/code/session_…`.
+- Start-Hinweis nennt den Sitzungstitel „⚡ NYGames: Auftrag aus der Spielebibliothek“ und warnt vor Doppelstarts.
+
+### 5.2 Auftrags-Dashboard
+- Statt der einfachen Auftragsliste: drei Spalten **Läuft gerade / Noch offen / Schon erledigt** mit Zählern.
+- **Läuft:** gestartete Aufträge, Laufzeit, Fortschrittsbalken (Gestartet → In Arbeit → Veröffentlicht → PR & Merge), Link zur Sitzung.
+- **Offen:** gespeicherte Entwürfe (Weiter → Dialog) und Aufträge ohne Abschluss nach 3 Std. oder mit fehlgeschlagenem Lauf.
+- **Erledigt:** Aufträge, deren Spiel in `GAMES` ein `up` nach dem Startzeitpunkt hat (neue Version + log-Text), dazu bis zu 3 weitere Updates der letzten 48 Std.
+- Status kommt aus `localStorage` (Aufträge mit `sid`, `skill`, `known`), dem letzten Lauf der geplanten Aufgabe (`list_triggers`, alle 60 s solange etwas läuft) und der Bibliotheksversion. Fehlt die Sitzungs-ID, wird sie über die Startzeit (±3 Min) dem letzten Lauf zugeordnet.
+- Capability: `mcp` Claude Code Remote mit `fire_trigger` und `list_triggers`.
+- Sitzungen ändern die Live-Bibliothek nur noch zeilenweise (edit_version), weil sich parallele Sitzungen sonst gegenseitig überschreiben.
+
+### 5.3 Rückfragen adaptiv
+- Claude entscheidet selbst anhand des Wunsches, wie viele Rückfragen nötig sind (2–10), und nennt den Grund („Claude hält N Rückfragen für nötig: …“).
+- Button „Weitere Rückfragen“: Claude prüft die Antworten und stellt Folgefragen (0–6 je Runde, insgesamt max. 16) oder meldet „Alles geklärt ✓“.
+- Der Auftrag an Claude Code fordert ebenfalls, selbst zu prüfen, was offen ist, und so viele Rückfragen wie nötig zu stellen.
+- Sync: Kampfkreis (neu, Motiv `versus`) und Strich-Legion v2.0 aus der Live-Bibliothek übernommen.
+
+### 5.4 Rückfragen für neue Spiele
+- „Neues Spiel“: Claude prüft eine Checkliste mit 10 Punkten (Ziel, Spieler, Steuerung, Optik, Fortschritt, Rundenlänge, Schwierigkeit, Belohnungen, Sound, Umfang erstes Release) und fragt die offenen Punkte, meist 5–12 Fragen. In Folgerunden kommen bis zu 8 Fragen dazu, insgesamt höchstens 20.
+- Standardfragen ohne Claude: 8 statt 3.
+- Skill `gamecreation`: dieselbe Checkliste, beliebig viele gebündelte Runden; gebaut wird erst, wenn Ziel, Spieler, Steuerung, Optik, Fortschritt und MVP-Umfang feststehen.
+
+## Neues Spiel aufnehmen
+
+Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
+`repo` (1, wenn die Quelle unter `games/<id>/` liegt), `f` (schon eingebaut), `i` (Ideen), `id, t (Titel), d (Kurzbeschreibung), g (Genre), p (Spieler), u (Artifact-ID aus dem Link), up, v, n, log (siehe Release 5), art (Cover-Motiv aus MOT oder neues), c ([Verlauf oben, unten, Motiv, Akzent])`
+Danach dieselbe Bibliothek neu veröffentlichen (Slug `a1f3aaf5-ce05-4bc9-9ca8-0c2143ab4ada`).
+
+## Ideen für später
+
+- Status der Aufträge live anzeigen (läuft / fertig / Pull Request), z. B. über `list_triggers` → `last_run`
+- Spiele-Liste automatisch aus dem Repo/den Artifacts erzeugen (z. B. Skript, das `claude/*.md` ausliest)
+- Eigene Cover-Screenshots je Spiel als Thumbnail-Dateien

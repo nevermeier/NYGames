@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1222">
+<script>
+/* Darstellung: dunkel (Standard), hell oder wie das System. Wird vor dem ersten Zeichnen gesetzt, damit nichts aufblitzt. */
+window.THEME=(function(){
+  const R=document.documentElement,K='nygames.lib.theme';
+  let choice='dark',viewer=R.getAttribute('data-theme');
+  try{choice=localStorage.getItem(K)||'dark'}catch(e){}
+  const apply=()=>{const t=choice=='auto'?viewer:choice;
+    if(t)R.setAttribute('data-theme',t);else R.removeAttribute('data-theme');
+    const dark=t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0a1222':'#eef2f8';};
+  new MutationObserver(()=>{const cur=R.getAttribute('data-theme');
+    if(choice=='auto')viewer=cur;else if(cur!==choice){viewer=cur;apply()}}).observe(R,{attributes:true,attributeFilter:['data-theme']});
+  apply();
+  return{get:()=>choice,set:c=>{choice=c;try{localStorage.setItem(K,c)}catch(e){}apply()}};
+})();
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NY Games Bibliothek</title>
+<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele. Jedes Spiel erscheint als illustrierte Cover-Kachel, ein Tipp öffnet sofort die neueste Version. Mit Suche, Filtern nach Genre und Spielerzahl, Favoriten und Weiterspielen-Leiste, gestaltet wie der Startbildschirm einer modernen Spielkonsole, standardmäßig dunkel mit Umschalter für hell oder System. Zeigt die letzten Updates mit Version, Datum und Uhrzeit. Eine Info-Blase zeigt, was jedes Spiel schon kann. Über Verbessern (mit passenden Vorschlägen) und Neues Spiel beschreibt man einen Wunsch, beantwortet Rückfragen und startet damit direkt eine Claude-Code-Sitzung, die das Spiel umbaut.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: der Startbildschirm einer eigenen Spielkonsole – ruhig, satt, Lust aufs Spielen
+   IDEA: ein Regal voller Spiel-Cover, das große vorne ist das, was man zuletzt gespielt hat
+   PICTURE: Hero-Cover des zuletzt gespielten Spiels, darunter illustrierte Cover-Kacheln
+   COLOUR and TYPE: tiefes Nachtblau #0b1630, Koralle #ff6b4a als Akzent, jedes Cover in eigenen Farben; Unbounded + Manrope
+   LAYOUT: Kopf mit Suche, Hero, Filterchips, Raster aus Covern (4/3/2 Spalten) */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef2f8,#0a1222);--bg2:light-dark(#e1e8f2,#1a2740);--card:light-dark(#fff,#142039);
+  --ink:light-dark(#0f1a30,#eef3fb);--mute:light-dark(#5a6680,#a7b4cc);--line:light-dark(#d3dbe8,#2a3a5a);
+  --shadow:light-dark(rgba(20,40,80,.25),rgba(0,0,0,.6));
+  --acc:#ff6b4a;--acc2:light-dark(#d9482a,#ff8a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,.ttl{font-family:Unbounded,Manrope,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+header{display:flex;align-items:center;gap:16px;padding:22px 0 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto}
+.logo svg{width:44px;height:44px;flex:none}
+.logo h1{font-size:22px}
+.logo small{display:block;color:var(--mute);font-size:13px;font-weight:700}
+.search{position:relative;flex:1 1 260px;max-width:380px}
+.search input{width:100%;height:48px;border-radius:24px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  font:600 16px Manrope,system-ui,sans-serif;padding:0 18px 0 46px;outline:none}
+.search input:focus-visible{border-color:var(--acc)}
+.search svg{position:absolute;left:16px;top:14px;width:20px;height:20px;color:var(--mute)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--card);
+  box-shadow:0 20px 50px -24px var(--shadow);text-decoration:none;min-height:340px}
+.hero .art{position:relative;min-height:260px}
+.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.kick{font-size:13px;font-weight:800;color:var(--acc2)}
+.hero h2{font-size:clamp(32px,4.4vw,52px)}
+.hero p{margin:0;color:var(--mute);max-width:46ch}
+.play{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;height:52px;padding:0 26px;border-radius:26px;background:var(--acc);color:#0b1630;
+  font-weight:800;font-size:17px;margin-top:6px;transition:transform .15s}
+.play svg{width:18px;height:18px}
+.hero:hover .play,.hero:active .play{transform:scale(1.04)}
+
+/* Weiterspielen */
+.recent{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 6px;margin-top:18px;scrollbar-width:none}
+.recent::-webkit-scrollbar{display:none}
+.mini{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:30px;background:var(--card);
+  border:1.5px solid var(--line);text-decoration:none;font-weight:800;font-size:15px;min-height:52px}
+.mini svg{width:40px;height:40px;border-radius:50%;flex:none}
+
+/* Filter */
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:34px 0 18px}
+.bar h2{font-size:26px;margin-right:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);
+  font:700 15px Manrope,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select.chip{appearance:none;-webkit-appearance:none;padding-right:34px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center}
+
+/* Raster */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-bottom:20px}
+.card{position:relative;border-radius:22px;background:var(--card);box-shadow:0 10px 28px -18px var(--shadow);
+  transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(0,0,0,.6)}
+.card:active{transform:scale(.98)}
+.card a.cov{display:block;position:relative;aspect-ratio:4/3;text-decoration:none;overflow:hidden;border-radius:22px 22px 0 0}
+.card.tipon{z-index:6}
+.card a.cov svg{position:absolute;inset:0;width:100%;height:100%}
+.card a.cov::after{content:"";position:absolute;inset:0}
+.card .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .ttl{font-size:17px;font-weight:600;line-height:1.15;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.card .ttl a{text-decoration:none}
+.card .ttl a::after{content:"";position:absolute;inset:0;z-index:1}
+.card p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--bg2);color:var(--mute);white-space:nowrap}
+.tag.new{background:var(--acc);color:#0b1630}
+.fav{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(8,16,36,.45);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fav svg{width:22px;height:22px}
+.fav[aria-pressed=true]{color:var(--acc)}
+.fav[aria-pressed=true] path{fill:currentColor}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mute);font-weight:700}
+.empty button{margin-top:12px}
+footer{color:var(--mute);font-size:13px;padding:10px 0 40px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.edit{right:62px}.info{right:114px}
+.info[aria-expanded=true]{background:var(--acc);color:#0b1630}
+.tip{position:absolute;top:62px;right:10px;left:10px;z-index:4;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px 16px;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.55);border:1.5px solid var(--line);font-size:14px;line-height:1.4}
+.tip::before{content:"";position:absolute;top:-8px;right:124px;width:14px;height:14px;background:var(--card);border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);transform:rotate(45deg)}
+.tip{max-height:min(70vh,560px);overflow-y:auto}
+.ver{display:flex;align-items:center;gap:14px;line-height:1.3;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:700}
+.ver small{color:var(--mute);font-weight:600;font-size:12.5px}
+.vbig{font:800 22px/1 Unbounded,system-ui,sans-serif;color:var(--acc2);white-space:nowrap}
+ol.log{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+ol.log li{display:flex;gap:10px;align-items:baseline}
+ol.log .lv{flex:none;min-width:42px;font-weight:800;font-size:13px;color:var(--acc2)}
+ol.log small{display:block;color:var(--mute);font-size:12px}
+.updates{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;scrollbar-width:none}
+.updates::-webkit-scrollbar{display:none}
+.upd{flex:none;width:280px;scroll-snap-align:start;display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-decoration:none}
+.upd svg{width:56px;height:42px;border-radius:10px;flex:none}
+.upd b{display:block;font-size:15px}
+.upd .uv{color:var(--acc2);font-weight:800;font-size:13px;margin-left:6px}
+.upd p{margin:2px 0 4px;font-size:13.5px;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.upd small{color:var(--mute);font-size:12px}
+.sec{font:600 20px/1.1 Unbounded,system-ui,sans-serif;margin:30px 0 12px}
+.tip b{display:block;font-size:13px;color:var(--acc2);margin-bottom:6px}
+.tip ul{margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.tip .btn{height:40px;font-size:14px;padding:0 16px}
+.have{border-radius:16px;background:var(--bg2);padding:10px 14px;font-size:14px}
+.have summary{cursor:pointer;font-weight:800;min-height:28px;display:flex;align-items:center}
+.have ul{margin:6px 0 2px;padding-left:18px;color:var(--mute)}
+.idea{height:auto!important;min-height:40px;padding:8px 14px!important;text-align:left;line-height:1.3}
+.idea.ai{border-style:dashed}
+.slabel{font-size:13px;font-weight:800;color:var(--mute);margin:2px 0 -4px}
+.newbtn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:24px;border:0;background:var(--acc);color:#0b1630;font:800 16px Manrope,system-ui,sans-serif;cursor:pointer}
+.newbtn svg{width:18px;height:18px}
+.themebtn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s}
+.themebtn:active{transform:rotate(-20deg) scale(.94)}
+.themebtn svg{width:22px;height:22px}
+.add{border:2px dashed var(--line);background:transparent;box-shadow:none;display:grid;place-items:center;text-align:center;gap:6px;padding:30px 16px;cursor:pointer;color:var(--mute);font:700 15px Manrope,system-ui,sans-serif;min-height:260px;border-radius:22px}
+.add b{display:block;font:600 17px Unbounded,system-ui,sans-serif;color:var(--ink)}
+.add .plus{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#0b1630;display:grid;place-items:center;margin:0 auto 6px;font:800 34px/1 Manrope,sans-serif}
+.add:hover{border-color:var(--acc)}
+/* Auftrags-Dialog */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(4,10,24,.62);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet[hidden]{display:none}
+.box{width:min(640px,100%);max-height:100%;overflow-y:auto;background:var(--card);border-radius:26px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 80px -20px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:14px}
+.box .top{display:flex;align-items:center;gap:14px}
+.box .top svg{width:64px;height:48px;border-radius:12px;flex:none}
+.box h3{font:800 24px/1.1 Unbounded,system-ui,sans-serif;margin:0;margin-right:auto;text-wrap:balance}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font:700 22px/1 Manrope,sans-serif;cursor:pointer;flex:none}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--acc)}
+.box label.l{font-weight:800}
+.box textarea,.box input.own{width:100%;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif;padding:12px 14px;outline:none}
+.box textarea{min-height:120px;resize:vertical}
+.box textarea:focus,.box input.own:focus{border-color:var(--acc)}
+.sugg{display:flex;gap:8px;flex-wrap:wrap}.sugg .chip{height:40px;font-size:14px}
+.qs{display:flex;flex-direction:column;gap:16px}
+.qq{display:flex;flex-direction:column;gap:8px}
+.hint{color:var(--mute);font-size:14px;margin:0}
+.load{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:700}
+.load::before{content:"";width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.out{white-space:pre-wrap;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:14px;font:500 14px/1.5 ui-monospace,Menlo,monospace;margin:0;max-height:260px;overflow:auto}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn{height:48px;padding:0 20px;border-radius:24px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 16px Manrope,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#0b1630}
+.btn:disabled{opacity:.45;cursor:default}
+
+.sent{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--bg2)}
+.sent b{font-size:17px}.sent.err{background:light-dark(#ffe3dc,#3a1f2c)}
+.jobs{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dhead h3{flex:1;min-width:200px}
+.dstat{display:flex;gap:8px}
+.dstat span{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-weight:800;font-size:13px}
+.dstat i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.i-run{background:#4aa8ff;box-shadow:0 0 0 0 rgba(74,168,255,.6);animation:pulse 1.6s infinite}.i-open{background:#ffb84a}.i-done{background:#3ecf8e}.i-err{background:#ff5d5d}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(74,168,255,0)}100%{box-shadow:0 0 0 0 rgba(74,168,255,0)}}
+@media (prefers-reduced-motion:reduce){.i-run{animation:none}}
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+@media (max-width:820px){.dash{grid-template-columns:1fr}}
+.dcol{background:var(--bg2);border:1.5px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dcol>b{display:flex;align-items:center;gap:8px;font:800 14px Manrope,system-ui,sans-serif;padding:2px 4px}
+.dcol>b em{margin-left:auto;font-style:normal;color:var(--mute);font-weight:700}
+.dcol .none{color:var(--mute);font-size:13px;padding:4px}
+.ditem{display:flex;gap:10px;padding:9px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;color:inherit;min-width:0}
+.ditem>svg{width:40px;height:30px;border-radius:8px;flex:none}
+.ditem div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ditem strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ditem small{color:var(--mute);font-size:12.5px;line-height:1.35}
+.ditem .why{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.steps{display:flex;gap:4px;margin-top:3px}
+.steps span{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps span.ok{background:#3ecf8e}.steps span.now{background:#4aa8ff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.4}}
+.ditem .act{align-self:center;font-weight:800;font-size:13px;color:var(--acc2);white-space:nowrap;background:none;border:0;padding:4px;cursor:pointer;font-family:inherit}
+.ditem.err{border-color:#ff5d5d66}
+.jobs[hidden]{display:none}.jobs h3{font:700 15px Manrope,system-ui,sans-serif;color:var(--mute);margin:0}
+.job{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-decoration:none}
+.job svg{width:44px;height:33px;border-radius:9px;flex:none}
+.job span{flex:1;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job small{color:var(--mute);font-size:13px;white-space:nowrap}
+ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero{grid-template-columns:1fr}.hero .art{min-height:220px}}
+@media(max-width:600px){.search{max-width:none;flex-basis:100%}.card p{display:none}.bar h2{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#ff6b4a"/><rect x="8" y="14" width="28" height="18" rx="9" fill="#0b1630"/><circle cx="16" cy="23" r="3" fill="#ff6b4a"/><circle cx="28" cy="21" r="2" fill="#ffd166"/><circle cx="31" cy="25" r="2" fill="#7ce0c3"/></svg>
+      <div><h1>NY Games</h1><small id="count">Spielebibliothek</small></div>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Spiel suchen" autocomplete="off" aria-label="Spiel suchen"></label>
+    <button class="themebtn" id="themeBtn" aria-label="Darstellung wechseln"></button>
+    <button class="newbtn" id="newGame"><svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Neues Spiel</button>
+  </header>
+
+  <a class="hero" id="hero" href="#"></a>
+  <div class="recent" id="recent" aria-label="Zuletzt gespielt"></div>
+  <div class="jobs" id="jobs" hidden></div>
+  <h2 class="sec">Letzte Updates</h2>
+  <div class="updates" id="updates" aria-label="Letzte Updates"></div>
+
+  <div class="bar">
+    <h2>Alle Spiele</h2>
+    <div class="chips" id="chips"></div>
+    <select class="chip" id="sort" aria-label="Sortierung">
+      <option value="new">Neueste zuerst</option>
+      <option value="played">Zuletzt gespielt</option>
+      <option value="az">A bis Z</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <span>Ein Tipp öffnet immer die aktuelle Version des Spiels.</span>
+    <span>Favoriten und „Zuletzt gespielt“ bleiben auf diesem iPad gespeichert.</span>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="box">
+    <div class="top"><span id="shArt"></span><h3 id="shT"></h3><button class="x" id="shX" aria-label="Schließen">×</button></div>
+    <div class="steps"><i></i><i></i><i></i></div>
+    <div id="shBody"></div>
+  </div>
+</div>
+
+<script>
+{
+/* Spiele-Katalog. Neues Spiel = neuer Eintrag. url = Artifact-Link ohne Version → öffnet immer die neueste Fassung.
+   up: letztes Update (ISO, UTC), v: Version, n: Anzahl Updates, log: letzte Updates [{v,at,t}] (neuestes zuerst)
+   f: schon eingebaute Features (Info-Bubble), i: passende Verbesserungsideen (Vorschläge im Dialog)
+   art: Motiv des Covers, c: [Hintergrund oben, unten, Motivfarbe, Akzent], repo:1 = Quelle liegt schon in games/<id>/ */
+const GAMES=[
+ {id:'kampfkreis',t:'Kampfkreis',d:'3D-Kampfspiel im Comic-Look mit freien Kombos, Jonglagen und Ringen zum Durchbrechen: zu zweit an einem iPad oder online.',g:'Kampf',p:'1–2 Spieler',u:'EXZKCeRA7D3GU3WhycA2wN',up:'2026-12-10T20:47:13Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T20:47:13Z", "t": "Tasten-Fix zu zweit, Kostüme, Prüfungen, Bruch-Ringe, Comic-Look"}, {"v": "1.0", "at": "2026-12-10T18:34:23Z", "t": "Erstes Release: 3D-Duell mit freien Kombos, auch online"}],art:'versus',c:['#2a1630','#0f1016','#ff6a1f','#ffd23f'],repo:1,f:["4 Kämpfer mit je 3 Kostümen und 3 Siegerposen", "Freie Kombo-Ketten, Jonglagen, Würfe, Seitschritt", "5 Ringe, Lagerhalle und Eispalast mit Wänden und Böden zum Durchbrechen", "Zorn-Leiste, Wandtreffer laden sie schneller", "Zu zweit an einem iPad oder online, CPU in 3 Stufen", "Training mit 20 Kombo-Prüfungen, Comic-Look"],i:["Mehr Kämpfer mit eigenen Stilen", "Story- und Arcade-Modus mit Endgegner", "Prüfungen mit Wandbruch und Zornkunst", "Kostüm-Editor mit freien Farben"]},
+ {id:"krawall",t:"Krawallkommando",d:"Pixel-Run-and-Gun: zerstörbares Gelände, Fahrzeuge, Bosse und befreite Helden für deinen Trupp.",g:"Kampf",p:"1–2 Spieler",u:"HWq4nzeJ8ymb1sTLSxZbyh",up:"2026-12-10T18:18:12Z",v:"4.1",n:5,log:[{"v": "4.1", "at": "2026-12-10T18:18:12Z", "t": "Fahrzeuge und Bosse in doppelter Pixeldichte mit Umriss"}, {"v": "4.0", "at": "2026-12-10T02:54:58Z", "t": "Doppelte Pixeldichte mit Gesichtern, feinere Kacheln, 4 neue Helden"}, {"v": "3.0", "at": "2026-12-10T02:38:36Z", "t": "Koop zu zweit, Kampagnen-Karte mit Endboss, Tagesmission, Erfolge"}, {"v": "2.0", "at": "2026-12-10T02:15:28Z", "t": "Bosse, Fahrzeuge, neue Gegner, 14 Helden, flüssiger und größer"}, {"v": "1.0", "at": "2026-12-10T01:43:29Z", "t": "Erstes Release: Run-and-Gun mit zerstörbarem Gelände"}],art:"boom",c:["#ff9a3c", "#7a2e1c", "#2b1a12", "#ffe14d"],f:["Pixel-Art in doppelter Dichte: Gesichter, Umriss, Schattierung", "Zerstörbares Gelände, Gebäude stürzen ein", "18 eigene Söldner und Superhelden, Gefangene befreien", "Koop zu zweit an einem iPad", "Kampagne mit 4 Gebieten und Endboss, Tagesmission, Erfolge", "Jeep, Kampfroboter und Bosse wie Panzer und Kampfhubschrauber"],i:["Weitere Fahrzeuge: Boot und steuerbarer Heli", "Koop-Kombos zweier Helden", "Gefangenen-Rettung unter Zeitdruck", "Neue Bosse mit eigenen Phasen"]},
+ {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte, wachse endlos und lass die KI-Schlangen gegen dich prallen.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',up:'2026-12-10T02:19:58Z',v:'1.8',n:6,log:[{"v": "1.8", "at": "2026-12-10T02:19:58Z", "t": "Neue Schlangen-Grafik je Art, Hintergrund, Kamera und Startschutz"}, {"v": "1.7", "at": "2026-12-10T01:48:39Z", "t": "Sechs Schlangenarten mit je 10 Entwicklungsstufen"}, {"v": "1.6", "at": "2026-12-10T01:33:23Z", "t": "10 Drachenformen, Finale nach der Endstufe, Drachenbuch"}, {"v": "1.5", "at": "2026-12-10T01:14:19Z", "t": "Unbegrenztes Wachstum und Entwicklungsstufen"}, {"v": "1.0.1", "at": "2026-12-10T01:04:41Z", "t": "Schlange auf hochauflösenden Displays mittig"}, {"v": "1.0", "at": "2026-12-10T01:02:21Z", "t": "Erstes Release: Neon-Schlangen-Arena"}],art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8'],repo:1,f:["Arena mit 14 KI-Schlangen, Bestenliste und Minikarte", "Boost mit Massenverlust, Futter-Sog, Krone mit Kopfgeld", "Unbegrenztes Wachstum, Kamera zoomt mit", "6 Schlangenarten mit je 10 Entwicklungsstufen", "10 Drachenformen, Finale nach der Endstufe, Drachenbuch"],i:["KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling", "Power-ups: Magnet, Geist, Schild, Doppelfutter", "Skins und Muster zum Freischalten", "Modi: Zeitrennen, Überleben, 2 Spieler gegenüber", "Bestenliste der erreichten Drachenformen"]},
+ {id:'neonfaust',t:'Neonfaust',d:'Stickman-Kampfkunst mit 10 Stilen, Kombos, Bossen, Strecken-Modus und Koop zu zweit.',g:'Kampf',p:'1–2 Spieler',u:'AWPQWzmPgSavANSFJay2Gg',up:'2026-12-10T02:12:13Z',v:'3.9',n:9,log:[{"v": "3.9", "at": "2026-12-10T02:12:13Z", "t": "Kombos aller Champions mit Posen-Folgen und neuen Techniken"}, {"v": "3.8", "at": "2026-12-10T01:58:51Z", "t": "Natürlichere Kampfbewegungen, Trefferzonen, Bōjutsu, Kali, Krav Maga"}, {"v": "3.7", "at": "2026-12-10T01:45:27Z", "t": "iPad-Feinschliff, Auswahl mit 7 Spalten auf dem iPad mini"}, {"v": "3.6.1", "at": "2026-12-10T01:41:13Z", "t": "Klingen-Champions, flüssigere Kampfanimationen"}, {"v": "3.6", "at": "2026-12-10T01:11:52Z", "t": "Strecken-Modus, Startschwert, größere Oberfläche"}, {"v": "3.5", "at": "2026-12-09T21:14:56Z", "t": "Drei neue Champions, mehr Kombos, Schwierigkeitsstufen"}, {"v": "3.0", "at": "2026-12-09T20:45:16Z", "t": "Upgrades, Herausforderungen, 2-Spieler-Koop"}, {"v": "2.0", "at": "2026-12-09T20:03:33Z", "t": "Gegnertypen, Bosse, Waffen, Würfe, Arenen"}, {"v": "1.0", "at": "2026-12-09T00:15:46Z", "t": "Erstes Release: Neon-Stickman-Brawler"}],art:'fist',c:['#2a0a2e','#6b1240','#ff4f7b','#ffd166'],repo:1,f:["Über 10 Kampfstile inkl. Bōjutsu, Kali, Krav Maga, mit Kombos und Konter", "Wellen- und Strecken-Modus mit Bossen und 3 Arenen", "Waffen (Schwert, Bo-Stab, Nunchaku) und Items", "Upgrade-Karten, Herausforderungen, freischaltbare Champions", "2-Spieler-Koop an einem iPad, 3 Schwierigkeitsstufen"],i:["Story-Modus „Weg der Neonfaust“ mit 12 Stationen", "Trainings-Dojo mit Kombo-Aufgaben", "Tägliche Herausforderung mit Tagesrekord", "Kämpfer-Garderobe: Farben, Gürtel, Siegerposen", "Gegenüber-Modus für zwei Spieler"]},
+ {id:'pixelkart',t:'Pixel-Kart Duell',d:'Kart-Rennen in Pixel-Optik mit Drifts, Schanzen und 13 Waffen – auch zu zweit auf zwei iPads.',g:'Rennen',p:'1–2 Spieler',u:'9AYE2rPZiNYA9CgWGptwwA',up:'2026-12-09T22:44:51Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-09T22:44:51Z", "t": "Letzter veröffentlichter Stand"}],art:'kart',c:['#3aa655','#1d6b3a','#ff5a3c','#fff3b0'],f:["Kart-Rennen in Draufsicht mit 4 KI-Gegnern", "4 Strecken: Wiese, Wüste, Eis, Burg", "Drift mit Mini-Turbo, Schanzen", "13 Waffen wie Zielrakete, Mine, Schockwelle, Blitz", "Duell auf zwei iPads per Raum-Code, Touch-Joystick"],i:["Grand Prix über alle 4 Strecken mit Punktewertung", "Zeitfahren mit Geisterfahrer", "Neue Strecken (z. B. Vulkan, Nachtstadt)", "Fahrer und Karts freischalten", "Splitscreen für 2 Spieler an einem iPad"]},
+ {id:'moorvogel',t:'Moorvogel-Jagd',d:'Jagdduell am Küchentisch oder allein gegen den KI-Jäger: runde Moorvögel, seltene Leuchttiere, Power-ups und Erfolge.',g:'Duell',p:'1–2 Spieler',u:'7EArp6cQL365tBtaM8WT7Q',up:'2026-12-10T02:54:43Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T02:54:43Z", "t": "Erfolge, KI-Jäger, Power-ups, drei neue Tiere und Musik"}, {"v": "1.0", "at": "2026-12-09T22:42:50Z", "t": "Letzter veröffentlichter Stand"}],art:'bird',c:['#7cc8ff','#bfe8ff','#5c3b2e','#ff9f43'],repo:1,f:["Jagdduell zu zweit oder allein gegen KI-Jäger (3 Stufen)", "5 Karten mit Stimmungen Sommer, Herbst, Winter, Nacht", "19 Tierarten, u. a. Sturzfalke, Wendeschwalbe, Spukfink", "Power-ups: Zeitlupe, Streuschuss, Doppelpunkte", "15 Erfolge, Sammelalbum mit Sternen, Musik"],i:["Turnier über alle Karten", "Tägliche Jagd-Herausforderung", "Boss-Tier zum Rundenende", "Mehr KI-Jäger mit eigenen Namen und Stärken"]},
+ {id:'strichlegion',t:'Strich-Legion',d:'Echtzeit-Strategie mit Strichmännchen-Armeen: Feldzug in zwei Akten, Duell gegen KI-Rivalen, Zauber und Helden.',g:'Strategie',p:'1 Spieler',u:'Pa67ops6bKcgNYgu1jS3RG',up:'2026-12-10T17:47:52Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T17:47:52Z", "t": "Duell-Modus, Zauber und Held, Schmiede-Vorschau, Wellenbonus, Akt II"}, {"v": "1.0", "at": "2026-12-09T00:14:10Z", "t": "Letzter veröffentlichter Stand"}],art:'castle',c:['#ffb86b','#ff7e5f','#3b2a4a','#fff1d6'],repo:1,f:["Echtzeit-Strategie mit 7 Einheiten, Schmiede mit Diagramm-Vorschau", "Duell gegen 3 KI-Rivalen (Best of 3)", "Zauber und aufsteigender Held im Feldzug, Endlos und Duell", "Feldzug mit 15 Leveln in 2 Akten, Berserker und Schamanen", "7 Arenen mit Ereignissen wie Gewitter und Sumpfgas", "Endlos-Wellen mit Wellenbonus und Stern-Multiplikator"],i:["2-Spieler-Duell an einem iPad", "Neue Fraktion mit eigenen Einheiten", "Mehrere Helden zur Auswahl", "Täglicher Feldzug-Level"]},
+ {id:'bombenkrater',t:'Bombenkrater',d:'Bomben legen, Wände sprengen: Duell gegenüber am selben iPad, jeder an seiner Kante.',g:'Duell',p:'2 Spieler',u:'1fY9fMr2SULeGBBUm8cFcG',up:'2026-12-08T20:22:17Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-08T20:22:17Z", "t": "Letzter veröffentlichter Stand"}],art:'bomb',c:['#d3a76b','#a8743e','#12141c','#ff5a3c'],f:["Bomben-Duell gegenüber an einem iPad oder gegen CPU", "6 Arenen: Krater, Friedhof, Eissee, Fabrik, Portale, Festung", "Zombies aus Gräbern (einstellbar 0–3)", "Power-ups: mehr Bomben, Reichweite, Tempo", "Sudden Death nach 2 Minuten, 3 Siege gewinnen"],i:["Neue Power-ups: Bomben kicken, Fernzünder", "Mehr Arenen (z. B. Vulkan, Dschungel)", "Turnier mit Rundenwertung", "Spielfiguren und Farben wählen", "4 Spieler auf einem iPad"]},
+ {id:'blaulicht',t:'Blaulicht City',d:'Offene Stadt aus der Vogelperspektive: Autos, Missionen, Polizei-Sterne – zu zweit gegeneinander oder im Koop.',g:'Duell',p:'2 Spieler',u:'QkYkWthG96mBm2U9MYPk4w',up:'2026-11-29T09:54:57Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-11-29T09:54:57Z", "t": "Letzter veröffentlichter Stand"}],art:'siren',c:['#2d3340','#4a5263','#2f9bff','#ff3b3b'],f:["Offene Stadt zu zweit mit Autos, Booten und Motorrädern", "Missionen: Autodiebstahl, Kurier, Taxi, Flucht, Boss", "Polizei-Sterne, Waffen-, Mode-Shops und Garagen", "Level und Ränge, Figuren-Editor, Tag/Nacht und Regen", "5 Modi: Geld-Rennen, Zeit, Deathmatch, Frei, Koop mit Story"],i:["Neue Stadtteile und Sehenswürdigkeiten", "Mehr Story-Missionen im Koop", "Rennen-Events quer durch die Stadt", "Immobilien mit Einkommen ausbauen", "Minikarte mit Wegpunkten verbessern"]},
+ {id:'hasenkrater',t:'Hasenkrater',d:'Comic-Artillerie mit Hasen-Teams: Wind beachten, Waffe wählen, Krater sprengen.',g:'Strategie',p:'1–2 Spieler',u:'LbLLoQTRkKpFP4iK8UAHLo',up:'2026-10-16T20:31:03Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-10-16T20:31:03Z", "t": "Letzter veröffentlichter Stand"}],art:'bunny',c:['#5fb8ff','#a8dcff','#ffffff','#ff7eb6'],f:["Runden-Artillerie mit Hasen-Teams", "Lobby: Spieler, Teamfarben, Hasen pro Team", "Karten zur Auswahl, Wind und Zugzeit", "Laufen, Springen, Richtung und Kraft einstellen", "Kamera mit Zoom, Waffenleiste"],i:["Neue Waffen (z. B. Karottenrakete, Luftschlag)", "KI-Gegner für Solo-Spiel", "Zerstörbare Brücken und Fallen", "Kampagne mit kleinen Missionen", "Hüte und Kostüme für die Hasen"]},
+ {id:'neoninvasion',t:'Neon Invasion',d:'Klassischer Weltraum-Abwehrkampf gegen Wellen von Neon-Eindringlingen.',g:'Arcade',p:'1 Spieler',u:'TZZ3bb5zfXDYdMHqbrghhu',up:'2026-10-16T22:53:58Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-10-16T22:53:58Z", "t": "Letzter veröffentlichter Stand"}],art:'invader',c:['#06000e','#1c0640','#b45cff','#3cf0ff'],f:["8 Wellen Eindringlinge, danach ein Boss", "Bunker als Deckung, 5 Leben", "Highscore wird gespeichert", "Synth-Sounds mit Stummschalter", "CRT-Look, Touch- und Tastatursteuerung"],i:["Endlosmodus nach dem Boss", "Power-ups: Doppelschuss, Schild, Laser", "Mehrere Bosse mit Mustern", "2-Spieler-Koop", "Schiffe zum Freischalten"]},
+ {id:'neonarena',t:'Neon Arena',d:'Arena-Shooter mit vier Klassen, Power-ups und drei Spielmodi.',g:'Duell',p:'2–4 Spieler',u:'KdJjTgqcWLzt9PbQKsMJVy',up:'2026-10-16T22:50:00Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-10-16T22:50:00Z", "t": "Letzter veröffentlichter Stand"}],art:'ring',c:['#0a0020','#2a0a55','#ff3ecf','#ffe14d'],f:["Arena-Shooter für bis zu 4 Spieler", "Klassen: Scout, Tank, Sniper, Bomber mit Spezialfähigkeit", "Modi: Deathmatch, Last Man Standing, Zone Control", "Power-ups und Gefahren wie Lava, Gruben, Laser", "Touch-Steuerung, Zielhilfe, Duell gegenüber"],i:["KI-Bots für fehlende Spieler", "Neue Arenen mit beweglichen Hindernissen", "Weitere Klasse (z. B. Heiler)", "Modus „Capture the Flag“", "Statistik und Siegerehrung"]},
+ {id:'neonasteroids',t:'Neon Asteroids',d:'Überlebe 8 Wellen im Asteroidenfeld mit drei Waffen und besiege den OMEGA-KERN.',g:'Arcade',p:'1 Spieler',u:'3yAEj3bt3akmNYqJXSbGn2',up:'2026-10-16T21:47:58Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-10-16T21:47:58Z", "t": "Letzter veröffentlichter Stand"}],art:'rock',c:['#020814','#0b2346','#5cf2ff','#ff8a3c'],f:["8 Wellen und Endboss OMEGA-KERN", "3 Waffen: Laser, Kanone, zielsuchende Raketen", "Nova-Schockwelle, Metall- und Explosiv-Asteroiden", "Power-ups: Leben, Schild, Upgrade, Multiplikator", "Touch-Joystick, Rekord, Pause und Ton"],i:["Endlosmodus nach dem Boss", "Schiffe mit eigenen Werten", "2-Spieler-Koop", "Neue Gegner wie UFOs", "Tägliche Herausforderung"]},
+ {id:'neonttt',t:'Neon Tic Tac Toe',d:'Drei in einer Reihe gegen Freund oder unschlagbare CPU – mit Siegesrechner.',g:'Denken',p:'1–2 Spieler',u:'Ngwcc35xQ9rXr7cFTBTs74',up:'2026-10-16T15:31:58Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-10-16T15:31:58Z", "t": "Letzter veröffentlichter Stand"}],art:'ttt',c:['#0d0b26','#2b1460','#ff4fd8','#3cf0ff'],f:["Modi: 2 Spieler, CPU leicht, CPU unschlagbar", "Siegesrechner mit Prognose bei perfektem Spiel", "Gewinnchancen-Balken und Zug-Tipps auf den Feldern", "Punktestand mit Remis, wird gespeichert"],i:["4×4- oder 5×5-Feld mit 4 in einer Reihe", "Ultimate Tic Tac Toe (9 Felder)", "Zeitlimit pro Zug", "Animierte Siegeslinie und Sounds"]},
+ {id:'neonsnake',t:'Neon Snake',d:'Die klassische Schlange in Neon: fressen, wachsen, nicht in sich selbst beißen.',g:'Arcade',p:'1 Spieler',u:'Nh4BavYP2AMk9apm81NYN6',up:'2026-10-16T15:34:57Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-10-16T15:34:57Z", "t": "Letzter veröffentlichter Stand"}],art:'grid',c:['#03140d','#08321f','#39ff9f','#ffe14d'],f:["Klassisches Snake auf 20×20-Feld", "Level steigt mit Punkten, Tempo wird höher", "Durch Wände gehen als Option", "Wischen, Steuerkreuz oder Tasten, Pause", "Rekord wird gespeichert"],i:["Hindernisse und Level-Layouts", "Sonder-Futter mit Effekten", "2 Schlangen gegeneinander", "Bestenliste mit Namen"]},
+ {id:'schlaengel',t:'Schlängel-Duell',d:'Schlangen-Duell zu zweit – mit dir geteilt.',g:'Duell',p:'2 Spieler',u:'Y8mpFYfDZHYwaXCYREPBN6',up:'2026-12-09T22:02:46Z',v:'–',n:1,log:[{"v": "–", "at": "2026-12-09T22:02:46Z", "t": "Mit dir geteilt"}],art:'duo',c:['#0f2a1d','#1f5a3a','#a6ff4d','#ff9f43'],shared:true,f:["Schlangen-Duell zu zweit", "Mit dir geteilt – Details liegen beim Ersteller"],i:["Eigene Kopie anlegen und ausbauen", "KI-Gegner für Solo-Spiel"]}
+];
+const BASE='https://claude.ai/artifact/';
+/* Geplante Aufgabe in Claude Code, die pro Auftrag eine neue Sitzung mit dem Repo NYGames startet (siehe claude/bibliothek.md) */
+const TRIGGER='trig_0118cWGpvnJREXDMi9aPpNs3',CCR='Claude Code Remote';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* lokaler Speicher (Favoriten, zuletzt gespielt, Filter) */
+const KEY='nygames.lib.v1';
+let st={fav:[],played:{},filter:'Alle',sort:'new'};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* Cover-Motive als SVG */
+const MOT={
+ snake:(a,b)=>`<path d="M40 200 C 90 120, 150 250, 200 170 S 300 90, 340 140" fill="none" stroke="${a}" stroke-width="26" stroke-linecap="round"/><circle cx="340" cy="140" r="22" fill="${a}"/><circle cx="348" cy="133" r="5" fill="#111"/>${[60,120,260,300,90].map((x,i)=>`<circle cx="${x}" cy="${60+i*37%120}" r="6" fill="${b}"/>`).join('')}`,
+ fist:(a,b)=>`<circle cx="200" cy="150" r="96" fill="none" stroke="${b}" stroke-width="5" opacity=".5"/><g stroke="${a}" stroke-width="12" stroke-linecap="round" fill="none"><circle cx="170" cy="70" r="18"/><path d="M170 90 L160 170 L120 240 M160 170 L210 230 M165 110 L230 100 L290 80 M165 115 L120 150"/></g><circle cx="300" cy="78" r="20" fill="${b}"/>`,
+ kart:(a,b)=>`<rect x="0" y="210" width="400" height="90" fill="#555"/><g fill="${b}">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*50}" y="248" width="26" height="8"/>`).join('')}</g><rect x="120" y="150" width="160" height="56" rx="16" fill="${a}"/><rect x="170" y="120" width="60" height="40" rx="12" fill="${a}"/><circle cx="150" cy="212" r="22" fill="#0b1630"/><circle cx="250" cy="212" r="22" fill="#0b1630"/><circle cx="200" cy="128" r="14" fill="${b}"/>`,
+ bird:(a,b)=>`<circle cx="320" cy="70" r="30" fill="#fff3b0"/><path d="M0 230 Q 100 170 200 220 T 400 200 V300 H0Z" fill="#5ab55a"/><path d="M290 230 v-70 l12-4 v74z" fill="#fff"/><g transform="translate(160 130)"><ellipse rx="56" ry="48" fill="${a}"/><circle cx="22" cy="-12" r="10" fill="#fff"/><circle cx="25" cy="-12" r="5" fill="#111"/><path d="M48 0 l26 8 l-26 8z" fill="${b}"/><path d="M-20 0 q-30 -30 -10 -50 q20 20 10 50" fill="${b}"/></g>`,
+ castle:(a,b)=>`<path d="M0 240 H400 V300 H0Z" fill="${a}" opacity=".6"/><g fill="${a}"><rect x="40" y="120" width="90" height="130"/><rect x="40" y="100" width="18" height="24"/><rect x="76" y="100" width="18" height="24"/><rect x="112" y="100" width="18" height="24"/><rect x="270" y="120" width="90" height="130"/><rect x="270" y="100" width="18" height="24"/><rect x="306" y="100" width="18" height="24"/><rect x="342" y="100" width="18" height="24"/></g><g stroke="${b}" stroke-width="6" stroke-linecap="round" fill="none">${[170,200,230].map(x=>`<circle cx="${x}" cy="190" r="8"/><path d="M${x} 198 v24 l-10 18 M${x} 222 l10 18 M${x} 206 l14 -16"/>`).join('')}</g>`,
+ bomb:(a,b)=>`<g fill="rgba(0,0,0,.12)">${[0,1,2,3,4].map(i=>`<rect x="${i*90-20}" y="${i%2?40:200}" width="60" height="60" rx="8"/>`).join('')}</g><circle cx="190" cy="170" r="74" fill="${a}"/><circle cx="165" cy="145" r="18" fill="#fff" opacity=".25"/><rect x="180" y="84" width="22" height="20" rx="4" fill="${a}"/><path d="M191 86 q 20 -40 50 -30" stroke="#5a4232" stroke-width="6" fill="none"/><circle cx="244" cy="56" r="14" fill="${b}"/><circle cx="244" cy="56" r="6" fill="#fff3b0"/>`,
+ siren:(a,b)=>`<g fill="rgba(255,255,255,.08)">${[0,1,2,3].map(i=>`<rect x="${20+i*100}" y="20" width="70" height="70" rx="6"/><rect x="${20+i*100}" y="210" width="70" height="70" rx="6"/>`).join('')}</g><rect x="0" y="120" width="400" height="60" fill="rgba(0,0,0,.25)"/><rect x="130" y="110" width="150" height="80" rx="18" fill="#f4f4f4"/><rect x="180" y="96" width="24" height="18" rx="5" fill="${a}"/><rect x="206" y="96" width="24" height="18" rx="5" fill="${b}"/><path d="M192 96 L120 20 L170 20Z" fill="${a}" opacity=".35"/><path d="M218 96 L290 20 L240 20Z" fill="${b}" opacity=".35"/>`,
+ bunny:(a,b)=>`<path d="M0 220 Q 80 160 160 210 Q 240 260 320 200 Q 370 170 400 190 V300 H0Z" fill="#5bd15b"/><circle cx="300" cy="230" r="34" fill="#2a8a3a"/><g transform="translate(150 160)"><ellipse cx="-14" cy="-70" rx="12" ry="38" fill="${a}"/><ellipse cx="14" cy="-74" rx="12" ry="40" fill="${a}"/><ellipse cx="14" cy="-74" rx="5" ry="28" fill="${b}"/><circle r="40" fill="${a}"/><circle cx="14" cy="-6" r="6" fill="#1d2340"/><circle cx="24" cy="8" r="5" fill="${b}"/></g><path d="M200 140 q 60 -60 120 -30" stroke="#1d2340" stroke-width="4" stroke-dasharray="8 8" fill="none"/>`,
+ invader:(a,b)=>{const px='0010000010000010001000001111111000110111011011111111111101111111011010000010100011011000';let r='';for(let i=0;i<px.length;i++)if(px[i]=='1')r+=`<rect x="${110+(i%11)*16}" y="${70+Math.floor(i/11)*16}" width="16" height="16" fill="${a}"/>`;return r+`<rect x="196" y="250" width="8" height="30" fill="${b}"/><path d="M170 290 h60 l-12 -18 h-36z" fill="${b}"/>`},
+ ring:(a,b)=>`<circle cx="200" cy="150" r="110" fill="none" stroke="${a}" stroke-width="8"/><circle cx="200" cy="150" r="70" fill="none" stroke="${a}" stroke-width="3" opacity=".5"/><path d="M200 150 l40 -60 M200 150 l-70 20 M200 150 l20 70" stroke="${b}" stroke-width="5"/><circle cx="200" cy="150" r="16" fill="${b}"/><circle cx="240" cy="90" r="8" fill="${a}"/><circle cx="130" cy="170" r="8" fill="${a}"/><circle cx="220" cy="220" r="8" fill="${a}"/>`,
+ rock:(a,b)=>`${[[90,90,40],[300,80,28],[310,220,46],[120,230,22]].map(([x,y,r])=>`<path d="M${x-r} ${y} l${r*.4} ${-r*.9} l${r*.9} ${-r*.1} l${r*.7} ${r*.6} l${-r*.1} ${r*.9} l${-r*.8} ${r*.4}z" fill="none" stroke="${a}" stroke-width="5"/>`).join('')}<path d="M200 130 l26 60 l-26 -14 l-26 14z" fill="none" stroke="${b}" stroke-width="6" stroke-linejoin="round"/><path d="M200 130 v-70" stroke="${b}" stroke-width="4" stroke-dasharray="10 10"/>`,
+ ttt:(a,b)=>`<g stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-linecap="round"><path d="M160 50 v200 M240 50 v200 M100 110 h200 M100 190 h200"/></g><g stroke="${a}" stroke-width="12" stroke-linecap="round"><path d="M112 62 l36 36 M148 62 l-36 36 M192 142 l36 36 M228 142 l-36 36 M252 222 l36 36 M288 222 l-36 36"/></g><circle cx="270" cy="80" r="22" fill="none" stroke="${b}" stroke-width="10"/><circle cx="130" cy="230" r="22" fill="none" stroke="${b}" stroke-width="10"/><path d="M100 50 L310 270" stroke="#fff" stroke-width="5" opacity=".7"/>`,
+ grid:(a,b)=>`<g fill="rgba(255,255,255,.05)">${Array.from({length:60},(_,i)=>`<rect x="${(i%10)*40+4}" y="${Math.floor(i/10)*40+34}" width="32" height="32" rx="4"/>`).join('')}</g><g fill="${a}">${[[2,5],[3,5],[4,5],[5,5],[5,4],[5,3],[6,3],[7,3]].map(([x,y])=>`<rect x="${x*40+4}" y="${y*40+34}" width="32" height="32" rx="6"/>`).join('')}</g><circle cx="${7*40+20}" cy="${1*40+50}" r="13" fill="${b}"/>`,
+ boom:(a,b)=>`<path d="M0 250 H400 V300 H0Z" fill="${a}" opacity=".85"/><g fill="${a}" opacity=".7"><rect x="20" y="150" width="70" height="100"/><rect x="300" y="130" width="80" height="120"/><rect x="318" y="110" width="20" height="20"/></g><g fill="${b}"><path d="M200 60 l18 46 l46 -20 l-22 44 l48 14 l-46 18 l26 42 l-48 -18 l-10 48 l-22 -44 l-34 34 l6 -48 l-48 -6 l42 -26 l-32 -36 l48 6z"/></g><circle cx="205" cy="140" r="30" fill="#fff" opacity=".85"/><g fill="#1a1a1a"><rect x="96" y="196" width="18" height="18"/><rect x="92" y="214" width="26" height="22"/><rect x="94" y="236" width="8" height="14"/><rect x="108" y="236" width="8" height="14"/><rect x="118" y="218" width="26" height="6"/></g><rect x="96" y="196" width="18" height="6" fill="#d33"/>`,
+ duo:(a,b)=>`<path d="M30 220 C 100 120, 150 260, 200 150" fill="none" stroke="${a}" stroke-width="24" stroke-linecap="round"/><path d="M370 80 C 300 180, 250 40, 200 150" fill="none" stroke="${b}" stroke-width="24" stroke-linecap="round"/><circle cx="200" cy="150" r="20" fill="#fff"/>`,
+ versus:(a,b)=>`<circle cx="200" cy="150" r="110" fill="none" stroke="${a}" stroke-width="6" opacity=".55"/><ellipse cx="200" cy="262" rx="170" ry="22" fill="rgba(0,0,0,.35)"/><g stroke-linecap="round" fill="none"><g stroke="${a}" stroke-width="16"><path d="M120 250 L135 190 L150 250 M135 190 L140 120 M140 128 L185 112 M140 135 L170 150"/></g><circle cx="138" cy="98" r="18" fill="${a}"/><g stroke="${b}" stroke-width="16"><path d="M280 250 L262 195 L300 175 M262 195 L258 120 M258 128 L222 108 M258 135 L235 160"/></g><circle cx="262" cy="98" r="18" fill="${b}"/></g><path d="M200 70 l10 26 l26 -6 l-18 20 l18 20 l-26 -6 l-10 26 l-10 -26 l-26 6 l18 -20 l-18 -20 l26 6z" fill="#fff" opacity=".9"/>`
+};
+const cover=(g,uid)=>{const [c1,c2,m,acc]=g.c;return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="l${uid}" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#g${uid})"/>${MOT[g.art](m,acc)}<rect width="400" height="300" fill="url(#l${uid})"/></svg>`};
+const icon=(g,uid)=>{const [c1,c2,m,acc]=g.c;return `<svg viewBox="100 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" width="400" height="300" fill="${c2}"/>${MOT[g.art](m,acc)}</svg>`};
+
+const href=g=>BASE+g.u;
+/* Zeitangaben in der Ortszeit des Geräts */
+const dayStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const hm=t=>t.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+function when(iso){const t=new Date(iso),n=Math.round((dayStart(new Date())-dayStart(t))/864e5);
+  return n<=0?'heute '+hm(t):n==1?'gestern '+hm(t):n<7?`vor ${n} Tagen`:t.toLocaleDateString('de-DE',{day:'numeric',month:'short'})}
+const fullTime=iso=>{const t=new Date(iso);return t.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+', '+hm(t)+' Uhr'};
+const isNew=g=>(Date.now()-new Date(g.up))/864e5<3;
+const vlab=g=>g.v&&g.v!='–'?'v'+g.v:'';
+
+function hero(){
+  const last=Object.entries(st.played).sort((a,b)=>b[1]-a[1])[0];
+  const g=(last&&GAMES.find(x=>x.id==last[0]))||[...GAMES].sort((a,b)=>b.up.localeCompare(a.up))[0];
+  const h=$('#hero');h.href=href(g);h.dataset.id=g.id;h.setAttribute('aria-label',g.t+' spielen');
+  h.innerHTML=`<div class="art">${cover(g,'h')}</div><div class="txt"><span class="kick">${last?'Weiterspielen':'Neu in der Bibliothek'}</span><h2>${esc(g.t)}</h2><p>${esc(g.d)}</p><div class="tags"><span class="tag">${esc(g.g)}</span><span class="tag">${esc(g.p)}</span>${vlab(g)?`<span class="tag">${vlab(g)} · ${when(g.up)}</span>`:''}</div><span class="play"><svg viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg>Jetzt spielen</span></div>`;
+  const rec=Object.entries(st.played).sort((a,b)=>b[1]-a[1]).slice(1,9).map(([id])=>GAMES.find(x=>x.id==id)).filter(Boolean);
+  $('#recent').innerHTML=rec.map(g=>`<a class="mini" href="${href(g)}" data-id="${g.id}">${icon(g,'r'+g.id)}${esc(g.t)}</a>`).join('');
+  $('#recent').hidden=!rec.length;
+}
+
+const FILTERS=['Alle','Favoriten','Arcade','Kampf','Duell','Rennen','Strategie','2 Spieler'];
+function chips(){
+  $('#chips').innerHTML=FILTERS.map(f=>`<button class="chip" data-f="${f}" aria-pressed="${st.filter==f}">${f}</button>`).join('');
+}
+function list(){
+  const q=$('#q').value.trim().toLowerCase();
+  let L=GAMES.filter(g=>{
+    if(q&&!(g.t+' '+g.d+' '+g.g).toLowerCase().includes(q))return false;
+    const f=st.filter;
+    if(f=='Favoriten')return st.fav.includes(g.id);
+    if(f=='2 Spieler')return /2/.test(g.p);
+    if(f=='Strategie')return g.g=='Strategie'||g.g=='Denken';
+    return f=='Alle'||g.g==f;
+  });
+  if(st.sort=='az')L.sort((a,b)=>a.t.localeCompare(b.t,'de'));
+  else if(st.sort=='played')L.sort((a,b)=>(st.played[b.id]||0)-(st.played[a.id]||0)||b.up.localeCompare(a.up));
+  else L.sort((a,b)=>b.up.localeCompare(a.up));
+  openTip=null;
+  $('#grid').innerHTML=L.length?L.map(g=>{const fv=st.fav.includes(g.id);return `<article class="card">
+    <a class="cov" href="${href(g)}" data-id="${g.id}" tabindex="-1" aria-hidden="true">${cover(g,g.id)}</a>
+    <button class="fav" data-fav="${g.id}" aria-pressed="${fv}" aria-label="${esc(g.t)} als Favorit"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button class="fav info" data-info="${g.id}" aria-expanded="false" aria-label="Was ${esc(g.t)} schon kann"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
+    <button class="fav edit" data-edit="${g.id}" aria-label="${esc(g.t)} verbessern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
+    <div class="meta"><div class="ttl"><a href="${href(g)}" data-id="${g.id}">${esc(g.t)}</a></div><p>${esc(g.d)}</p>
+    <div class="tags">${isNew(g)?'<span class="tag new">Neu</span>':''}<span class="tag">${esc(g.g)}</span><span class="tag">${esc(g.p)}</span><span class="tag" title="Letztes Update: ${fullTime(g.up)}">${vlab(g)?vlab(g)+' · ':''}${when(g.up)}</span>${g.shared?'<span class="tag">geteilt</span>':''}</div></div>
+  </article>`}).join('')+(st.filter=='Alle'&&!q?`<button class="add" data-new><span><span class="plus">+</span><b>Neues Spiel</b>Idee eingeben, Rückfragen klären, Auftrag an Claude Code</span></button>`:''):`<div class="empty">${st.filter=='Favoriten'&&!q?'Noch keine Favoriten – tippe auf das Herz eines Spiels.':'Kein Spiel gefunden.'}<br><button class="chip" id="reset">Alle zeigen</button></div>`;
+  $('#count').textContent=`${GAMES.length} Spiele · immer die neueste Version`;
+}
+function updates(){
+  const U=GAMES.filter(g=>!g.shared).flatMap(g=>(g.log||[]).map(x=>({g,...x}))).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,10);
+  $('#updates').innerHTML=U.map((x,i)=>`<a class="upd" href="${href(x.g)}" data-id="${x.g.id}">${icon(x.g,'u'+i)}<span><b>${esc(x.g.t)}<span class="uv">${x.v!='–'?'v'+esc(x.v):''}</span></b><p>${esc(x.t)}</p><small>${fullTime(x.at)}</small></span></a>`).join('');
+}
+function render(){updates();hero();chips();list();$('#sort').value=st.sort}
+
+document.addEventListener('click',e=>{
+  const fb=e.target.closest('[data-fav]');
+  if(fb){e.preventDefault();e.stopPropagation();const id=fb.dataset.fav;st.fav=st.fav.includes(id)?st.fav.filter(x=>x!=id):[...st.fav,id];save();list();return}
+  const ib=e.target.closest('[data-info]');
+  if(ib){e.preventDefault();e.stopPropagation();toggleTip(ib);return}
+  if(e.target.closest('.tip')){const tb=e.target.closest('[data-tipedit]');if(tb){closeTip();openSheet('edit',GAMES.find(x=>x.id==tb.dataset.tipedit))}return}
+  if(openTip){closeTip()}
+  const ed=e.target.closest('[data-edit]');
+  if(ed){e.preventDefault();e.stopPropagation();openSheet('edit',GAMES.find(x=>x.id==ed.dataset.edit));return}
+  if(e.target.closest('[data-new]')||e.target.closest('#newGame')){openSheet('new');return}
+  const c=e.target.closest('[data-f]');if(c){st.filter=c.dataset.f;save();chips();list();return}
+  if(e.target.id=='reset'){st.filter='Alle';$('#q').value='';save();chips();list();return}
+  const a=e.target.closest('a[data-id]');
+  if(a){st.played[a.dataset.id]=Date.now();save();setTimeout(render,400)}
+});
+$('#q').addEventListener('input',list);
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;save();list()});
+/* ---------- Auftrag an Claude Code: Wunsch → Rückfragen → fertiger Prompt ---------- */
+const SUGG={
+ edit:['Neuer Spielmodus','Mehr Gegner / Level','Balancing','Fehler beheben','Schönere Grafik & Effekte','Bessere iPad-Steuerung','2-Spieler-Modus','Sound & Musik'],
+ new:['1 Spieler gegen KI','2 Spieler an einem iPad','Arcade mit Highscore','Strategie','Rennspiel','Kampfspiel','Denkspiel']
+};
+const FALLBACK={
+ edit:[{q:'Wie groß soll die Änderung sein?',o:['Kleine Verbesserung','Neues Release mit mehreren Features','Du entscheidest']},
+       {q:'Was ist dir dabei am wichtigsten?',o:['Spielspaß','Optik','Schwierigkeit / Balancing','Stabilität']},
+       {q:'Für wen ist die Änderung?',o:['Allein spielen','Zu zweit spielen','Beides']}],
+ new:[{q:'Wie viele Spieler?',o:['1 Spieler gegen KI','2 an einem iPad','2 auf zwei iPads','1–2 wählbar']},
+      {q:'Wie wird gesteuert?',o:['Virtueller Joystick + Tasten','Tippen und Wischen','Ziehen und Loslassen','Du entscheidest']},
+      {q:'Welche Optik?',o:['Neon','Comic','Pixel-Art','Du entscheidest']},
+      {q:'Wie ist der Spielfortschritt?',o:['Level mit Sternen','Wellen mit Boss','Endlos mit Highscore','Kampagne mit Story']},
+      {q:'Wie lang ist eine Runde?',o:['1–3 Minuten','5–10 Minuten','Länger']},
+      {q:'Wie schwer soll es sein?',o:['Leicht, für alle','Mittel mit Stufen','Fordernd']},
+      {q:'Was gibt es freizuschalten?',o:['Figuren / Skins','Waffen / Upgrades','Level / Welten','Nichts, reines Arcade']},
+      {q:'Was muss ins erste Release?',o:['Kernspiel mit einem Modus','Kernspiel + Fortschritt','Möglichst viel auf einmal']}]
+};
+let sh={},openTip=null;
+function closeTip(){if(!openTip)return;const c=openTip.closest('.card');if(c)c.classList.remove('tipon');openTip.remove();document.querySelectorAll('[data-info][aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));openTip=null}
+function toggleTip(b){
+  const was=b.getAttribute('aria-expanded')=='true';closeTip();if(was)return;
+  const g=GAMES.find(x=>x.id==b.dataset.info);const d=document.createElement('div');d.className='tip';d.setAttribute('role','dialog');d.setAttribute('aria-label',g.t+': schon eingebaut');
+  const lg=(g.log||[]).slice(0,3);
+  d.innerHTML=`<div class="ver"><span class="vbig">${vlab(g)||'Geteilt'}</span><span>${g.n} ${g.n==1?'Update':'Updates'}<br><small>zuletzt ${fullTime(g.up)}</small></span></div>
+   <b>Letzte Updates</b><ol class="log">${lg.map(x=>`<li><span class="lv">${x.v!='–'?'v'+esc(x.v):''}</span><span>${esc(x.t)}<small>${fullTime(x.at)}</small></span></li>`).join('')}</ol>
+   <b>Schon eingebaut</b><ul>${(g.f||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn pri" data-tipedit="${g.id}">Verbessern</button>`;
+  b.closest('.card').appendChild(d);b.closest('.card').classList.add('tipon');b.setAttribute('aria-expanded','true');openTip=d;
+}
+const DKEY='nygames.lib.draft.v1';
+let drafts={};try{drafts=JSON.parse(localStorage.getItem(DKEY)||'{}')}catch(e){}
+const saveDraft=()=>{try{localStorage.setItem(DKEY,JSON.stringify(drafts))}catch(e){}};
+let samplerP=null;
+const sampler=()=>samplerP||(samplerP=(window.claude&&claude.use?claude.use('sample'):Promise.resolve(null)).catch(()=>null));
+
+function openSheet(mode,g){
+  sh={mode,g,step:1,wish:drafts[g?g.id:'_new']||'',qs:null,ans:{}};
+  $('#shT').textContent=mode=='edit'?g.t+' verbessern':'Neues Spiel anlegen';
+  $('#shArt').innerHTML=g?icon(g,'sh'):'';
+  $('#sheet').hidden=false;document.body.style.overflow='hidden';
+  step1();
+}
+function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow=''}
+function steps(n){document.querySelectorAll('.steps i').forEach((x,i)=>x.classList.toggle('on',i<n))}
+
+function step1(){
+  sh.step=1;steps(1);const ed=sh.mode=='edit';
+  $('#shBody').innerHTML=`<label class="l" for="wish">${ed?'Was soll sich ändern?':'Deine Spielidee in 1–2 Zeilen'}</label>
+   <textarea id="wish" placeholder="${ed?'z. B. Ein Bossrush-Modus und die Gegner sollen weniger Leben haben':'z. B. Zwei Pinguine schubsen sich auf einer schmelzenden Eisscholle ins Wasser'}"></textarea>
+   ${ed&&sh.g.f?`<details class="have"><summary>Schon eingebaut in ${esc(sh.g.t)}</summary><ul>${sh.g.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
+   ${ed&&sh.g.i?`<p class="slabel">Vorschläge passend zu ${esc(sh.g.t)}</p><div class="sugg" id="ideas">${sh.g.i.map(x=>`<button class="chip idea" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+   <p class="slabel">${ed?'Allgemein':'Schnellwahl'}</p>
+   <div class="sugg">${SUGG[sh.mode].map(x=>`<button class="chip" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+   <p class="hint">Claude prüft danach, was noch unklar ist, und stellt so viele Rückfragen wie nötig – bei Bedarf in mehreren Runden.</p>
+   <div class="acts"><button class="btn pri" id="toQ">Weiter zu den Rückfragen</button></div>`;
+  const w=$('#wish');w.value=sh.wish;w.focus();
+  const upd=()=>{sh.wish=w.value;drafts[sh.g?sh.g.id:'_new']=w.value;saveDraft();$('#toQ').disabled=!w.value.trim()};
+  w.addEventListener('input',upd);upd();
+  if(ed)aiIdeas(sh.g);
+}
+const ideaCache={};
+async function aiIdeas(g){
+  const box=$('#ideas');if(!box)return;
+  let L=ideaCache[g.id];
+  if(!L){const s=await sampler();if(!s)return;
+    try{const r=await s.json(`Du kennst das iPad-Spiel "${g.t}" (${g.g}, ${g.p}): ${g.d}
+Schon eingebaut: ${(g.f||[]).join('; ')}.
+Schon als Idee notiert: ${(g.i||[]).join('; ')}.
+Schlage 3 weitere, konkrete Verbesserungen vor, die auf den vorhandenen Features aufbauen und Spielspaß auf dem iPad bringen. Nichts, was schon eingebaut oder notiert ist. Je höchstens 8 Wörter, Deutsch.
+Antworte nur mit JSON: {"ideas":["…","…","…"]}`,{modelTier:'quick'});
+      L=((r&&r.ideas)||[]).slice(0,3).map(String).filter(Boolean);ideaCache[g.id]=L;
+    }catch(e){return}}
+  const b2=$('#ideas');if(!b2||!sh.g||sh.g.id!==g.id||sh.step!==1)return;
+  b2.insertAdjacentHTML('beforeend',L.map(x=>`<button class="chip idea ai" data-sug="${esc(x)}" title="Vorschlag von Claude">✦ ${esc(x)}</button>`).join(''));
+}
+const NEWQ=`Aus dieser Idee soll ein sauberes, gutes iPad-Spiel entstehen. Prüfe dafür selbst, welche dieser Punkte die Idee schon beantwortet und welche noch offen sind: 1) Spielziel und Kernmechanik, 2) Spieler und Modus (allein gegen KI, zu zweit an einem iPad, online), 3) Steuerung per Touch, 4) Optik und Stimmung, 5) Fortschritt (Level, Wellen, Kampagne, endlos), 6) Rundenlänge, 7) Schwierigkeit und KI, 8) Belohnungen und Freischaltbares, 9) Sound und Musik, 10) was das erste Release unbedingt enthalten muss. Stelle zu jedem offenen Punkt, der das Spiel wirklich verändert, eine Frage – meist 5 bis 12, bei einer sehr ausführlichen Idee weniger.`;
+function cleanQs(r){return ((r&&r.questions)||[]).filter(x=>x&&x.q&&Array.isArray(x.options)).slice(0,12).map(x=>({q:String(x.q),o:x.options.slice(0,4).map(String)}))}
+async function moreQs(btn){
+  const s=await sampler();if(!s){btn.textContent='Nur in claude.ai verfügbar';return}
+  btn.disabled=true;btn.textContent='Claude prüft …';
+  const g=sh.g,done=sh.qs.map((x,i)=>`- ${x.q} → ${sh.ans[i]&&sh.ans[i].trim()?sh.ans[i].trim():'(offen)'}`).join('\n');
+  try{const r=await s.json(`Du hilfst, einen Auftrag für ein iPad-Spiel vorzubereiten, das Claude Code danach baut.
+${sh.mode=='edit'?`Bestehendes Spiel: "${g.t}". Schon eingebaut: ${(g.f||[]).join('; ')}\nGewünschte Änderung: ${sh.wish}`:`Neue Spielidee: ${sh.wish}`}
+Bisherige Rückfragen und Antworten:\n${done}
+Prüfe, ob für ein wirklich gutes Ergebnis noch etwas Wichtiges offen ist, auch was sich aus den Antworten neu ergibt. Wenn ja: so viele neue Fragen wie nötig (0 bis ${sh.mode=='new'?8:6}), nichts doppelt.${sh.mode=='new'?' Achte darauf, dass am Ende Spielziel, Spieler, Steuerung, Optik, Fortschritt, Schwierigkeit und Umfang des ersten Release geklärt sind.':''} Wenn alles klar ist: leere Liste.
+Antworte nur mit JSON: {"reason":"Ein Satz","questions":[{"q":"Frage?","options":["A","B"]}]}`);
+    const add=cleanQs(r).filter(x=>!sh.qs.some(y=>y.q==x.q)).slice(0,Math.max(0,20-sh.qs.length));
+    if(add.length){sh.qs.push(...add);sh.why=String(r.reason||'');sh.round=(sh.round||1)+1;step2()}
+    else{btn.textContent='Alles geklärt ✓'}
+  }catch(e){btn.disabled=false;btn.textContent='Erneut prüfen'}
+}
+async function step2(){
+  sh.step=2;steps(2);
+  $('#shBody').innerHTML=`<div class="load">Claude überlegt sich Rückfragen …</div>`;
+  if(!sh.qs){
+    let qs=null;const s=await sampler();
+    if(s){try{
+      const g=sh.g;
+      const ask=`Du hilfst, einen Auftrag für ein iPad-Spiel vorzubereiten, das Claude Code danach baut.
+${sh.mode=='edit'?`Bestehendes Spiel: "${g.t}" (${g.g}, ${g.p}). Beschreibung: ${g.d}\nSchon eingebaut: ${(g.f||[]).join('; ')}\nGewünschte Änderung: ${sh.wish}`:`Neue Spielidee: ${sh.wish}`}
+${sh.mode=='new'?NEWQ:`Prüfe zuerst selbst anhand dieses Inputs, was für ein wirklich gutes Ergebnis noch unklar ist (z. B. Umfang, Spielablauf, Steuerung, Optik, Schwierigkeit, Belohnungen, Zielgruppe). Lege danach selbst fest, wie viele Rückfragen nötig sind: ein sehr konkreter Wunsch braucht wenige, ein vager oder großer Wunsch mehr (2 bis 10).`} Frage nichts, was schon klar ist, und nur, was den Bau wirklich verändert. Kurze Fragen auf Deutsch, je 2 bis 4 knappe Antwortmöglichkeiten.
+Antworte nur mit JSON: {"reason":"Ein Satz, warum so viele Fragen nötig sind","questions":[{"q":"Frage?","options":["A","B","C"]}]}`;
+      const r=await s.json(ask);
+      qs=cleanQs(r);if(qs.length)sh.why=String(r.reason||'');else qs=null;
+    }catch(e){qs=null}}
+    sh.qs=qs||FALLBACK[sh.mode].slice();sh.ai=!!qs;
+  }
+  if(sh.step!=2)return;
+  $('#shBody').innerHTML=`<p class="hint">${sh.ai?`Claude hält ${sh.qs.length} Rückfragen für nötig${sh.round>1?' (Runde '+sh.round+')':''}${sh.why?': '+esc(sh.why):'.'}`:'Standard-Rückfragen.'} Alles ist freiwillig – offene Punkte klärt Claude Code selbst.</p>
+   <div class="qs">${sh.qs.map((x,i)=>`<div class="qq"><label class="l">${esc(x.q)}</label><div class="sugg">${x.o.map(o=>`<button class="chip" data-qi="${i}" data-o="${esc(o)}" aria-pressed="${sh.ans[i]==o}">${esc(o)}</button>`).join('')}</div><input class="own" data-own="${i}" placeholder="Eigene Antwort" value="${esc(sh.ans[i]&&!x.o.includes(sh.ans[i])?sh.ans[i]:'')}"></div>`).join('')}</div>
+   <div class="acts"><button class="btn" id="back1">Zurück</button><button class="btn" id="moreQ">Weitere Rückfragen</button><button class="btn pri" id="toP">Auftrag erstellen</button></div>`;
+  $('#moreQ').addEventListener('click',e=>moreQs(e.currentTarget));
+  document.querySelectorAll('[data-own]').forEach(inp=>inp.addEventListener('input',()=>{const i=+inp.dataset.own;sh.ans[i]=inp.value;document.querySelectorAll(`[data-qi="${i}"]`).forEach(b=>b.setAttribute('aria-pressed','false'))}));
+}
+function buildPrompt(){
+  const g=sh.g,L=[];
+  const done=sh.qs.map((x,i)=>sh.ans[i]&&sh.ans[i].trim()?`- ${x.q} → ${sh.ans[i].trim()}`:'').filter(Boolean);
+  if(sh.mode=='edit'){
+    L.push(`/feature ${g.t}`,'',`Spiel: ${g.t} – Artifact ${href(g)}`);
+    L.push(g.repo?`Quelle: games/${g.id}/index.html, Doc: claude/${g.id}.md`:`Noch nicht im Repo: zuerst den Live-Stand des Artifacts nach games/${g.id}/index.html übernehmen und claude/${g.id}.md anlegen.`);
+    if(g.f)L.push(`Schon eingebaut (laut Bibliothek): ${g.f.join('; ')}`);
+    L.push('',`Wunsch: ${sh.wish.trim()}`);
+  }else{
+    L.push(`/gamecreation ${sh.wish.trim()}`);
+  }
+  if(done.length)L.push('','Schon geklärt (aus der Spielebibliothek):',...done);
+  L.push('','Prüfe selbst anhand dieses Auftrags und der geklärten Punkte, was für ein wirklich gutes Ergebnis noch offen ist, und stell so viele Rückfragen wie dafür nötig (gebündelt, nichts doppelt).');
+  L.push(sh.mode=='edit'?`Danach in der Spielebibliothek (games/bibliothek/index.html) beim Eintrag ${g.id} die Version erhöhen (aktuell ${g.v}), n um 1 erhöhen, up auf jetzt setzen, einen log-Eintrag vorn anfügen sowie f und i anpassen – im Repo und in der Live-Bibliothek (dort nur diese Zeile per edit_version ändern, nie die ganze Seite neu veröffentlichen).`:'Nach dem Veröffentlichen das Spiel in die Spielebibliothek eintragen (games/bibliothek/index.html, Array GAMES) – im Repo und in der Live-Bibliothek (dort nur die neue Zeile per edit_version einfügen).');
+  L.push('Zum Schluss: alles committen, pushen, einen Pull Request gegen den Standard-Branch erstellen und ihn mergen.');
+  return L.join('\n');
+}
+function step3(){
+  sh.step=3;steps(3);const txt=buildPrompt();
+  $('#shBody').innerHTML=`<label class="l">Dein Auftrag für Claude Code</label><pre class="out" id="out"></pre>
+   <p class="hint">Jeder Auftrag öffnet eine eigene, neue Claude-Code-Sitzung mit dem Repo NYGames. Dort arbeitet der Skill ${sh.mode=='edit'?'<b>feature</b>':'<b>gamecreation</b>'}, stellt bei Bedarf Rückfragen, veröffentlicht das Spiel mit neuer Version, erstellt einen Pull Request und mergt ihn. Du bekommst eine Mitteilung, wenn es fertig ist.</p>
+   <div id="res"></div>
+   <div class="acts"><button class="btn" id="back2">Zurück</button><button class="btn" id="copy">Kopieren</button><button class="btn pri" id="fire">Claude-Code-Sitzung starten</button></div>`;
+  $('#out').textContent=txt;
+}
+$('#sheet').addEventListener('click',async e=>{
+  if(e.target.id=='sheet'||e.target.id=='shX'){closeSheet();return}
+  const sg=e.target.closest('[data-sug]');
+  if(sg){const w=$('#wish');if(w.value.includes(sg.dataset.sug))return;w.value=(w.value.trim()?w.value.trim()+(/[.!?]$/.test(w.value.trim())?' ':', '):'')+sg.dataset.sug;w.dispatchEvent(new Event('input'));w.focus();return}
+  const qb=e.target.closest('[data-qi]');
+  if(qb){const i=+qb.dataset.qi;sh.ans[i]=qb.getAttribute('aria-pressed')=='true'?'':qb.dataset.o;
+    document.querySelectorAll(`[data-qi="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o==sh.ans[i])));
+    const o=document.querySelector(`[data-own="${i}"]`);if(o)o.value='';return}
+  const id=e.target.id;
+  if(id=='toQ'){if(sh.wishSent!==sh.wish){sh.qs=null;sh.ans={};sh.wishSent=sh.wish}step2()}
+  else if(id=='back1')step1();
+  else if(id=='toP')step3();
+  else if(id=='back2')step2();
+  else if(id=='copy'){const b=e.target;try{await navigator.clipboard.writeText($('#out').textContent);b.textContent='Kopiert ✓'}catch(err){const r=document.createRange();r.selectNodeContents($('#out'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Markiert – jetzt kopieren'}}
+  else if(id=='fire')fire(e.target);
+});
+let mcpP=null;
+const mcpNS=()=>mcpP||(mcpP=(window.claude&&claude.use?claude.use('mcp'):Promise.resolve(null)).catch(()=>null));
+const ERR={
+ server_not_connected:'Der Connector „Claude Code Remote“ ist nicht verbunden. In claude.ai unter Einstellungen → Connectoren hinzufügen.',
+ needs_reauth:'Bitte „Claude Code Remote“ in claude.ai unter Einstellungen → Connectoren neu verbinden.',
+ not_in_manifest:'Der Zugriff auf Claude Code wurde für diese Seite nicht erlaubt.',
+ approval_required:'Der Start braucht deine Freigabe – tippe noch einmal auf „Claude-Code-Sitzung starten“ und erlaube ihn.',
+ blocked_by_policy:'Das Starten von Claude-Code-Aufträgen ist von hier aus nicht verfügbar.',
+ tool_error:'Claude Code hat den Auftrag abgelehnt.'
+};
+async function fire(btn){
+  const res=$('#res'),txt=$('#out').textContent;
+  btn.disabled=true;btn.textContent='Wird gestartet …';
+  const show=(ok,html)=>{res.innerHTML=`<div class="sent${ok?'':' err'}">${html}</div>`};
+  const m=await mcpNS();
+  if(!m){show(false,'<b>Direktstart hier nicht verfügbar.</b><span>Öffne die Bibliothek in der Claude-App oder auf claude.ai, oder kopiere den Auftrag und füge ihn in eine Claude-Code-Sitzung mit dem Repo NYGames ein.</span>');btn.disabled=false;btn.textContent='Claude-Code-Sitzung starten';return}
+  try{
+    const r=await m.callTool(CCR,'fire_trigger',{trigger_id:TRIGGER,text:txt});
+    const sm=JSON.stringify(r.payload||'').match(/(?:session|cse)_([A-Za-z0-9]{12,})/);
+    const link=sm?'https://claude.ai/code/session_'+sm[1]:'https://claude.ai/code';
+    jobs.unshift({id:sh.g?sh.g.id:'',t:sh.g?sh.g.t+' verbessern':'Neues Spiel: '+sh.wish.trim().slice(0,60),at:Date.now(),l:link,sid:sm?'session_'+sm[1]:'',skill:sh.g?'/feature':'/gamecreation',known:sh.g?undefined:GAMES.map(g=>g.id)});jobs=jobs.slice(0,20);saveJobs();renderJobs();
+    delete drafts[sh.g?sh.g.id:'_new'];saveDraft();
+    show(true,`<b>Sitzung gestartet ✓</b><span>Eine neue Claude-Code-Sitzung („⚡ NYGames: Auftrag aus der Spielebibliothek“) arbeitet jetzt daran und schließt mit Pull Request und Merge ab. Je nach Umfang dauert das 10–40 Minuten; Rückfragen beantwortest du in der Sitzung. Bitte nicht doppelt starten.</span><a class="btn pri" style="align-self:flex-start;margin-top:6px" href="${link}">In Claude Code verfolgen</a>`);
+    btn.textContent='Gestartet';
+  }catch(err){
+    const c=err&&err.code;
+    const msg=ERR[c]||(c=='server_unavailable'||c=='upstream_error'?'Claude Code hat nicht geantwortet. Der Auftrag ist eventuell trotzdem gestartet – schau in Claude Code nach, bevor du es erneut versuchst.':'Das hat nicht geklappt'+(c?' ('+esc(c)+')':'')+'.');
+    show(false,`<b>Nicht gestartet</b><span>${msg}</span><span>Alternativ: Auftrag kopieren und in Claude Code einfügen.</span>`);
+    btn.disabled=false;btn.textContent='Erneut versuchen';
+  }
+}
+const JKEY='nygames.lib.jobs.v1';
+let jobs=[];try{jobs=JSON.parse(localStorage.getItem(JKEY)||'[]')}catch(e){}
+const saveJobs=()=>{try{localStorage.setItem(JKEY,JSON.stringify(jobs))}catch(e){}};
+const SLINK=/^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9]{12,}$/;
+let RUN=null; // letzter Lauf der geplanten Aufgabe (list_triggers)
+const ago=ms=>{const m=Math.round(ms/6e4);return m<1?'gerade eben':m<60?m+' Min':Math.floor(m/60)+' Std '+(m%60?m%60+' Min':'')};
+const plusSvg='<svg viewBox="0 0 44 33"><rect width="44" height="33" fill="#ff6b4a"/><path d="M22 9v15M14.5 16.5h15" stroke="#0b1630" stroke-width="3.5" stroke-linecap="round"/></svg>';
+function jobState(j){
+  // Erledigt: die Sitzung hat die Bibliothek nach dem Start aktualisiert
+  if(j.id){const g=GAMES.find(x=>x.id==j.id);if(g&&g.up&&Date.parse(g.up)>j.at)return {s:'done',g,lg:(g.log||[])[0]}}
+  else{const g=GAMES.find(x=>j.known&&!j.known.includes(x.id)&&x.up&&Date.parse(x.up)>j.at);if(g)return {s:'done',g,lg:(g.log||[])[0]}}
+  if(RUN&&j.sid&&RUN.sid==j.sid){
+    if(/FAIL/.test(RUN.status))return {s:'err',why:'Lauf fehlgeschlagen'};
+  }
+  const age=Date.now()-j.at;
+  if(age>3*36e5)return {s:'stale',why:'Kein Abschluss in der Bibliothek angekommen'};
+  return {s:'run',age};
+}
+function matchRun(){
+  if(!RUN)return;
+  for(const j of jobs){if(!j.sid&&Math.abs(RUN.at-j.at)<3*6e4){j.sid=RUN.sid;j.l='https://claude.ai/code/'+RUN.sid}}
+  saveJobs();
+}
+function renderJobs(){
+  const J=jobs.filter(j=>Date.now()-j.at<14*864e5).map(j=>({j,st:jobState(j)}));
+  const run=J.filter(x=>x.st.s=='run'),done=J.filter(x=>x.st.s=='done'),bad=J.filter(x=>x.st.s=='err'||x.st.s=='stale');
+  const dr=Object.entries(drafts).filter(([k,v])=>v&&v.trim()&&(k=='_new'||GAMES.some(g=>g.id==k)));
+  // Erledigt: eigene Aufträge + weitere Updates der letzten 48 Std.
+  const doneKeys=new Set(done.map(x=>x.st.g.id+'@'+(x.st.lg?x.st.lg.v:'')));
+  const extra=[];GAMES.forEach(g=>(g.log||[]).forEach(l=>{if(l.at&&Date.now()-Date.parse(l.at)<48*36e5&&!doneKeys.has(g.id+'@'+l.v))extra.push({g,l})}));
+  extra.sort((a,b)=>Date.parse(b.l.at)-Date.parse(a.l.at));
+  const nOpen=bad.length+dr.length,nDone=done.length+Math.min(extra.length,3);
+  const el=$('#jobs');el.hidden=!(J.length||dr.length||extra.length);
+  if(el.hidden)return;
+  const link=j=>SLINK.test(j.l||'')?j.l:'https://claude.ai/code';
+  const ic=(g,k)=>g?icon(g,k):plusSvg;
+  const runH=run.map(({j,st},i)=>{const g=GAMES.find(x=>x.id==j.id);const step=st.age<2*6e4?1:2;
+    return `<a class="ditem" href="${link(j)}">${ic(g,'dr'+i)}<div><strong>${esc(j.t)}</strong><small>läuft seit ${ago(st.age)} · ${esc(j.skill||'/feature')}${j.sid?'':' · Sitzung unter „Geplant“'}</small>
+      <div class="steps" title="Gestartet → In Arbeit → Veröffentlicht → PR &amp; Merge"><span class="ok"></span><span class="${step>1?'now':''}"></span><span></span><span></span></div>
+      <small>Gestartet ✓ · in Arbeit … · Rückfragen beantwortest du in der Sitzung</small></div><span class="act">Ansehen ›</span></a>`}).join('');
+  const openH=bad.map(({j,st},i)=>{const g=GAMES.find(x=>x.id==j.id);return `<a class="ditem err" href="${link(j)}">${ic(g,'db'+i)}<div><strong>${esc(j.t)}</strong><small class="why">${esc(st.why)} – in Claude Code prüfen oder neu starten.</small></div><span class="act">Prüfen ›</span></a>`}).join('')
+    +dr.map(([k,v],i)=>{const g=GAMES.find(x=>x.id==k);return `<div class="ditem">${ic(g,'dd'+i)}<div><strong>${g?esc(g.t)+' verbessern':'Neues Spiel'}</strong><small class="why">Entwurf: ${esc(v.trim())}</small></div><button class="act" data-draft="${esc(k)}">Weiter ›</button></div>`}).join('');
+  const doneH=done.map(({j,st},i)=>`<a class="ditem" href="${BASE+st.g.u}">${ic(st.g,'dn'+i)}<div><strong>${esc(st.g.t)} ${esc(vlab(st.g))}</strong><small class="why">${esc(st.lg?st.lg.t:'Aktualisiert')}</small><small>fertig ${fullTime(st.g.up)} · dein Auftrag</small></div></a>`).join('')
+    +extra.slice(0,3).map(({g,l},i)=>`<a class="ditem" href="${BASE+g.u}">${icon(g,'dx'+i)}<div><strong>${esc(g.t)} ${l.v&&l.v!='–'?'v'+esc(l.v):''}</strong><small class="why">${esc(l.t)}</small><small>${fullTime(l.at)}</small></div></a>`).join('');
+  el.innerHTML=`<div class="dhead"><h3>Aufträge an Claude Code</h3><div class="dstat"><span><i class="i-run"></i>${run.length} läuft</span><span><i class="i-open"></i>${nOpen} offen</span><span><i class="i-done"></i>${nDone} erledigt</span></div></div>
+   <div class="dash">
+    <section class="dcol"><b><i class="dstat i-run" style="width:9px;height:9px;border-radius:50%"></i>Läuft gerade<em>${run.length}</em></b>${runH||'<div class="none">Gerade arbeitet keine Sitzung. Starte einen Auftrag mit ✎ oder „Neues Spiel“.</div>'}</section>
+    <section class="dcol"><b><i class="i-open" style="width:9px;height:9px;border-radius:50%;display:inline-block"></i>Noch offen<em>${nOpen}</em></b>${openH||'<div class="none">Nichts offen.</div>'}</section>
+    <section class="dcol"><b><i class="i-done" style="width:9px;height:9px;border-radius:50%;display:inline-block"></i>Schon erledigt<em>${nDone}</em></b>${doneH||'<div class="none">Noch nichts abgeschlossen.</div>'}</section>
+   </div><small style="color:var(--mute);font-size:12.5px">Status aus deinen Aufträgen, dem letzten Lauf der geplanten Aufgabe und dieser Bibliotheksversion · alle Läufe auch in Claude Code unter „Geplant“ → „NYGames: Auftrag aus der Spielebibliothek“.</small>`;
+}
+$('#jobs').addEventListener('click',e=>{const b=e.target.closest('[data-draft]');if(!b)return;e.preventDefault();const k=b.dataset.draft;openSheet(k=='_new'?'new':'edit',k=='_new'?null:GAMES.find(g=>g.id==k))});
+async function pollRun(){
+  const m=await mcpNS();if(!m)return;
+  try{const r=await m.callTool(CCR,'list_triggers',{limit:50});
+    const P=r&&r.payload;const arr=(P&&(P.triggers||P.data))||(Array.isArray(P)?P:[]);
+    const t=arr.find(x=>x&&x.id==TRIGGER);const lr=t&&t.last_run;
+    if(lr&&lr.session_id){RUN={sid:'session_'+String(lr.session_id).replace(/^(cse|session)_/,''),status:String(lr.status||''),at:Date.parse(lr.fired_at)||0};matchRun();renderJobs()}
+  }catch(e){}
+}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('#sheet').hidden)closeSheet();else closeTip()}});
+
+const TH_ICON={dark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+ light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
+ auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>'};
+const TH_NAME={dark:'Dunkel',light:'Hell',auto:'Wie das System'},TH_NEXT={dark:'light',light:'auto',auto:'dark'};
+function themeBtn(){const c=window.THEME?THEME.get():'dark',b=$('#themeBtn');b.innerHTML=TH_ICON[c];b.setAttribute('aria-label',`Darstellung: ${TH_NAME[c]} – tippen für ${TH_NAME[TH_NEXT[c]]}`);b.title=TH_NAME[c]}
+$('#themeBtn').addEventListener('click',()=>{if(window.THEME){THEME.set(TH_NEXT[THEME.get()]);themeBtn()}});
+themeBtn();
+render();renderJobs();
+if(jobs.some(j=>Date.now()-j.at<3*36e5)){pollRun();setInterval(()=>{if(!document.hidden&&jobs.some(j=>jobState(j).s=='run'))pollRun()},6e4)}
+setInterval(()=>{if(!document.hidden)renderJobs()},3e4);
+sampler();
+}
+</script>
+</body>
+</html>
