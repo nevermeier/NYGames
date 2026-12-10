@@ -5,4 +5,4 @@ iPad-Spiele als Claude-Artifacts. Quelle je Spiel: `games/<spiel>/index.html`, P
 - Neue Features, Änderungen, Balancing oder Fehler für ein **bestehendes** Spiel → immer den Skill `feature` nutzen.
 - Ein **neues** Spiel aus einer Idee → Skill `gamecreation` (`/gamecreation`, mit Web-Recherche zu ähnlichen Spielen). `ipad-arcade-spiel` ist die ältere Variante ohne Recherche.
 - Antworten und Doku auf Deutsch.
-- Spielebibliothek (Startseite aller Spiele): `games/bibliothek/index.html`, Doc `claude/bibliothek.md`. Nach einem **neuen** Spiel dort einen Eintrag ergänzen und die Bibliothek neu veröffentlichen.
+- Spielebibliothek (Startseite aller Spiele): `games/bibliothek/index.html`, Doc `claude/bibliothek.md`. Nach einem **neuen** Spiel dort einen Eintrag ergänzen, nach einem Update das Datum `at` anpassen und die Bibliothek neu veröffentlichen. Aufträge aus der Bibliothek (Buttons „Verbessern“ / „Neues Spiel“) beginnen mit `/feature` bzw. `/gamecreation` und enthalten schon geklärte Rückfragen.

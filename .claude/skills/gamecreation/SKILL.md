@@ -16,6 +16,7 @@ Input: 1–2 Zeilen Spielidee (z. B. „Snake für 2 Spieler gegenüber“). Out
   - MVP-Umfang: was muss im ersten Release drin sein?
 - Keine Antwort oder unbeaufsichtigt: Standard nehmen (2 Spieler gegenüber an einem iPad, Querformat, Pixel-Art) und oben im Plan nennen.
 - Die Rückfragen können parallel zur Recherche (Schritt 2) laufen.
+- Kommt die Idee aus der Spielebibliothek mit „Schon geklärt (aus der Spielebibliothek)“: diese Antworten übernehmen, nicht erneut fragen; nur noch offene, bauentscheidende Punkte fragen.
 
 ## 2. Recherche zu ähnlichen Spielen (Pflicht)
 
@@ -69,6 +70,7 @@ Vor dem Plan im Internet nach ähnlichen Spielen suchen, damit das Ergebnis so g
 ## 7. Veröffentlichen und festhalten
 
 - Mit `publish_files` als Artifact veröffentlichen (Titel = Spielname, Icon z. B. „game“). Spätere Releases: dasselbe Artifact neu veröffentlichen.
+- In die Spielebibliothek eintragen: im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen (`id` = Ordnername, `t`, `d`, `g`, `p`, `u` = ID aus dem Artifact-Link, `at` = heute, `art` = passendes oder neues Cover-Motiv in `MOT`, `c` = 4 Farben aus dem Spiel, `repo:1`) und die Bibliothek mit `edit_version` neu veröffentlichen (Slug in `claude/bibliothek.md`).
 - Projekt-Doc `claude/<spielname>.md` schreiben/aktualisieren: Artifact-Link, Entscheidungen aus den Rückfragen, Recherche-Erkenntnisse mit Quellen, Technik, Release 1 (fertig), Release 2/3 (geplant).
 
 ## 8. Abschluss

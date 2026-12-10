@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>NY Games Bibliothek</title>
-<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele. Jedes Spiel erscheint als illustrierte Cover-Kachel, ein Tipp öffnet sofort die neueste Version. Mit Suche, Filtern nach Genre und Spielerzahl, Favoriten und Weiterspielen-Leiste, gestaltet wie der Startbildschirm einer modernen Spielkonsole.">
+<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele. Jedes Spiel erscheint als illustrierte Cover-Kachel, ein Tipp öffnet sofort die neueste Version. Mit Suche, Filtern nach Genre und Spielerzahl, Favoriten und Weiterspielen-Leiste, gestaltet wie der Startbildschirm einer modernen Spielkonsole. Über Verbessern und Neues Spiel beschreibt man einen Wunsch, beantwortet Rückfragen und erhält einen fertigen Auftrag für Claude Code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -94,6 +94,39 @@ select.chip{appearance:none;-webkit-appearance:none;padding-right:34px;backgroun
 .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mute);font-weight:700}
 .empty button{margin-top:12px}
 footer{color:var(--mute);font-size:13px;padding:10px 0 40px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.edit{right:62px}
+.newbtn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:24px;border:0;background:var(--acc);color:#1a1322;font:800 16px Manrope,system-ui,sans-serif;cursor:pointer}
+.newbtn svg{width:18px;height:18px}
+.add{border:2px dashed var(--line);background:transparent;box-shadow:none;display:grid;place-items:center;text-align:center;gap:6px;padding:30px 16px;cursor:pointer;color:var(--mute);font:700 15px Manrope,system-ui,sans-serif;min-height:260px;border-radius:22px}
+.add b{display:block;font:600 17px Unbounded,system-ui,sans-serif;color:var(--ink)}
+.add .plus{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#1a1322;display:grid;place-items:center;margin:0 auto 6px;font:800 34px/1 Manrope,sans-serif}
+.add:hover{border-color:var(--acc)}
+/* Auftrags-Dialog */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(10,6,14,.6);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet[hidden]{display:none}
+.box{width:min(640px,100%);max-height:100%;overflow-y:auto;background:var(--card);border-radius:26px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 80px -20px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:14px}
+.box .top{display:flex;align-items:center;gap:14px}
+.box .top svg{width:64px;height:48px;border-radius:12px;flex:none}
+.box h3{font:800 24px/1.1 Unbounded,system-ui,sans-serif;margin:0;margin-right:auto;text-wrap:balance}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font:700 22px/1 Manrope,sans-serif;cursor:pointer;flex:none}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--acc)}
+.box label.l{font-weight:800}
+.box textarea,.box input.own{width:100%;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif;padding:12px 14px;outline:none}
+.box textarea{min-height:120px;resize:vertical}
+.box textarea:focus,.box input.own:focus{border-color:var(--acc)}
+.sugg{display:flex;gap:8px;flex-wrap:wrap}.sugg .chip{height:40px;font-size:14px}
+.qs{display:flex;flex-direction:column;gap:16px}
+.qq{display:flex;flex-direction:column;gap:8px}
+.hint{color:var(--mute);font-size:14px;margin:0}
+.load{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:700}
+.load::before{content:"";width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.out{white-space:pre-wrap;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:14px;font:500 14px/1.5 ui-monospace,Menlo,monospace;margin:0;max-height:260px;overflow:auto}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn{height:48px;padding:0 20px;border-radius:24px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 16px Manrope,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1a1322}
+.btn:disabled{opacity:.45;cursor:default}
+ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero{grid-template-columns:1fr}.hero .art{min-height:220px}}
 @media(max-width:600px){.search{max-width:none;flex-basis:100%}.card p{display:none}.bar h2{width:100%}}
@@ -109,6 +142,7 @@ footer{color:var(--mute);font-size:13px;padding:10px 0 40px;display:flex;gap:16p
     </div>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Spiel suchen" autocomplete="off" aria-label="Spiel suchen"></label>
+    <button class="newbtn" id="newGame"><svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Neues Spiel</button>
   </header>
 
   <a class="hero" id="hero" href="#"></a>
@@ -131,13 +165,21 @@ footer{color:var(--mute);font-size:13px;padding:10px 0 40px;display:flex;gap:16p
   </footer>
 </div>
 
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="box">
+    <div class="top"><span id="shArt"></span><h3 id="shT"></h3><button class="x" id="shX" aria-label="Schließen">×</button></div>
+    <div class="steps"><i></i><i></i><i></i></div>
+    <div id="shBody"></div>
+  </div>
+</div>
+
 <script>
 {
 /* Spiele-Katalog. Neues Spiel = neuer Eintrag. url = Artifact-Link ohne Version → öffnet immer die neueste Fassung.
-   art: Motiv des Covers, c: [Hintergrund oben, unten, Motivfarbe, Akzent] */
+   art: Motiv des Covers, c: [Hintergrund oben, unten, Motivfarbe, Akzent], repo:1 = Quelle liegt schon in games/<id>/ */
 const GAMES=[
- {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte, wachse endlos und lass die KI-Schlangen gegen dich prallen.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',at:'2026-12-10',art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8']},
- {id:'neonfaust',t:'Neonfaust',d:'Stickman-Kampfkunst mit 10 Stilen, Kombos, Bossen, Strecken-Modus und Koop zu zweit.',g:'Kampf',p:'1–2 Spieler',u:'AWPQWzmPgSavANSFJay2Gg',at:'2026-12-10',art:'fist',c:['#2a0a2e','#6b1240','#ff4f7b','#ffd166']},
+ {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte, wachse endlos und lass die KI-Schlangen gegen dich prallen.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',at:'2026-12-10',art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8'],repo:1},
+ {id:'neonfaust',t:'Neonfaust',d:'Stickman-Kampfkunst mit 10 Stilen, Kombos, Bossen, Strecken-Modus und Koop zu zweit.',g:'Kampf',p:'1–2 Spieler',u:'AWPQWzmPgSavANSFJay2Gg',at:'2026-12-10',art:'fist',c:['#2a0a2e','#6b1240','#ff4f7b','#ffd166'],repo:1},
  {id:'pixelkart',t:'Pixel-Kart Duell',d:'Kart-Rennen in Pixel-Optik mit Drifts, Schanzen und 13 Waffen – auch zu zweit auf zwei iPads.',g:'Rennen',p:'1–2 Spieler',u:'9AYE2rPZiNYA9CgWGptwwA',at:'2026-12-09',art:'kart',c:['#3aa655','#1d6b3a','#ff5a3c','#fff3b0']},
  {id:'moorvogel',t:'Moorvogel-Jagd',d:'Jagdduell am Küchentisch: zwei Reviere Rücken an Rücken, runde Moorvögel und seltene Leuchttiere.',g:'Duell',p:'2 Spieler',u:'7EArp6cQL365tBtaM8WT7Q',at:'2026-12-09',art:'bird',c:['#7cc8ff','#bfe8ff','#5c3b2e','#ff9f43']},
  {id:'strichlegion',t:'Strich-Legion',d:'Echtzeit-Strategie mit Strichmännchen-Armeen, Schmiede, Feldzug und Titanen-Bossen.',g:'Strategie',p:'1 Spieler',u:'Pa67ops6bKcgNYgu1jS3RG',at:'2026-12-09',art:'castle',c:['#ffb86b','#ff7e5f','#3b2a4a','#fff1d6']},
@@ -215,9 +257,10 @@ function list(){
   $('#grid').innerHTML=L.length?L.map(g=>{const fv=st.fav.includes(g.id);return `<article class="card">
     <a class="cov" href="${href(g)}" data-id="${g.id}" tabindex="-1" aria-hidden="true">${cover(g,g.id)}</a>
     <button class="fav" data-fav="${g.id}" aria-pressed="${fv}" aria-label="${esc(g.t)} als Favorit"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button class="fav edit" data-edit="${g.id}" aria-label="${esc(g.t)} verbessern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
     <div class="meta"><div class="ttl"><a href="${href(g)}" data-id="${g.id}">${esc(g.t)}</a></div><p>${esc(g.d)}</p>
     <div class="tags">${isNew(g)?'<span class="tag new">Neu</span>':''}<span class="tag">${esc(g.g)}</span><span class="tag">${esc(g.p)}</span><span class="tag">${st.played[g.id]?'gespielt '+daysAgo(new Date(st.played[g.id]).toLocaleDateString('sv')):'Stand '+daysAgo(g.at)}</span>${g.shared?'<span class="tag">geteilt</span>':''}</div></div>
-  </article>`}).join(''):`<div class="empty">${st.filter=='Favoriten'&&!q?'Noch keine Favoriten – tippe auf das Herz eines Spiels.':'Kein Spiel gefunden.'}<br><button class="chip" id="reset">Alle zeigen</button></div>`;
+  </article>`}).join('')+(st.filter=='Alle'&&!q?`<button class="add" data-new><span><span class="plus">+</span><b>Neues Spiel</b>Idee eingeben, Rückfragen klären, Auftrag an Claude Code</span></button>`:''):`<div class="empty">${st.filter=='Favoriten'&&!q?'Noch keine Favoriten – tippe auf das Herz eines Spiels.':'Kein Spiel gefunden.'}<br><button class="chip" id="reset">Alle zeigen</button></div>`;
   $('#count').textContent=`${GAMES.length} Spiele · immer die neueste Version`;
 }
 function render(){hero();chips();list();$('#sort').value=st.sort}
@@ -225,6 +268,9 @@ function render(){hero();chips();list();$('#sort').value=st.sort}
 document.addEventListener('click',e=>{
   const fb=e.target.closest('[data-fav]');
   if(fb){e.preventDefault();e.stopPropagation();const id=fb.dataset.fav;st.fav=st.fav.includes(id)?st.fav.filter(x=>x!=id):[...st.fav,id];save();list();return}
+  const ed=e.target.closest('[data-edit]');
+  if(ed){e.preventDefault();e.stopPropagation();openSheet('edit',GAMES.find(x=>x.id==ed.dataset.edit));return}
+  if(e.target.closest('[data-new]')||e.target.closest('#newGame')){openSheet('new');return}
   const c=e.target.closest('[data-f]');if(c){st.filter=c.dataset.f;save();chips();list();return}
   if(e.target.id=='reset'){st.filter='Alle';$('#q').value='';save();chips();list();return}
   const a=e.target.closest('a[data-id]');
@@ -232,7 +278,113 @@ document.addEventListener('click',e=>{
 });
 $('#q').addEventListener('input',list);
 $('#sort').addEventListener('change',e=>{st.sort=e.target.value;save();list()});
+/* ---------- Auftrag an Claude Code: Wunsch → Rückfragen → fertiger Prompt ---------- */
+const SUGG={
+ edit:['Neuer Spielmodus','Mehr Gegner / Level','Balancing','Fehler beheben','Schönere Grafik & Effekte','Bessere iPad-Steuerung','2-Spieler-Modus','Sound & Musik'],
+ new:['1 Spieler gegen KI','2 Spieler an einem iPad','Arcade mit Highscore','Strategie','Rennspiel','Kampfspiel','Denkspiel']
+};
+const FALLBACK={
+ edit:[{q:'Wie groß soll die Änderung sein?',o:['Kleine Verbesserung','Neues Release mit mehreren Features','Du entscheidest']},
+       {q:'Was ist dir dabei am wichtigsten?',o:['Spielspaß','Optik','Schwierigkeit / Balancing','Stabilität']},
+       {q:'Für wen ist die Änderung?',o:['Allein spielen','Zu zweit spielen','Beides']}],
+ new:[{q:'Wie viele Spieler?',o:['1 Spieler gegen KI','2 an einem iPad','2 auf zwei iPads','1–2 wählbar']},
+      {q:'Welche Optik?',o:['Neon','Comic','Pixel-Art','Du entscheidest']},
+      {q:'Wie lang ist eine Runde?',o:['1–3 Minuten','5–10 Minuten','Endlos mit Highscore']}]
+};
+let sh={};
+const DKEY='nygames.lib.draft.v1';
+let drafts={};try{drafts=JSON.parse(localStorage.getItem(DKEY)||'{}')}catch(e){}
+const saveDraft=()=>{try{localStorage.setItem(DKEY,JSON.stringify(drafts))}catch(e){}};
+let samplerP=null;
+const sampler=()=>samplerP||(samplerP=(window.claude&&claude.use?claude.use('sample'):Promise.resolve(null)).catch(()=>null));
+
+function openSheet(mode,g){
+  sh={mode,g,step:1,wish:drafts[g?g.id:'_new']||'',qs:null,ans:{}};
+  $('#shT').textContent=mode=='edit'?g.t+' verbessern':'Neues Spiel anlegen';
+  $('#shArt').innerHTML=g?icon(g,'sh'):'';
+  $('#sheet').hidden=false;document.body.style.overflow='hidden';
+  step1();
+}
+function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow=''}
+function steps(n){document.querySelectorAll('.steps i').forEach((x,i)=>x.classList.toggle('on',i<n))}
+
+function step1(){
+  sh.step=1;steps(1);const ed=sh.mode=='edit';
+  $('#shBody').innerHTML=`<label class="l" for="wish">${ed?'Was soll sich ändern?':'Deine Spielidee in 1–2 Zeilen'}</label>
+   <textarea id="wish" placeholder="${ed?'z. B. Ein Bossrush-Modus und die Gegner sollen weniger Leben haben':'z. B. Zwei Pinguine schubsen sich auf einer schmelzenden Eisscholle ins Wasser'}"></textarea>
+   <div class="sugg">${SUGG[sh.mode].map(x=>`<button class="chip" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+   <p class="hint">Claude stellt dir danach bis zu drei Rückfragen, damit der Auftrag genau passt.</p>
+   <div class="acts"><button class="btn pri" id="toQ">Weiter zu den Rückfragen</button></div>`;
+  const w=$('#wish');w.value=sh.wish;w.focus();
+  const upd=()=>{sh.wish=w.value;drafts[sh.g?sh.g.id:'_new']=w.value;saveDraft();$('#toQ').disabled=!w.value.trim()};
+  w.addEventListener('input',upd);upd();
+}
+async function step2(){
+  sh.step=2;steps(2);
+  $('#shBody').innerHTML=`<div class="load">Claude überlegt sich Rückfragen …</div>`;
+  if(!sh.qs){
+    let qs=null;const s=await sampler();
+    if(s){try{
+      const g=sh.g;
+      const ask=`Du hilfst, einen Auftrag für ein iPad-Spiel vorzubereiten, das Claude Code danach baut.
+${sh.mode=='edit'?`Bestehendes Spiel: "${g.t}" (${g.g}, ${g.p}). Beschreibung: ${g.d}\nGewünschte Änderung: ${sh.wish}`:`Neue Spielidee: ${sh.wish}`}
+Stelle höchstens 3 kurze Rückfragen auf Deutsch, deren Antwort den Bau wirklich verändert (nichts, was schon klar ist). Je Frage 2 bis 4 knappe Antwortmöglichkeiten.
+Antworte nur mit JSON: {"questions":[{"q":"Frage?","options":["A","B","C"]}]}`;
+      const r=await s.json(ask,{modelTier:'quick'});
+      const arr=(r&&r.questions)||[];
+      qs=arr.slice(0,3).filter(x=>x&&x.q&&Array.isArray(x.options)).map(x=>({q:String(x.q),o:x.options.slice(0,4).map(String)}));
+      if(!qs.length)qs=null;
+    }catch(e){qs=null}}
+    sh.qs=qs||FALLBACK[sh.mode];sh.ai=!!qs;
+  }
+  if(sh.step!=2)return;
+  $('#shBody').innerHTML=`<p class="hint">${sh.ai?'Rückfragen von Claude zu deinem Wunsch.':'Standard-Rückfragen.'} Alles ist freiwillig – offene Punkte klärt Claude Code selbst.</p>
+   <div class="qs">${sh.qs.map((x,i)=>`<div class="qq"><label class="l">${esc(x.q)}</label><div class="sugg">${x.o.map(o=>`<button class="chip" data-qi="${i}" data-o="${esc(o)}" aria-pressed="${sh.ans[i]==o}">${esc(o)}</button>`).join('')}</div><input class="own" data-own="${i}" placeholder="Eigene Antwort" value="${esc(sh.ans[i]&&!x.o.includes(sh.ans[i])?sh.ans[i]:'')}"></div>`).join('')}</div>
+   <div class="acts"><button class="btn" id="back1">Zurück</button><button class="btn pri" id="toP">Auftrag erstellen</button></div>`;
+  document.querySelectorAll('[data-own]').forEach(inp=>inp.addEventListener('input',()=>{const i=+inp.dataset.own;sh.ans[i]=inp.value;document.querySelectorAll(`[data-qi="${i}"]`).forEach(b=>b.setAttribute('aria-pressed','false'))}));
+}
+function buildPrompt(){
+  const g=sh.g,L=[];
+  const done=sh.qs.map((x,i)=>sh.ans[i]&&sh.ans[i].trim()?`- ${x.q} → ${sh.ans[i].trim()}`:'').filter(Boolean);
+  if(sh.mode=='edit'){
+    L.push(`/feature ${g.t}`,'',`Spiel: ${g.t} – Artifact ${href(g)}`);
+    L.push(g.repo?`Quelle: games/${g.id}/index.html, Doc: claude/${g.id}.md`:`Noch nicht im Repo: zuerst den Live-Stand des Artifacts nach games/${g.id}/index.html übernehmen und claude/${g.id}.md anlegen.`);
+    L.push('',`Wunsch: ${sh.wish.trim()}`);
+  }else{
+    L.push(`/gamecreation ${sh.wish.trim()}`);
+  }
+  if(done.length)L.push('','Schon geklärt (aus der Spielebibliothek):',...done);
+  L.push('','Stell gern weitere Rückfragen, wenn noch etwas offen ist, das den Bau verändert.');
+  L.push(sh.mode=='edit'?`Danach in der Spielebibliothek (games/bibliothek/index.html) das Datum „at“ von ${g.id} aktualisieren und die Bibliothek neu veröffentlichen.`:'Nach dem Veröffentlichen das Spiel in die Spielebibliothek eintragen (games/bibliothek/index.html, Array GAMES) und die Bibliothek neu veröffentlichen.');
+  return L.join('\n');
+}
+function step3(){
+  sh.step=3;steps(3);const txt=buildPrompt();
+  $('#shBody').innerHTML=`<label class="l">Dein Auftrag für Claude Code</label><pre class="out" id="out"></pre>
+   <ol class="how"><li>Auftrag kopieren.</li><li>Claude Code öffnen und eine Sitzung mit dem Repo <b>NYGames</b> starten.</li><li>Einfügen und senden – der Skill ${sh.mode=='edit'?'<b>feature</b>':'<b>gamecreation</b>'} übernimmt.</li></ol>
+   <div class="acts"><button class="btn" id="back2">Zurück</button><button class="btn" id="copy">Kopieren</button><a class="btn pri" href="https://claude.ai/code" id="openCC">Claude Code öffnen</a></div>`;
+  $('#out').textContent=txt;
+}
+$('#sheet').addEventListener('click',async e=>{
+  if(e.target.id=='sheet'||e.target.id=='shX'){closeSheet();return}
+  const sg=e.target.closest('[data-sug]');
+  if(sg){const w=$('#wish');w.value=(w.value.trim()?w.value.trim()+(/[.!?]$/.test(w.value.trim())?' ':', '):'')+sg.dataset.sug;w.dispatchEvent(new Event('input'));w.focus();return}
+  const qb=e.target.closest('[data-qi]');
+  if(qb){const i=+qb.dataset.qi;sh.ans[i]=qb.getAttribute('aria-pressed')=='true'?'':qb.dataset.o;
+    document.querySelectorAll(`[data-qi="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o==sh.ans[i])));
+    const o=document.querySelector(`[data-own="${i}"]`);if(o)o.value='';return}
+  const id=e.target.id;
+  if(id=='toQ'){if(sh.wishSent!==sh.wish){sh.qs=null;sh.ans={};sh.wishSent=sh.wish}step2()}
+  else if(id=='back1')step1();
+  else if(id=='toP')step3();
+  else if(id=='back2')step2();
+  else if(id=='copy'){const b=e.target;try{await navigator.clipboard.writeText($('#out').textContent);b.textContent='Kopiert ✓'}catch(err){const r=document.createRange();r.selectNodeContents($('#out'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Markiert – jetzt kopieren'}}
+  else if(id=='openCC'){try{await navigator.clipboard.writeText($('#out').textContent)}catch(err){}}
+});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#sheet').hidden)closeSheet()});
+
 render();
+sampler();
 }
 </script>
 </body>
