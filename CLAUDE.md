@@ -1,0 +1,7 @@
+# NYGames
+
+iPad-Spiele als Claude-Artifacts. Quelle je Spiel: `games/<spiel>/index.html`, Projekt-Doc: `claude/<spiel>.md`.
+
+- Neue Features, Änderungen, Balancing oder Fehler für ein **bestehendes** Spiel → immer den Skill `feature` nutzen.
+- Ein **neues** Spiel aus einer Idee → Skill `gamecreation` (`/gamecreation`, mit Web-Recherche zu ähnlichen Spielen). `ipad-arcade-spiel` ist die ältere Variante ohne Recherche.
+- Antworten und Doku auf Deutsch.
