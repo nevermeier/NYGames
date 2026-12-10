@@ -403,8 +403,13 @@ const FALLBACK={
        {q:'Was ist dir dabei am wichtigsten?',o:['Spielspaß','Optik','Schwierigkeit / Balancing','Stabilität']},
        {q:'Für wen ist die Änderung?',o:['Allein spielen','Zu zweit spielen','Beides']}],
  new:[{q:'Wie viele Spieler?',o:['1 Spieler gegen KI','2 an einem iPad','2 auf zwei iPads','1–2 wählbar']},
+      {q:'Wie wird gesteuert?',o:['Virtueller Joystick + Tasten','Tippen und Wischen','Ziehen und Loslassen','Du entscheidest']},
       {q:'Welche Optik?',o:['Neon','Comic','Pixel-Art','Du entscheidest']},
-      {q:'Wie lang ist eine Runde?',o:['1–3 Minuten','5–10 Minuten','Endlos mit Highscore']}]
+      {q:'Wie ist der Spielfortschritt?',o:['Level mit Sternen','Wellen mit Boss','Endlos mit Highscore','Kampagne mit Story']},
+      {q:'Wie lang ist eine Runde?',o:['1–3 Minuten','5–10 Minuten','Länger']},
+      {q:'Wie schwer soll es sein?',o:['Leicht, für alle','Mittel mit Stufen','Fordernd']},
+      {q:'Was gibt es freizuschalten?',o:['Figuren / Skins','Waffen / Upgrades','Level / Welten','Nichts, reines Arcade']},
+      {q:'Was muss ins erste Release?',o:['Kernspiel mit einem Modus','Kernspiel + Fortschritt','Möglichst viel auf einmal']}]
 };
 let sh={},openTip=null;
 function closeTip(){if(!openTip)return;const c=openTip.closest('.card');if(c)c.classList.remove('tipon');openTip.remove();document.querySelectorAll('[data-info][aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));openTip=null}
@@ -463,7 +468,8 @@ Antworte nur mit JSON: {"ideas":["…","…","…"]}`,{modelTier:'quick'});
   const b2=$('#ideas');if(!b2||!sh.g||sh.g.id!==g.id||sh.step!==1)return;
   b2.insertAdjacentHTML('beforeend',L.map(x=>`<button class="chip idea ai" data-sug="${esc(x)}" title="Vorschlag von Claude">✦ ${esc(x)}</button>`).join(''));
 }
-function cleanQs(r){return ((r&&r.questions)||[]).filter(x=>x&&x.q&&Array.isArray(x.options)).slice(0,10).map(x=>({q:String(x.q),o:x.options.slice(0,4).map(String)}))}
+const NEWQ=`Aus dieser Idee soll ein sauberes, gutes iPad-Spiel entstehen. Prüfe dafür selbst, welche dieser Punkte die Idee schon beantwortet und welche noch offen sind: 1) Spielziel und Kernmechanik, 2) Spieler und Modus (allein gegen KI, zu zweit an einem iPad, online), 3) Steuerung per Touch, 4) Optik und Stimmung, 5) Fortschritt (Level, Wellen, Kampagne, endlos), 6) Rundenlänge, 7) Schwierigkeit und KI, 8) Belohnungen und Freischaltbares, 9) Sound und Musik, 10) was das erste Release unbedingt enthalten muss. Stelle zu jedem offenen Punkt, der das Spiel wirklich verändert, eine Frage – meist 5 bis 12, bei einer sehr ausführlichen Idee weniger.`;
+function cleanQs(r){return ((r&&r.questions)||[]).filter(x=>x&&x.q&&Array.isArray(x.options)).slice(0,12).map(x=>({q:String(x.q),o:x.options.slice(0,4).map(String)}))}
 async function moreQs(btn){
   const s=await sampler();if(!s){btn.textContent='Nur in claude.ai verfügbar';return}
   btn.disabled=true;btn.textContent='Claude prüft …';
@@ -471,9 +477,9 @@ async function moreQs(btn){
   try{const r=await s.json(`Du hilfst, einen Auftrag für ein iPad-Spiel vorzubereiten, das Claude Code danach baut.
 ${sh.mode=='edit'?`Bestehendes Spiel: "${g.t}". Schon eingebaut: ${(g.f||[]).join('; ')}\nGewünschte Änderung: ${sh.wish}`:`Neue Spielidee: ${sh.wish}`}
 Bisherige Rückfragen und Antworten:\n${done}
-Prüfe, ob für ein wirklich gutes Ergebnis noch etwas Wichtiges offen ist, auch was sich aus den Antworten neu ergibt. Wenn ja: so viele neue Fragen wie nötig (0 bis 6), nichts doppelt. Wenn alles klar ist: leere Liste.
+Prüfe, ob für ein wirklich gutes Ergebnis noch etwas Wichtiges offen ist, auch was sich aus den Antworten neu ergibt. Wenn ja: so viele neue Fragen wie nötig (0 bis ${sh.mode=='new'?8:6}), nichts doppelt.${sh.mode=='new'?' Achte darauf, dass am Ende Spielziel, Spieler, Steuerung, Optik, Fortschritt, Schwierigkeit und Umfang des ersten Release geklärt sind.':''} Wenn alles klar ist: leere Liste.
 Antworte nur mit JSON: {"reason":"Ein Satz","questions":[{"q":"Frage?","options":["A","B"]}]}`);
-    const add=cleanQs(r).filter(x=>!sh.qs.some(y=>y.q==x.q)).slice(0,Math.max(0,16-sh.qs.length));
+    const add=cleanQs(r).filter(x=>!sh.qs.some(y=>y.q==x.q)).slice(0,Math.max(0,20-sh.qs.length));
     if(add.length){sh.qs.push(...add);sh.why=String(r.reason||'');sh.round=(sh.round||1)+1;step2()}
     else{btn.textContent='Alles geklärt ✓'}
   }catch(e){btn.disabled=false;btn.textContent='Erneut prüfen'}
@@ -487,7 +493,7 @@ async function step2(){
       const g=sh.g;
       const ask=`Du hilfst, einen Auftrag für ein iPad-Spiel vorzubereiten, das Claude Code danach baut.
 ${sh.mode=='edit'?`Bestehendes Spiel: "${g.t}" (${g.g}, ${g.p}). Beschreibung: ${g.d}\nSchon eingebaut: ${(g.f||[]).join('; ')}\nGewünschte Änderung: ${sh.wish}`:`Neue Spielidee: ${sh.wish}`}
-Prüfe zuerst selbst anhand dieses Inputs, was für ein wirklich gutes Ergebnis noch unklar ist (z. B. Umfang, Spielablauf, Steuerung, Optik, Schwierigkeit, Belohnungen, Zielgruppe). Lege danach selbst fest, wie viele Rückfragen nötig sind: ein sehr konkreter Wunsch braucht wenige, ein vager oder großer Wunsch mehr (2 bis 10). Frage nichts, was schon klar ist, und nur, was den Bau wirklich verändert. Kurze Fragen auf Deutsch, je 2 bis 4 knappe Antwortmöglichkeiten.
+${sh.mode=='new'?NEWQ:`Prüfe zuerst selbst anhand dieses Inputs, was für ein wirklich gutes Ergebnis noch unklar ist (z. B. Umfang, Spielablauf, Steuerung, Optik, Schwierigkeit, Belohnungen, Zielgruppe). Lege danach selbst fest, wie viele Rückfragen nötig sind: ein sehr konkreter Wunsch braucht wenige, ein vager oder großer Wunsch mehr (2 bis 10).`} Frage nichts, was schon klar ist, und nur, was den Bau wirklich verändert. Kurze Fragen auf Deutsch, je 2 bis 4 knappe Antwortmöglichkeiten.
 Antworte nur mit JSON: {"reason":"Ein Satz, warum so viele Fragen nötig sind","questions":[{"q":"Frage?","options":["A","B","C"]}]}`;
       const r=await s.json(ask);
       qs=cleanQs(r);if(qs.length)sh.why=String(r.reason||'');else qs=null;

@@ -72,6 +72,11 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Der Auftrag an Claude Code fordert ebenfalls, selbst zu prüfen, was offen ist, und so viele Rückfragen wie nötig zu stellen.
 - Sync: Kampfkreis (neu, Motiv `versus`) und Strich-Legion v2.0 aus der Live-Bibliothek übernommen.
 
+### 5.4 Rückfragen für neue Spiele
+- „Neues Spiel“: Claude prüft eine Checkliste mit 10 Punkten (Ziel, Spieler, Steuerung, Optik, Fortschritt, Rundenlänge, Schwierigkeit, Belohnungen, Sound, Umfang erstes Release) und fragt die offenen Punkte, meist 5–12 Fragen. In Folgerunden kommen bis zu 8 Fragen dazu, insgesamt höchstens 20.
+- Standardfragen ohne Claude: 8 statt 3.
+- Skill `gamecreation`: dieselbe Checkliste, beliebig viele gebündelte Runden; gebaut wird erst, wenn Ziel, Spieler, Steuerung, Optik, Fortschritt und MVP-Umfang feststehen.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
