@@ -1,0 +1,48 @@
+# Neonnatter
+
+Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen. Vorbild für die Mechanik: Slither.io (Name, Figuren und Grafik sind eigen).
+
+- Artifact: https://claude.ai/artifact/JQtpVA2trXoYo38tJjAQDt
+- Quelle: `games/neonnatter/index.html` (eine eigenständige HTML-Datei)
+
+## Entscheidungen
+
+- Spieler: allein gegen 14 KI-Schlangen
+- Optik: Neon-Leuchten auf dunkler Arena mit Gitter, pinker Leuchtrand
+- Steuerung: schwebender Joystick (erscheint unter dem linken Daumen), Boost mit dem rechten Daumen (ganze rechte Hälfte); Tastatur (Pfeile/A-D, Leertaste) und Maus als Alternative
+
+## Recherche (nur Mechaniken übernommen)
+
+- Kernschleife: Futter fressen, wachsen, andere abschneiden; Kopf in fremden Körper = Tod, Körper zerfällt zu Futter
+- Boost kostet Masse und hinterlässt eine Futterspur; Einkreisen und Abschneiden als Taktiken
+- Feste Joysticks in der Ecke gelten als fummelig und schlecht für enge Kurven → schwebender Joystick
+- Live-Bestenliste als Motivation; Kritik an Trägheit und Lag → direkte Lenkung, lokal ohne Netz
+- Eigene Idee: Krone für die längste KI-Schlange, Kopfgeld (+500) und größere Futterwolke, wenn man sie erledigt
+- Quellen: [iMore Tipps](https://www.imore.com/slitherio-tips-tricks-and-cheats), [Boost-Guide](https://iogameguide.pages.dev/guides/slither-io-boost), [Game Developer Analyse](https://gamedeveloper.com/design/what-can-teach-us-slither-io-about-game-design-and-what-would-i-change-), [Pocket Gamer Kritik](https://www.pocketgamer.com/slither-io/7-reasons-why-slither-io-sucks), [Pocket Gamer Steuerung](https://www.pocketgamer.com/slither-io/which-control-scheme-is-the-best-in-slither-io), [148Apps Steuerung](https://www.148apps.com/news/which-of-the-three-slitherio-control-schemes-is-best/), [AlternativeTo](https://alternativeto.net/software/slither-io/)
+
+## Technik
+
+- Canvas 2D, Arena-Radius 2800, Kamera zoomt mit wachsender Schlange heraus
+- Schlangenkörper als Punktpfad (Abstand 8), gezeichnet als Leuchtstrich mit Streifen; Kollision über Raster (Zellen 80)
+- KI: Futtersuche (Wert/Abstand, bevorzugt voraus), Jagd auf kleinere Schlangen (vor den Kopf schneiden), Ausweichen per Strahlen-Vorausschau, Randmeidung
+- Pointer Events mit Multi-Touch, `requestAnimationFrame` mit gedeckelter Delta-Zeit, Pause bei `visibilitychange`
+- WebAudio-Töne nach erstem Tap; Rekord und Farbe in `localStorage` (`neonnatter.v1`, mit try/catch)
+
+## Release 1 (fertig)
+
+- Arena mit 14 KI-Schlangen (4 große zum Start), Nachrücken nach 2–4,5 s
+- Futter, Magnet-Sog, Boost mit Massenverlust, Tod an Rand oder fremdem Körper, Zerfall zu Futter
+- Krone + Kopfgeld, Meldungen bei erledigten Schlangen
+- HUD: Länge, erledigt, Bestenliste (Top 8 + eigener Platz), Minikarte, Boost-Knopf, Pause
+- Titel mit 8 Farben und Rekord, Game-over mit Länge/erledigt/bestem Platz/Zeit, Nochmal
+
+## Release 2 (geplant)
+
+- KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling
+- Power-ups: Magnet, Geist (kurz durch Körper fahren), Schild, Doppelfutter
+- Skins/Muster zum Freischalten
+
+## Release 3 (geplant)
+
+- Modi: Zeitrennen (3 min), Überleben, 2 Spieler gegenüber
+- Erfolge, Schwierigkeitsstufen, Feinschliff (Partikel, Kamera-Wackeln, Musik)
