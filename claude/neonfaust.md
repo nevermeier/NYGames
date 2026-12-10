@@ -72,6 +72,55 @@ Stickman-Kampfspiel (Mixed Martial Arts) im Neon-Look, iPad quer, 1 Spieler gege
   - Waffe ×3, Waffe·Waffe·Tritt (Klingenwirbel / Stab-Heber / Nunchaku-Sturm), Waffe in der Luft (Fallschnitt).
 - Größere Oberfläche: größere Leisten, Schrift und Buttons; Button-Feld mit 7 Tasten.
 
+## Release 3.7 (fertig): Klingen-Champions und flüssigere Animationen
+
+- 3 Klingen-Champions, die nur mit dem Schwert kämpfen (13 Champions insgesamt). Schlag/Tritt heißen bei ihnen Hieb, Schnitt, Stich oder Stoß. Aufgehobene Waffen schärfen die Klinge (+30 Super-Leiste).
+  - Kenjutsu (Katana, sofort spielbar): Kesagiri, Tsubame-Gaeshi, Kirikaeshi, Spezial „Iai-Blitzschnitt“ (Ziehschnitt mit Ausweichen), Super „Mondklinge“ mit Klingenwelle.
+  - Fechten (Rapier, 40 Gegner insgesamt besiegen): längste Reichweite, Stich-Serien, Ausfall, Flèche, Spezial „Parade-Riposte“, Super „Hundert Stiche“.
+  - Langschwert (2 Bosse besiegen): Zornhau, Zwerchhau, Schielhau, Krumphau-Wirbel, Spezial „Scheitelhau“ mit Schockwelle, Super „Sturm der Klingen“.
+  - Eigene Kampfhaltung (Kamae) im Stand und beim Laufen; Katana, Rapier und Langschwert sind unterschiedlich gezeichnet.
+- Flüssigere Animationen (aus der Recherche: kurze Ausholbewegung, längeres Nachschwingen, Wischeffekte, Treffer-Freeze):
+  - Ausholbewegung vor langsameren Angriffen, leichtes Überschwingen beim Treffen, weiches Zurückfedern.
+  - Klingen-Wischspur (gefüllter Bogen) bei allen Waffenhieben.
+  - Squash & Stretch bei Treffern, Landungen und Angriffsbeginn.
+  - Nachbilder bei schnellen Dashes und Teleports.
+  - Kamera-Zoom-Stoß bei Finishern und Superattacken.
+  - Zwei Treffer-Reaktionen (nach hinten geschleudert / nach vorn gekrümmt).
+- Champion-Auswahl jetzt 7 Karten breit (auch auf dem iPad mini), Werte im Infokasten; „Kämpfen“ steht über der Kombo-Liste.
+- iPad-Optimierung (Smoke-Test des Skills `feature`): Ersatzschrift Avenir Next Condensed, falls Teko offline fehlt; Button-Texte verkleinern sich automatisch, bis sie passen. Smoke-Test: 60 fps, keine Fehler, nichts abgeschnitten auf 1024×768 und 1366×1024.
+- Recherche-Quellen: [Kenjutsu](https://en.wikipedia.com/wiki/Kenjutsu), [Iaido](https://fightingarts.com/iaido/), [Melee-Animation](https://www.slynyrd.com/blog/2018/9/8/pixelblog-9-melee-attacks), [Juicy Attacks](https://www.gdquest.com/library/juicy_attack), [12 Animationsprinzipien in Spielen](https://www.gamedeveloper.com/production/the-12-principles-of-animation-in-video-games).
+
+## Release 3.8 (fertig): Kampfgefühl und 3 neue Champions
+
+- **Natürlichere Körpermechanik:** Schultern drehen mit dem Schlagarm mit, die Hüfte schiebt beim Tritt nach vorn, Arme und Beine setzen an versetzten Schulter-/Hüftpunkten an. Bei jedem Schlag macht die Figur einen kleinen Schritt nach vorn; nach dem Treffer schwingt der Arm nach (Follow-through), bevor er in die Grundhaltung zurückgeht.
+- **Eigene Kampfhaltung je Stil** (Tabelle `STN`): Boxer-Deckung mit Hüpfen, Muay-Thai-Langdeckung, Judo-Griffhaltung, Capoeira-Ginga (wiegt zwischen zwei Haltungen), Sumo breit, Wing Chun eng, Ninja tief usw. Auch beim Laufen bleiben die Arme in der Haltung.
+- **Trefferzonen:** Jede Attacke trifft Kopf, Körper oder Beine (`m.zone`, aus der Pose berechnet). Kopftreffer reißen den Kopf nach hinten, Körpertreffer krümmen nach vorn, Beintreffer knicken ein (`hurtL`). Funken erscheinen auf Zonenhöhe. Ein Feder-Rückstoß (`rk/rkv`) lässt den Körper nachfedern.
+- **Aufprall:** Hart fallende Gegner prallen einmal vom Boden ab. Beim letzten K.O. einer Welle gibt es Zeitlupe und Zoom.
+- **Finisher-Effekte je Stil** (`s.fx`, `impactFX`): Ring, Funkenstern, Klingenkreuz, Rauch, Beben oder Windstoß bei Finishern, Spezial, Super und kritischen Treffern.
+- **Boxen überarbeitet:** „Eins-Zwei-Knockout“ als 3-Treffer-Finisher.
+- **Neue Champions:**
+  - **Bōjutsu** (Bō-Stab, Waffen-Champion): größte Reichweite, Windmühle, Bergspalter mit Schockwelle, Stabsprung, Super „Tornado-Stab“. Freischalten: Welle 6 oder Strecke 3.
+  - **Kali** (zwei Stöcke): Hiebe treffen doppelt, Stockhagel, Spezial „Entwaffnen“ reißt Schilde weg, Super „Tausend Schläge“. Freischalten: 5 Herausforderungen.
+  - **Krav Maga**: Knie, Ellbogen, Takedown, Spezial „Abwehr-Gegenschlag“ (unverwundbar + Knie-Serie, bricht Schilde). Freischalten: insgesamt 10 Konter (`rec.parT`).
+- Champion-Auswahl mit 8 Spalten (16 Champions), lange Namen etwas kleiner.
+
+## Release 3.9 (fertig): Kombos aller Champions überarbeitet
+
+- **Posen-Folgen in Kombos** (`seq`): Mehrfach-Treffer wechseln pro Treffer die Technik statt eine Pose zu halten, mit weichem Übergang (Nachschwingen → Ausholen → Treffer). Einzel-Posen-Serien holen bei jedem Treffer neu aus. Trefferzone, Funken und Schweif folgen der aktuellen Technik.
+- **8 neue Posen:** Rückhand (`bfist`), Drehferse (`heel`), Seitwärtstritt (`sidek`), Flugtritt (`flyk`), Ellbogen von oben (`elbowD`), Tigerklaue (`tiger`), Kranich (`crane`), Schulterramme (`shoulder`).
+- **Änderungen je Champion** (Tabelle `RW`):
+  - Kung Fu: „Fünf Tiere“ (Tiger, Kranich, Handfläche, Handkante, Steigtritt), „Drehender Doppeltritt“, Kranichschnabel in Kranichhaltung, Phönix-Wirbel mit Drehferse.
+  - Boxen: Eins-Zwei-Knockout als Jab-Cross-Haken, Haken-Hagel mit 8 Treffern aus allen Schlägen.
+  - Muay Thai: Ellbogen-Regen von der Seite und von oben, Rundtritt-Sense als Low-Kick + hoher Rundtritt, Clinch-Knie endet mit Ellbogen, „Acht Waffen“ nutzt wirklich Faust, Ellbogen, Knie und Schienbein.
+  - Taekwondo: Dreifach-Tritt (Front, hoch, Drehferse), neuer „Yop-Chagi“ (Seitwärtstritt), Tornado-Tritt mit Flugtritt und Axt-Tritt.
+  - Judo: neuer Wurf „Uchi-Mata“ (Tritt · Tritt), Fegetritt heißt „De-Ashi-Barai“, stärkere Kreis- und O-Soto-Würfe.
+  - Karate: „Ura-Ken“ (Rückhand, bricht Schilde), Yoko-Geri-Kette mit Seitwärtstritt und Drehferse, Tausend Fäuste mit 12 Treffern.
+  - Capoeira: „Queixada“ (Drehtritt mit Ausweichen), Martelo-Kette mit Drehferse.
+  - Ninjutsu: Schattenschnitt aus Handkante, Klaue und Ellbogen, Sichelwirbel mit Drehferse, stärkerer Fallender Mond.
+  - Sumo: Ansturm und Kopfstoß als Schulterramme, Hundert Hände mit Abschluss-Ramme.
+  - Wing Chun: Tan-Da als Abwehr + Faust, Biu-Jee als Fingerstoß, Kettenfaust endet mit Handfläche, Super endet mit Stopptritt.
+  - Kenjutsu, Fechten, Langschwert, Bōjutsu, Kali, Krav Maga: Finisher und Supers wechseln die Hieb-/Stich-/Schlagrichtung pro Treffer.
+
 ## Release 4 (geplant)
 
 - Story-Modus „Weg der Neonfaust“: Karte mit 12 Stationen über alle Arenen, kurze Dialogtafeln vor den Bossen, eigene Siegbedingungen je Station (z. B. „nur Würfe“, „überlebe 60 s“, „besiege den Meister ohne Super“)

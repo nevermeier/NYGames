@@ -15,7 +15,8 @@ Projektaufbau (so liegen alle Spiele):
 
 ## 1. Spiel finden und Stand abgleichen
 
-- Spiel aus der Anfrage bestimmen (`ls games/`, Titel in `claude/*.md`). Ist nur ein Spiel da oder der Name eindeutig: nicht nachfragen. Sonst eine Rückfrage per AskUserQuestion.
+- Spiel aus der Anfrage bestimmen (`ls games/`, Titel in `claude/*.md`, Katalog `GAMES` in `games/bibliothek/index.html`). Ist nur ein Spiel da oder der Name eindeutig: nicht nachfragen. Sonst eine Rückfrage per AskUserQuestion.
+- Liegt das Spiel noch nicht im Repo (nur als Artifact, z. B. Auftrag aus der Spielebibliothek mit „Noch nicht im Repo“): Artifact komplett mit `read_artifact` lesen, als `games/<id>/index.html` speichern (id wie im Bibliotheks-Katalog), `claude/<id>.md` mit Artifact-Link, kurzer Beschreibung und „Release 1 (vorhanden)“ anlegen, im Katalog `repo:1` setzen.
 - `claude/<spiel>.md` komplett lesen: Entscheidungen, Technik, bisherige Releases und geplante Punkte gelten weiter.
 - Slug aus dem Artifact-Link im Doc nehmen, `get_artifact` aufrufen → Version und `read`-Modus merken (für `base_version` und `shared_live`).
 - Live-Stand mit der Datei im Repo vergleichen (`read_artifact` → in den Scratchpad schreiben → `diff`). Weicht er ab, wurde das Artifact außerhalb des Repos geändert: Live-Stand übernehmen, wenn er neuer ist; bei Unklarheit nachfragen. Niemals still überschreiben.
@@ -24,6 +25,7 @@ Projektaufbau (so liegen alle Spiele):
 
 - Jeden Wunsch in einem Satz zurückspiegeln: was ändert sich für den Spieler sichtbar?
 - Rückfragen nur, wenn ein Wunsch mehrdeutig ist und die Antwort den Bau verändert (max. 3, ein AskUserQuestion-Aufruf). Sonst sinnvollen Standard wählen und in der Zusammenfassung nennen.
+- Enthält der Auftrag „Schon geklärt (aus der Spielebibliothek)“, gelten diese Antworten: nicht noch einmal fragen, nur wirklich offene Punkte.
 - Einordnen:
   - kleine Korrektur/Balancing → Zwischenversion (z. B. 3.5 → 3.6)
   - größere Feature-Gruppe → nächstes Release; passt ein Wunsch zu einem geplanten Punkt im Doc, diesen Punkt umsetzen statt etwas Paralleles zu bauen
@@ -93,3 +95,14 @@ Kurz auf Deutsch:
 - Testergebnis (fps, Fehler: ja/nein) und was nur auf dem echten iPad prüfbar ist (Gefühl, Balancing),
 - Link zum Artifact,
 - Angebot für den nächsten Schritt (z. B. nächsten geplanten Punkt aus dem Doc).
+
+## Spielebibliothek nachziehen
+
+- Nach dem Veröffentlichen in `games/bibliothek/index.html` beim Eintrag des Spiels:
+  - `v` (Version) erhöhen: kleine Änderung oder Fehler → letzte Stelle (3.9 → 3.9.1, 1.0 → 1.1), neues Release → nächste Stufe (3.9 → 4.0); dieselbe Nummer wie im Projekt-Doc und in der Commit-Nachricht
+  - `n` (Anzahl Updates) um 1 erhöhen, `up` auf die aktuelle Zeit setzen (ISO, UTC, z. B. `2026-12-10T14:05:00Z`)
+  - vorn in `log` einen Eintrag `{v, at, t}` anfügen (`t` = kurze Zusammenfassung, max. 12 Wörter); höchstens 10 Einträge behalten
+  - `d`/`p` anpassen, falls sich Beschreibung oder Spielerzahl geändert haben
+- `f` (schon eingebaut, 3–6 kurze Punkte für die Info-Blase) um die neuen Features ergänzen bzw. zusammenfassen; umgesetzte Punkte aus `i` (Verbesserungsideen) entfernen und 1–2 neue, darauf aufbauende Ideen ergänzen (z. B. aus „Release N (geplant)“ im Projekt-Doc).
+- Bibliothek mit `edit_version` neu veröffentlichen (Slug in `claude/bibliothek.md`), im selben Commit mitnehmen.
+- Abschluss: Arbeits-Branch pushen, Pull Request gegen den Standard-Branch erstellen und mergen (squash). Bei Konflikt den Standard-Branch hereinmergen, in `games/bibliothek/index.html` beide Änderungen behalten, erneut pushen und mergen.
