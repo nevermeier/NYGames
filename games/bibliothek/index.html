@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>NY Games Bibliothek</title>
-<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele. Jedes Spiel erscheint als illustrierte Cover-Kachel, ein Tipp öffnet sofort die neueste Version. Mit Suche, Filtern nach Genre und Spielerzahl, Favoriten und Weiterspielen-Leiste, gestaltet wie der Startbildschirm einer modernen Spielkonsole. Über Verbessern und Neues Spiel beschreibt man einen Wunsch, beantwortet Rückfragen und startet damit direkt eine Claude-Code-Sitzung, die das Spiel umbaut.">
+<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele. Jedes Spiel erscheint als illustrierte Cover-Kachel, ein Tipp öffnet sofort die neueste Version. Mit Suche, Filtern nach Genre und Spielerzahl, Favoriten und Weiterspielen-Leiste, gestaltet wie der Startbildschirm einer modernen Spielkonsole. Eine Info-Blase zeigt, was jedes Spiel schon kann. Über Verbessern (mit passenden Vorschlägen) und Neues Spiel beschreibt man einen Wunsch, beantwortet Rückfragen und startet damit direkt eine Claude-Code-Sitzung, die das Spiel umbaut.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -71,11 +71,12 @@ select.chip{appearance:none;-webkit-appearance:none;padding-right:34px;backgroun
 
 /* Raster */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-bottom:20px}
-.card{position:relative;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 10px 28px -18px rgba(0,0,0,.5);
+.card{position:relative;border-radius:22px;background:var(--card);box-shadow:0 10px 28px -18px rgba(0,0,0,.5);
   transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(0,0,0,.6)}
 .card:active{transform:scale(.98)}
-.card a.cov{display:block;position:relative;aspect-ratio:4/3;text-decoration:none}
+.card a.cov{display:block;position:relative;aspect-ratio:4/3;text-decoration:none;overflow:hidden;border-radius:22px 22px 0 0}
+.card.tipon{z-index:6}
 .card a.cov svg{position:absolute;inset:0;width:100%;height:100%}
 .card a.cov::after{content:"";position:absolute;inset:0}
 .card .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -94,7 +95,20 @@ select.chip{appearance:none;-webkit-appearance:none;padding-right:34px;backgroun
 .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mute);font-weight:700}
 .empty button{margin-top:12px}
 footer{color:var(--mute);font-size:13px;padding:10px 0 40px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
-.edit{right:62px}
+.edit{right:62px}.info{right:114px}
+.info[aria-expanded=true]{background:var(--acc);color:#1a1322}
+.tip{position:absolute;top:62px;right:10px;left:10px;z-index:4;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px 16px;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.55);border:1.5px solid var(--line);font-size:14px;line-height:1.4}
+.tip::before{content:"";position:absolute;top:-8px;right:124px;width:14px;height:14px;background:var(--card);border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);transform:rotate(45deg)}
+.tip b{display:block;font-size:13px;color:var(--acc2);margin-bottom:6px}
+.tip ul{margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.tip .btn{height:40px;font-size:14px;padding:0 16px}
+.have{border-radius:16px;background:var(--bg2);padding:10px 14px;font-size:14px}
+.have summary{cursor:pointer;font-weight:800;min-height:28px;display:flex;align-items:center}
+.have ul{margin:6px 0 2px;padding-left:18px;color:var(--mute)}
+.idea{height:auto!important;min-height:40px;padding:8px 14px!important;text-align:left;line-height:1.3}
+.idea.ai{border-style:dashed}
+.slabel{font-size:13px;font-weight:800;color:var(--mute);margin:2px 0 -4px}
 .newbtn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:24px;border:0;background:var(--acc);color:#1a1322;font:800 16px Manrope,system-ui,sans-serif;cursor:pointer}
 .newbtn svg{width:18px;height:18px}
 .add{border:2px dashed var(--line);background:transparent;box-shadow:none;display:grid;place-items:center;text-align:center;gap:6px;padding:30px 16px;cursor:pointer;color:var(--mute);font:700 15px Manrope,system-ui,sans-serif;min-height:260px;border-radius:22px}
@@ -130,7 +144,7 @@ footer{color:var(--mute);font-size:13px;padding:10px 0 40px;display:flex;gap:16p
 .sent{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--bg2)}
 .sent b{font-size:17px}.sent.err{background:light-dark(#ffe3dc,#3d1d22)}
 .jobs{margin-top:18px;display:flex;flex-direction:column;gap:8px}
-.jobs h3{font:700 15px Manrope,system-ui,sans-serif;color:var(--mute);margin:0}
+.jobs[hidden]{display:none}.jobs h3{font:700 15px Manrope,system-ui,sans-serif;color:var(--mute);margin:0}
 .job{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-decoration:none}
 .job svg{width:44px;height:33px;border-radius:9px;flex:none}
 .job span{flex:1;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -186,22 +200,23 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
 <script>
 {
 /* Spiele-Katalog. Neues Spiel = neuer Eintrag. url = Artifact-Link ohne Version → öffnet immer die neueste Fassung.
+   f: schon eingebaute Features (Info-Bubble), i: passende Verbesserungsideen (Vorschläge im Dialog)
    art: Motiv des Covers, c: [Hintergrund oben, unten, Motivfarbe, Akzent], repo:1 = Quelle liegt schon in games/<id>/ */
 const GAMES=[
- {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte, wachse endlos und lass die KI-Schlangen gegen dich prallen.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',at:'2026-12-10',art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8'],repo:1},
- {id:'neonfaust',t:'Neonfaust',d:'Stickman-Kampfkunst mit 10 Stilen, Kombos, Bossen, Strecken-Modus und Koop zu zweit.',g:'Kampf',p:'1–2 Spieler',u:'AWPQWzmPgSavANSFJay2Gg',at:'2026-12-10',art:'fist',c:['#2a0a2e','#6b1240','#ff4f7b','#ffd166'],repo:1},
- {id:'pixelkart',t:'Pixel-Kart Duell',d:'Kart-Rennen in Pixel-Optik mit Drifts, Schanzen und 13 Waffen – auch zu zweit auf zwei iPads.',g:'Rennen',p:'1–2 Spieler',u:'9AYE2rPZiNYA9CgWGptwwA',at:'2026-12-09',art:'kart',c:['#3aa655','#1d6b3a','#ff5a3c','#fff3b0']},
- {id:'moorvogel',t:'Moorvogel-Jagd',d:'Jagdduell am Küchentisch: zwei Reviere Rücken an Rücken, runde Moorvögel und seltene Leuchttiere.',g:'Duell',p:'2 Spieler',u:'7EArp6cQL365tBtaM8WT7Q',at:'2026-12-09',art:'bird',c:['#7cc8ff','#bfe8ff','#5c3b2e','#ff9f43']},
- {id:'strichlegion',t:'Strich-Legion',d:'Echtzeit-Strategie mit Strichmännchen-Armeen, Schmiede, Feldzug und Titanen-Bossen.',g:'Strategie',p:'1 Spieler',u:'Pa67ops6bKcgNYgu1jS3RG',at:'2026-12-09',art:'castle',c:['#ffb86b','#ff7e5f','#3b2a4a','#fff1d6']},
- {id:'bombenkrater',t:'Bombenkrater',d:'Bomben legen, Wände sprengen: Duell gegenüber am selben iPad, jeder an seiner Kante.',g:'Duell',p:'2 Spieler',u:'1fY9fMr2SULeGBBUm8cFcG',at:'2026-12-08',art:'bomb',c:['#d3a76b','#a8743e','#12141c','#ff5a3c']},
- {id:'blaulicht',t:'Blaulicht City',d:'Verfolgungsjagd in der Stadt aus der Vogelperspektive – zwei Spieler, Orange gegen Cyan.',g:'Duell',p:'2 Spieler',u:'QkYkWthG96mBm2U9MYPk4w',at:'2026-11-29',art:'siren',c:['#2d3340','#4a5263','#2f9bff','#ff3b3b']},
- {id:'hasenkrater',t:'Hasenkrater',d:'Comic-Artillerie mit Hasen-Teams: Wind beachten, Waffe wählen, Krater sprengen.',g:'Strategie',p:'1–2 Spieler',u:'LbLLoQTRkKpFP4iK8UAHLo',at:'2026-10-16',art:'bunny',c:['#5fb8ff','#a8dcff','#ffffff','#ff7eb6']},
- {id:'neoninvasion',t:'Neon Invasion',d:'Klassischer Weltraum-Abwehrkampf gegen Wellen von Neon-Eindringlingen.',g:'Arcade',p:'1 Spieler',u:'TZZ3bb5zfXDYdMHqbrghhu',at:'2026-10-16',art:'invader',c:['#06000e','#1c0640','#b45cff','#3cf0ff']},
- {id:'neonarena',t:'Neon Arena',d:'Schnelle Arena-Action im dunklen Neon-Look.',g:'Arcade',p:'1 Spieler',u:'KdJjTgqcWLzt9PbQKsMJVy',at:'2026-10-16',art:'ring',c:['#0a0020','#2a0a55','#ff3ecf','#ffe14d']},
- {id:'neonasteroids',t:'Neon Asteroids',d:'Steuere dein Schiff durchs Asteroidenfeld und zerschieße die Brocken.',g:'Arcade',p:'1 Spieler',u:'3yAEj3bt3akmNYqJXSbGn2',at:'2026-10-16',art:'rock',c:['#020814','#0b2346','#5cf2ff','#ff8a3c']},
- {id:'neonttt',t:'Neon Tic Tac Toe',d:'Drei in einer Reihe, leuchtend – schnell eine Runde zwischendurch.',g:'Denken',p:'1–2 Spieler',u:'Ngwcc35xQ9rXr7cFTBTs74',at:'2026-10-16',art:'ttt',c:['#0d0b26','#2b1460','#ff4fd8','#3cf0ff']},
- {id:'neonsnake',t:'Neon Snake',d:'Die klassische Schlange in Neon: fressen, wachsen, nicht in sich selbst beißen.',g:'Arcade',p:'1 Spieler',u:'Nh4BavYP2AMk9apm81NYN6',at:'2026-10-16',art:'grid',c:['#03140d','#08321f','#39ff9f','#ffe14d']},
- {id:'schlaengel',t:'Schlängel-Duell',d:'Schlangen-Duell zu zweit – mit dir geteilt.',g:'Duell',p:'2 Spieler',u:'Y8mpFYfDZHYwaXCYREPBN6',at:'2026-12-09',art:'duo',c:['#0f2a1d','#1f5a3a','#a6ff4d','#ff9f43'],shared:true}
+ {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte, wachse endlos und lass die KI-Schlangen gegen dich prallen.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',at:'2026-12-10',art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8'],repo:1,f:["Arena mit 14 KI-Schlangen, Bestenliste und Minikarte", "Boost mit Massenverlust, Futter-Sog, Krone mit Kopfgeld", "Unbegrenztes Wachstum, Kamera zoomt mit", "4 Entwicklungsstufen bis zum Sternendrachen mit Drachenpanzer", "8 Farben, Rekord und beste Stufe werden gespeichert"],i:["KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling", "Power-ups: Magnet, Geist, Schild, Doppelfutter", "Skins und Muster zum Freischalten", "Modi: Zeitrennen, Überleben, 2 Spieler gegenüber", "Weitere Entwicklungsstufe nach dem Sternendrachen"]},
+ {id:'neonfaust',t:'Neonfaust',d:'Stickman-Kampfkunst mit 10 Stilen, Kombos, Bossen, Strecken-Modus und Koop zu zweit.',g:'Kampf',p:'1–2 Spieler',u:'AWPQWzmPgSavANSFJay2Gg',at:'2026-12-10',art:'fist',c:['#2a0a2e','#6b1240','#ff4f7b','#ffd166'],repo:1,f:["10 Kampfstile mit Kombos, Finishern, Würfen und Konter", "Wellen- und Strecken-Modus mit Bossen und 3 Arenen", "Waffen (Schwert, Bo-Stab, Nunchaku) und Items", "Upgrade-Karten, Herausforderungen, freischaltbare Champions", "2-Spieler-Koop an einem iPad, 3 Schwierigkeitsstufen"],i:["Story-Modus „Weg der Neonfaust“ mit 12 Stationen", "Trainings-Dojo mit Kombo-Aufgaben", "Tägliche Herausforderung mit Tagesrekord", "Kämpfer-Garderobe: Farben, Gürtel, Siegerposen", "Gegenüber-Modus für zwei Spieler"]},
+ {id:'pixelkart',t:'Pixel-Kart Duell',d:'Kart-Rennen in Pixel-Optik mit Drifts, Schanzen und 13 Waffen – auch zu zweit auf zwei iPads.',g:'Rennen',p:'1–2 Spieler',u:'9AYE2rPZiNYA9CgWGptwwA',at:'2026-12-09',art:'kart',c:['#3aa655','#1d6b3a','#ff5a3c','#fff3b0'],f:["Kart-Rennen in Draufsicht mit 4 KI-Gegnern", "4 Strecken: Wiese, Wüste, Eis, Burg", "Drift mit Mini-Turbo, Schanzen", "13 Waffen wie Zielrakete, Mine, Schockwelle, Blitz", "Duell auf zwei iPads per Raum-Code, Touch-Joystick"],i:["Grand Prix über alle 4 Strecken mit Punktewertung", "Zeitfahren mit Geisterfahrer", "Neue Strecken (z. B. Vulkan, Nachtstadt)", "Fahrer und Karts freischalten", "Splitscreen für 2 Spieler an einem iPad"]},
+ {id:'moorvogel',t:'Moorvogel-Jagd',d:'Jagdduell am Küchentisch: zwei Reviere Rücken an Rücken, runde Moorvögel und seltene Leuchttiere.',g:'Duell',p:'2 Spieler',u:'7EArp6cQL365tBtaM8WT7Q',at:'2026-12-09',art:'bird',c:['#7cc8ff','#bfe8ff','#5c3b2e','#ff9f43'],f:["Jagdduell zu zweit, Reviere oben und unten geteilt", "5 Karten: Mühlenwiese, Leuchtturmküste, Bergwald, Moor, Canyon", "Stimmungen Sommer, Herbst, Winter und Nacht mit Wetter", "Tageslauf pro Runde, seltene Tiere mit Leuchtrand", "Versteckter Specht im Wahrzeichen jeder Karte"],i:["Solo-Modus gegen KI-Jäger", "Power-ups wie Zeitlupe oder Streuschuss", "Neue Tierarten mit eigenem Verhalten", "Turnier über alle Karten", "Erfolge und Sammelalbum der Tiere"]},
+ {id:'strichlegion',t:'Strich-Legion',d:'Echtzeit-Strategie mit Strichmännchen-Armeen, Schmiede, Feldzug und Titanen-Bossen.',g:'Strategie',p:'1 Spieler',u:'Pa67ops6bKcgNYgu1jS3RG',at:'2026-12-09',art:'castle',c:['#ffb86b','#ff7e5f','#3b2a4a','#fff1d6'],f:["Echtzeit-Strategie mit 7 Einheitentypen und Schmiede", "Befehle: vorrücken, halten, zurückziehen", "5 Arenen mit Ereignissen wie Vulkan-Eruption", "Feldzug mit 10 Leveln und Sternen, Endlos-Wellen", "Titanen-Bosse, Erfolge, Burg-Designs, Direktsteuerung"],i:["2-Spieler-Duell an einem iPad", "Neue Fraktion mit eigenen Einheiten", "Zauber und Heldeneinheiten", "Täglicher Feldzug-Level", "Mehr Arenen und Ereignisse"]},
+ {id:'bombenkrater',t:'Bombenkrater',d:'Bomben legen, Wände sprengen: Duell gegenüber am selben iPad, jeder an seiner Kante.',g:'Duell',p:'2 Spieler',u:'1fY9fMr2SULeGBBUm8cFcG',at:'2026-12-08',art:'bomb',c:['#d3a76b','#a8743e','#12141c','#ff5a3c'],f:["Bomben-Duell gegenüber an einem iPad oder gegen CPU", "6 Arenen: Krater, Friedhof, Eissee, Fabrik, Portale, Festung", "Zombies aus Gräbern (einstellbar 0–3)", "Power-ups: mehr Bomben, Reichweite, Tempo", "Sudden Death nach 2 Minuten, 3 Siege gewinnen"],i:["Neue Power-ups: Bomben kicken, Fernzünder", "Mehr Arenen (z. B. Vulkan, Dschungel)", "Turnier mit Rundenwertung", "Spielfiguren und Farben wählen", "4 Spieler auf einem iPad"]},
+ {id:'blaulicht',t:'Blaulicht City',d:'Offene Stadt aus der Vogelperspektive: Autos, Missionen, Polizei-Sterne – zu zweit gegeneinander oder im Koop.',g:'Duell',p:'2 Spieler',u:'QkYkWthG96mBm2U9MYPk4w',at:'2026-11-29',art:'siren',c:['#2d3340','#4a5263','#2f9bff','#ff3b3b'],f:["Offene Stadt zu zweit mit Autos, Booten und Motorrädern", "Missionen: Autodiebstahl, Kurier, Taxi, Flucht, Boss", "Polizei-Sterne, Waffen-, Mode-Shops und Garagen", "Level und Ränge, Figuren-Editor, Tag/Nacht und Regen", "5 Modi: Geld-Rennen, Zeit, Deathmatch, Frei, Koop mit Story"],i:["Neue Stadtteile und Sehenswürdigkeiten", "Mehr Story-Missionen im Koop", "Rennen-Events quer durch die Stadt", "Immobilien mit Einkommen ausbauen", "Minikarte mit Wegpunkten verbessern"]},
+ {id:'hasenkrater',t:'Hasenkrater',d:'Comic-Artillerie mit Hasen-Teams: Wind beachten, Waffe wählen, Krater sprengen.',g:'Strategie',p:'1–2 Spieler',u:'LbLLoQTRkKpFP4iK8UAHLo',at:'2026-10-16',art:'bunny',c:['#5fb8ff','#a8dcff','#ffffff','#ff7eb6'],f:["Runden-Artillerie mit Hasen-Teams", "Lobby: Spieler, Teamfarben, Hasen pro Team", "Karten zur Auswahl, Wind und Zugzeit", "Laufen, Springen, Richtung und Kraft einstellen", "Kamera mit Zoom, Waffenleiste"],i:["Neue Waffen (z. B. Karottenrakete, Luftschlag)", "KI-Gegner für Solo-Spiel", "Zerstörbare Brücken und Fallen", "Kampagne mit kleinen Missionen", "Hüte und Kostüme für die Hasen"]},
+ {id:'neoninvasion',t:'Neon Invasion',d:'Klassischer Weltraum-Abwehrkampf gegen Wellen von Neon-Eindringlingen.',g:'Arcade',p:'1 Spieler',u:'TZZ3bb5zfXDYdMHqbrghhu',at:'2026-10-16',art:'invader',c:['#06000e','#1c0640','#b45cff','#3cf0ff'],f:["8 Wellen Eindringlinge, danach ein Boss", "Bunker als Deckung, 5 Leben", "Highscore wird gespeichert", "Synth-Sounds mit Stummschalter", "CRT-Look, Touch- und Tastatursteuerung"],i:["Endlosmodus nach dem Boss", "Power-ups: Doppelschuss, Schild, Laser", "Mehrere Bosse mit Mustern", "2-Spieler-Koop", "Schiffe zum Freischalten"]},
+ {id:'neonarena',t:'Neon Arena',d:'Arena-Shooter mit vier Klassen, Power-ups und drei Spielmodi.',g:'Duell',p:'2–4 Spieler',u:'KdJjTgqcWLzt9PbQKsMJVy',at:'2026-10-16',art:'ring',c:['#0a0020','#2a0a55','#ff3ecf','#ffe14d'],f:["Arena-Shooter für bis zu 4 Spieler", "Klassen: Scout, Tank, Sniper, Bomber mit Spezialfähigkeit", "Modi: Deathmatch, Last Man Standing, Zone Control", "Power-ups und Gefahren wie Lava, Gruben, Laser", "Touch-Steuerung, Zielhilfe, Duell gegenüber"],i:["KI-Bots für fehlende Spieler", "Neue Arenen mit beweglichen Hindernissen", "Weitere Klasse (z. B. Heiler)", "Modus „Capture the Flag“", "Statistik und Siegerehrung"]},
+ {id:'neonasteroids',t:'Neon Asteroids',d:'Überlebe 8 Wellen im Asteroidenfeld mit drei Waffen und besiege den OMEGA-KERN.',g:'Arcade',p:'1 Spieler',u:'3yAEj3bt3akmNYqJXSbGn2',at:'2026-10-16',art:'rock',c:['#020814','#0b2346','#5cf2ff','#ff8a3c'],f:["8 Wellen und Endboss OMEGA-KERN", "3 Waffen: Laser, Kanone, zielsuchende Raketen", "Nova-Schockwelle, Metall- und Explosiv-Asteroiden", "Power-ups: Leben, Schild, Upgrade, Multiplikator", "Touch-Joystick, Rekord, Pause und Ton"],i:["Endlosmodus nach dem Boss", "Schiffe mit eigenen Werten", "2-Spieler-Koop", "Neue Gegner wie UFOs", "Tägliche Herausforderung"]},
+ {id:'neonttt',t:'Neon Tic Tac Toe',d:'Drei in einer Reihe gegen Freund oder unschlagbare CPU – mit Siegesrechner.',g:'Denken',p:'1–2 Spieler',u:'Ngwcc35xQ9rXr7cFTBTs74',at:'2026-10-16',art:'ttt',c:['#0d0b26','#2b1460','#ff4fd8','#3cf0ff'],f:["Modi: 2 Spieler, CPU leicht, CPU unschlagbar", "Siegesrechner mit Prognose bei perfektem Spiel", "Gewinnchancen-Balken und Zug-Tipps auf den Feldern", "Punktestand mit Remis, wird gespeichert"],i:["4×4- oder 5×5-Feld mit 4 in einer Reihe", "Ultimate Tic Tac Toe (9 Felder)", "Zeitlimit pro Zug", "Animierte Siegeslinie und Sounds"]},
+ {id:'neonsnake',t:'Neon Snake',d:'Die klassische Schlange in Neon: fressen, wachsen, nicht in sich selbst beißen.',g:'Arcade',p:'1 Spieler',u:'Nh4BavYP2AMk9apm81NYN6',at:'2026-10-16',art:'grid',c:['#03140d','#08321f','#39ff9f','#ffe14d'],f:["Klassisches Snake auf 20×20-Feld", "Level steigt mit Punkten, Tempo wird höher", "Durch Wände gehen als Option", "Wischen, Steuerkreuz oder Tasten, Pause", "Rekord wird gespeichert"],i:["Hindernisse und Level-Layouts", "Sonder-Futter mit Effekten", "2 Schlangen gegeneinander", "Bestenliste mit Namen"]},
+ {id:'schlaengel',t:'Schlängel-Duell',d:'Schlangen-Duell zu zweit – mit dir geteilt.',g:'Duell',p:'2 Spieler',u:'Y8mpFYfDZHYwaXCYREPBN6',at:'2026-12-09',art:'duo',c:['#0f2a1d','#1f5a3a','#a6ff4d','#ff9f43'],shared:true,f:["Schlangen-Duell zu zweit", "Mit dir geteilt – Details liegen beim Ersteller"],i:["Eigene Kopie anlegen und ausbauen", "KI-Gegner für Solo-Spiel"]}
 ];
 const BASE='https://claude.ai/artifact/';
 /* Geplante Aufgabe in Claude Code, die pro Auftrag eine neue Sitzung mit dem Repo NYGames startet (siehe claude/bibliothek.md) */
@@ -266,9 +281,11 @@ function list(){
   if(st.sort=='az')L.sort((a,b)=>a.t.localeCompare(b.t,'de'));
   else if(st.sort=='played')L.sort((a,b)=>(st.played[b.id]||0)-(st.played[a.id]||0)||b.at.localeCompare(a.at));
   else L.sort((a,b)=>b.at.localeCompare(a.at));
+  openTip=null;
   $('#grid').innerHTML=L.length?L.map(g=>{const fv=st.fav.includes(g.id);return `<article class="card">
     <a class="cov" href="${href(g)}" data-id="${g.id}" tabindex="-1" aria-hidden="true">${cover(g,g.id)}</a>
     <button class="fav" data-fav="${g.id}" aria-pressed="${fv}" aria-label="${esc(g.t)} als Favorit"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button class="fav info" data-info="${g.id}" aria-expanded="false" aria-label="Was ${esc(g.t)} schon kann"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
     <button class="fav edit" data-edit="${g.id}" aria-label="${esc(g.t)} verbessern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
     <div class="meta"><div class="ttl"><a href="${href(g)}" data-id="${g.id}">${esc(g.t)}</a></div><p>${esc(g.d)}</p>
     <div class="tags">${isNew(g)?'<span class="tag new">Neu</span>':''}<span class="tag">${esc(g.g)}</span><span class="tag">${esc(g.p)}</span><span class="tag">${st.played[g.id]?'gespielt '+daysAgo(new Date(st.played[g.id]).toLocaleDateString('sv')):'Stand '+daysAgo(g.at)}</span>${g.shared?'<span class="tag">geteilt</span>':''}</div></div>
@@ -280,6 +297,10 @@ function render(){hero();chips();list();$('#sort').value=st.sort}
 document.addEventListener('click',e=>{
   const fb=e.target.closest('[data-fav]');
   if(fb){e.preventDefault();e.stopPropagation();const id=fb.dataset.fav;st.fav=st.fav.includes(id)?st.fav.filter(x=>x!=id):[...st.fav,id];save();list();return}
+  const ib=e.target.closest('[data-info]');
+  if(ib){e.preventDefault();e.stopPropagation();toggleTip(ib);return}
+  if(e.target.closest('.tip')){const tb=e.target.closest('[data-tipedit]');if(tb){closeTip();openSheet('edit',GAMES.find(x=>x.id==tb.dataset.tipedit))}return}
+  if(openTip){closeTip()}
   const ed=e.target.closest('[data-edit]');
   if(ed){e.preventDefault();e.stopPropagation();openSheet('edit',GAMES.find(x=>x.id==ed.dataset.edit));return}
   if(e.target.closest('[data-new]')||e.target.closest('#newGame')){openSheet('new');return}
@@ -303,7 +324,14 @@ const FALLBACK={
       {q:'Welche Optik?',o:['Neon','Comic','Pixel-Art','Du entscheidest']},
       {q:'Wie lang ist eine Runde?',o:['1–3 Minuten','5–10 Minuten','Endlos mit Highscore']}]
 };
-let sh={};
+let sh={},openTip=null;
+function closeTip(){if(!openTip)return;const c=openTip.closest('.card');if(c)c.classList.remove('tipon');openTip.remove();document.querySelectorAll('[data-info][aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));openTip=null}
+function toggleTip(b){
+  const was=b.getAttribute('aria-expanded')=='true';closeTip();if(was)return;
+  const g=GAMES.find(x=>x.id==b.dataset.info);const d=document.createElement('div');d.className='tip';d.setAttribute('role','dialog');d.setAttribute('aria-label',g.t+': schon eingebaut');
+  d.innerHTML=`<b>Schon eingebaut</b><ul>${(g.f||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn pri" data-tipedit="${g.id}">Verbessern</button>`;
+  b.closest('.card').appendChild(d);b.closest('.card').classList.add('tipon');b.setAttribute('aria-expanded','true');openTip=d;
+}
 const DKEY='nygames.lib.draft.v1';
 let drafts={};try{drafts=JSON.parse(localStorage.getItem(DKEY)||'{}')}catch(e){}
 const saveDraft=()=>{try{localStorage.setItem(DKEY,JSON.stringify(drafts))}catch(e){}};
@@ -324,12 +352,31 @@ function step1(){
   sh.step=1;steps(1);const ed=sh.mode=='edit';
   $('#shBody').innerHTML=`<label class="l" for="wish">${ed?'Was soll sich ändern?':'Deine Spielidee in 1–2 Zeilen'}</label>
    <textarea id="wish" placeholder="${ed?'z. B. Ein Bossrush-Modus und die Gegner sollen weniger Leben haben':'z. B. Zwei Pinguine schubsen sich auf einer schmelzenden Eisscholle ins Wasser'}"></textarea>
+   ${ed&&sh.g.f?`<details class="have"><summary>Schon eingebaut in ${esc(sh.g.t)}</summary><ul>${sh.g.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
+   ${ed&&sh.g.i?`<p class="slabel">Vorschläge passend zu ${esc(sh.g.t)}</p><div class="sugg" id="ideas">${sh.g.i.map(x=>`<button class="chip idea" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+   <p class="slabel">${ed?'Allgemein':'Schnellwahl'}</p>
    <div class="sugg">${SUGG[sh.mode].map(x=>`<button class="chip" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>
    <p class="hint">Claude stellt dir danach bis zu drei Rückfragen, damit der Auftrag genau passt.</p>
    <div class="acts"><button class="btn pri" id="toQ">Weiter zu den Rückfragen</button></div>`;
   const w=$('#wish');w.value=sh.wish;w.focus();
   const upd=()=>{sh.wish=w.value;drafts[sh.g?sh.g.id:'_new']=w.value;saveDraft();$('#toQ').disabled=!w.value.trim()};
   w.addEventListener('input',upd);upd();
+  if(ed)aiIdeas(sh.g);
+}
+const ideaCache={};
+async function aiIdeas(g){
+  const box=$('#ideas');if(!box)return;
+  let L=ideaCache[g.id];
+  if(!L){const s=await sampler();if(!s)return;
+    try{const r=await s.json(`Du kennst das iPad-Spiel "${g.t}" (${g.g}, ${g.p}): ${g.d}
+Schon eingebaut: ${(g.f||[]).join('; ')}.
+Schon als Idee notiert: ${(g.i||[]).join('; ')}.
+Schlage 3 weitere, konkrete Verbesserungen vor, die auf den vorhandenen Features aufbauen und Spielspaß auf dem iPad bringen. Nichts, was schon eingebaut oder notiert ist. Je höchstens 8 Wörter, Deutsch.
+Antworte nur mit JSON: {"ideas":["…","…","…"]}`,{modelTier:'quick'});
+      L=((r&&r.ideas)||[]).slice(0,3).map(String).filter(Boolean);ideaCache[g.id]=L;
+    }catch(e){return}}
+  const b2=$('#ideas');if(!b2||!sh.g||sh.g.id!==g.id||sh.step!==1)return;
+  b2.insertAdjacentHTML('beforeend',L.map(x=>`<button class="chip idea ai" data-sug="${esc(x)}" title="Vorschlag von Claude">✦ ${esc(x)}</button>`).join(''));
 }
 async function step2(){
   sh.step=2;steps(2);
@@ -339,7 +386,7 @@ async function step2(){
     if(s){try{
       const g=sh.g;
       const ask=`Du hilfst, einen Auftrag für ein iPad-Spiel vorzubereiten, das Claude Code danach baut.
-${sh.mode=='edit'?`Bestehendes Spiel: "${g.t}" (${g.g}, ${g.p}). Beschreibung: ${g.d}\nGewünschte Änderung: ${sh.wish}`:`Neue Spielidee: ${sh.wish}`}
+${sh.mode=='edit'?`Bestehendes Spiel: "${g.t}" (${g.g}, ${g.p}). Beschreibung: ${g.d}\nSchon eingebaut: ${(g.f||[]).join('; ')}\nGewünschte Änderung: ${sh.wish}`:`Neue Spielidee: ${sh.wish}`}
 Stelle höchstens 3 kurze Rückfragen auf Deutsch, deren Antwort den Bau wirklich verändert (nichts, was schon klar ist). Je Frage 2 bis 4 knappe Antwortmöglichkeiten.
 Antworte nur mit JSON: {"questions":[{"q":"Frage?","options":["A","B","C"]}]}`;
       const r=await s.json(ask,{modelTier:'quick'});
@@ -361,6 +408,7 @@ function buildPrompt(){
   if(sh.mode=='edit'){
     L.push(`/feature ${g.t}`,'',`Spiel: ${g.t} – Artifact ${href(g)}`);
     L.push(g.repo?`Quelle: games/${g.id}/index.html, Doc: claude/${g.id}.md`:`Noch nicht im Repo: zuerst den Live-Stand des Artifacts nach games/${g.id}/index.html übernehmen und claude/${g.id}.md anlegen.`);
+    if(g.f)L.push(`Schon eingebaut (laut Bibliothek): ${g.f.join('; ')}`);
     L.push('',`Wunsch: ${sh.wish.trim()}`);
   }else{
     L.push(`/gamecreation ${sh.wish.trim()}`);
@@ -381,7 +429,7 @@ function step3(){
 $('#sheet').addEventListener('click',async e=>{
   if(e.target.id=='sheet'||e.target.id=='shX'){closeSheet();return}
   const sg=e.target.closest('[data-sug]');
-  if(sg){const w=$('#wish');w.value=(w.value.trim()?w.value.trim()+(/[.!?]$/.test(w.value.trim())?' ':', '):'')+sg.dataset.sug;w.dispatchEvent(new Event('input'));w.focus();return}
+  if(sg){const w=$('#wish');if(w.value.includes(sg.dataset.sug))return;w.value=(w.value.trim()?w.value.trim()+(/[.!?]$/.test(w.value.trim())?' ':', '):'')+sg.dataset.sug;w.dispatchEvent(new Event('input'));w.focus();return}
   const qb=e.target.closest('[data-qi]');
   if(qb){const i=+qb.dataset.qi;sh.ans[i]=qb.getAttribute('aria-pressed')=='true'?'':qb.dataset.o;
     document.querySelectorAll(`[data-qi="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o==sh.ans[i])));
@@ -434,7 +482,7 @@ function renderJobs(){
   $('#jobs').innerHTML='<h3>Deine Aufträge an Claude Code</h3>'+J.map(j=>{const g=GAMES.find(x=>x.id==j.id);const tm=new Date(j.at);
     return `<a class="job" href="${/^https:\/\/claude\.ai\//.test(j.l)?j.l:'https://claude.ai/code'}">${g?icon(g,'j'+j.at):'<svg viewBox="0 0 44 33"><rect width="44" height="33" fill="#ff6b4a"/><path d="M22 9v15M14.5 16.5h15" stroke="#1a1322" stroke-width="3.5" stroke-linecap="round"/></svg>'}<span>${esc(j.t)}</span><small>${tm.toLocaleDateString('de-DE',{day:'numeric',month:'short'})}, ${tm.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</small></a>`}).join('');
 }
-document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#sheet').hidden)closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('#sheet').hidden)closeSheet();else closeTip()}});
 
 render();renderJobs();
 sampler();

@@ -29,10 +29,17 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Bekannte Grenze: An die geplante Aufgabe lassen sich in dieser Organisation keine Connectoren hängen. Die Sitzung veröffentlicht deshalb mit dem eingebauten Artifact-Werkzeug. Klappt das nicht, steht es in der Zusammenfassung und im Pull Request.
 - Wer den Prompt der Aufgabe ändern will: `update_trigger` mit der ID oben. Wird die Aufgabe neu angelegt, die ID in `TRIGGER` in `games/bibliothek/index.html` anpassen.
 
+## Release 4 (fertig): Info-Blase und passende Vorschläge
+
+- Jedes Cover hat drei Knöpfe; ganz links ⓘ öffnet eine Info-Blase „Schon eingebaut“ (Feld `f`, 3–6 Punkte) mit Button „Verbessern“.
+- Im Dialog „Verbessern“: aufklappbare Liste „Schon eingebaut“, darunter „Vorschläge passend zu <Spiel>“ aus dem Feld `i` (meist die geplanten Releases aus dem Projekt-Doc). Dazu holt die Seite über `sample` 3 weitere Ideen von Claude, die auf den vorhandenen Features aufbauen (mit ✦ markiert). Allgemeine Chips bleiben darunter.
+- Die Feature-Liste geht in die Rückfragen an Claude und in den Auftrag ein („Schon eingebaut (laut Bibliothek)“).
+- Quellen für `f`: Projekt-Docs (Neonfaust, Neonnatter), `claude:search`-Beschreibungen und Menütexte der Artifacts (Stand 10.12.2026). Schlängel-Duell ist nur geteilt, Details unbekannt.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
-`repo` (1, wenn die Quelle unter `games/<id>/` liegt), `id, t (Titel), d (Kurzbeschreibung), g (Genre), p (Spieler), u (Artifact-ID aus dem Link), at (Datum letzter Stand), art (Cover-Motiv aus MOT oder neues), c ([Verlauf oben, unten, Motiv, Akzent])`
+`repo` (1, wenn die Quelle unter `games/<id>/` liegt), `f` (schon eingebaut), `i` (Ideen), `id, t (Titel), d (Kurzbeschreibung), g (Genre), p (Spieler), u (Artifact-ID aus dem Link), at (Datum letzter Stand), art (Cover-Motiv aus MOT oder neues), c ([Verlauf oben, unten, Motiv, Akzent])`
 Danach dieselbe Bibliothek neu veröffentlichen (Slug `a1f3aaf5-ce05-4bc9-9ca8-0c2143ab4ada`).
 
 ## Ideen für später

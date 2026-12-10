@@ -99,4 +99,5 @@ Kurz auf Deutsch:
 ## Spielebibliothek nachziehen
 
 - Nach dem Veröffentlichen in `games/bibliothek/index.html` beim Eintrag des Spiels `at` auf das heutige Datum setzen (und `d`/`p`, falls sich Beschreibung oder Spielerzahl geändert haben).
+- `f` (schon eingebaut, 3–6 kurze Punkte für die Info-Blase) um die neuen Features ergänzen bzw. zusammenfassen; umgesetzte Punkte aus `i` (Verbesserungsideen) entfernen und 1–2 neue, darauf aufbauende Ideen ergänzen (z. B. aus „Release N (geplant)“ im Projekt-Doc).
 - Bibliothek mit `edit_version` neu veröffentlichen (Slug in `claude/bibliothek.md`), im selben Commit mitnehmen.

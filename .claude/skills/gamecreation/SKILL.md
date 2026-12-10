@@ -70,7 +70,7 @@ Vor dem Plan im Internet nach ähnlichen Spielen suchen, damit das Ergebnis so g
 ## 7. Veröffentlichen und festhalten
 
 - Mit `publish_files` als Artifact veröffentlichen (Titel = Spielname, Icon z. B. „game“). Spätere Releases: dasselbe Artifact neu veröffentlichen.
-- In die Spielebibliothek eintragen: im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen (`id` = Ordnername, `t`, `d`, `g`, `p`, `u` = ID aus dem Artifact-Link, `at` = heute, `art` = passendes oder neues Cover-Motiv in `MOT`, `c` = 4 Farben aus dem Spiel, `repo:1`) und die Bibliothek mit `edit_version` neu veröffentlichen (Slug in `claude/bibliothek.md`).
+- In die Spielebibliothek eintragen: im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen (`id` = Ordnername, `t`, `d`, `g`, `p`, `u` = ID aus dem Artifact-Link, `at` = heute, `art` = passendes oder neues Cover-Motiv in `MOT`, `c` = 4 Farben aus dem Spiel, `repo:1`, `f` = 3–6 kurze Punkte „schon eingebaut“, `i` = 3–5 Ideen für das nächste Release) und die Bibliothek mit `edit_version` neu veröffentlichen (Slug in `claude/bibliothek.md`).
 - Projekt-Doc `claude/<spielname>.md` schreiben/aktualisieren: Artifact-Link, Entscheidungen aus den Rückfragen, Recherche-Erkenntnisse mit Quellen, Technik, Release 1 (fertig), Release 2/3 (geplant).
 
 ## 8. Abschluss
