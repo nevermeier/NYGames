@@ -1,6 +1,6 @@
 ---
 name: "ipad-spiel-optimieren"
-description: "Baut neue Features in ein bestehendes iPad-Spiel-Artifact ein (z. B. Neonfaust) und optimiert es dabei für das iPad: bestehendes Spiel finden, Live-Stand abgleichen, Features als nächstes Release planen, gezielt im Code ändern, iPad-Smoke-Test, dasselbe Artifact neu veröffentlichen, Projekt-Doc pflegen. Immer nutzen, wenn der Nutzer für ein schon vorhandenes Spiel neue Features, Änderungen, Verbesserungen, Balancing oder Fehlerkorrekturen nennt – auch ohne das Wort „Skill“. Für ein komplett neues Spiel stattdessen ipad-arcade-spiel."
+description: "Baut neue Features in ein bestehendes iPad-Spiel-Artifact ein (z. B. Neonfaust) und optimiert es dabei für das iPad: bestehendes Spiel finden, Live-Stand abgleichen, Features als nächstes Release planen und nach Best Practice um passende, hochwertig aussehende Zusatzfunktionen anreichern, gezielt im Code ändern, iPad-Smoke-Test, dasselbe Artifact neu veröffentlichen, Projekt-Doc pflegen. Immer nutzen, wenn der Nutzer für ein schon vorhandenes Spiel neue Features, Änderungen, Verbesserungen, Balancing oder Fehlerkorrekturen nennt – auch ohne das Wort „Skill“. Für ein komplett neues Spiel stattdessen ipad-arcade-spiel."
 ---
 
 # Bestehendes iPad-Spiel ausbauen und optimieren
@@ -28,7 +28,23 @@ Projektaufbau (so liegen alle Spiele):
   - kleine Korrektur/Balancing → Zwischenversion (z. B. 3.5 → 3.6)
   - größere Feature-Gruppe → nächstes Release; passt ein Wunsch zu einem geplanten Punkt im Doc, diesen Punkt umsetzen statt etwas Paralleles zu bauen
 - Steht im Doc ein „Offen“-Punkt, der zur Anfrage passt (z. B. Balancing), mitnehmen, wenn er klein ist.
-- Task-Liste (TaskCreate) anlegen: je Feature ein Task, dazu „Optimierungs-Check“, „Smoke-Test“, „Veröffentlichen + Doc + Commit“.
+- Jedes Feature nach Abschnitt 2a anreichern und die Extras mit einplanen.
+- Task-Liste (TaskCreate) anlegen: je Feature ein Task (inkl. Extras), dazu „Optimierungs-Check“, „Smoke-Test“, „Veröffentlichen + Doc + Commit“.
+
+## 2a. Features nach Best Practice anreichern
+
+Ein Feature wird nicht nur nackt umgesetzt, sondern so, wie es ein gutes, fertiges Spiel hätte. Zu jedem Wunsch 2–4 passende Zusatzfunktionen ergänzen, ohne dass der Nutzer sie einzeln nennen muss.
+
+- **Woher die Ideen kommen:** Wie lösen gute Spiele desselben Genres dieses Feature? Bei Unsicherheit kurz recherchieren (WebSearch, standard), dabei nur Mechaniken übernehmen, nie Figuren, Namen oder Grafiken.
+- **Was dazugehört (Checkliste je Feature):**
+  - *Rückmeldung/„Juice“:* Animation beim Auslösen, Partikel/Leuchten im Stil des Spiels, passender WebAudio-Sound, kurzer Hitstop/Kamerawackeln oder Zeitlupe, wo es Gewicht gibt.
+  - *Erklären:* erstes Auftauchen mit Banner/Hinweis, Eintrag in Hilfe-/Kombo-Liste, verständliche Beschriftung.
+  - *Fortschritt und Belohnung:* Freischaltung, Rekord, Herausforderung oder Erfolg, wenn es sich anbietet; „NEU“-Markierung für Neues; Speicherung im bestehenden localStorage-Objekt.
+  - *Einbindung ins Spiel:* Feature wirkt mit vorhandenen Systemen zusammen (Stile, Upgrades, Schwierigkeitsstufen, 2-Spieler-Modus, Bosse) statt isoliert daneben zu stehen.
+  - *Bedienkomfort:* große Touch-Ziele, Abbrechen/Zurück, sinnvolle Standardwerte, auf beiden iPad-Größen gut lesbar.
+- **Optik:** Extras übernehmen die visuelle Sprache des Spiels (Farben, Schriften, Leuchteffekte, VOICE/IDEA-Kommentar). Lieber wenige, sauber animierte Effekte als viele unruhige. Jedes Extra muss auf dem Screenshot hochwertig wirken, sonst nachbessern oder weglassen.
+- **Grenzen:** Extras dürfen den Kern des Wunsches nicht verändern, kein neues großes System einführen (das wäre ein eigenes Feature für den Plan) und die Leistung nicht spürbar belasten. Größere Ideen stattdessen im Doc unter „geplant“ notieren.
+- In der Zusammenfassung die Extras getrennt vom eigentlichen Wunsch aufführen („Zusätzlich eingebaut: …“), damit der Nutzer sie leicht zurücknehmen kann.
 
 ## 3. Code gezielt ändern (nicht neu schreiben)
 
@@ -72,6 +88,7 @@ Bei jedem Durchlauf die geänderten Bereiche (und offensichtliche Probleme im Re
 
 Kurz auf Deutsch:
 - was neu ist und wie man es im Spiel findet/auslöst,
+- „Zusätzlich eingebaut:“ die Extras aus 2a, je eine Zeile,
 - was optimiert wurde (falls Funde aus Schritt 4),
 - Testergebnis (fps, Fehler: ja/nein) und was nur auf dem echten iPad prüfbar ist (Gefühl, Balancing),
 - Link zum Artifact,
