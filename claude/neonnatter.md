@@ -64,6 +64,21 @@ Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen. Vor
 - `localStorage`: neues Feld `wins` (Finale geschafft), Titel zeigt entdeckte Formen x/10
 - Test-Zugang `window.__nn` (player, state, finalT, EVOS) für den Smoke-Test
 
+## Release 1.7 (fertig): Sechs Schlangenarten
+
+- Tabelle `LINES` (je Art `name`, `tag`, `col`, `evos` mit 10 Stufen); gemeinsame Schwellen `AT` (Masse 0/100/300/800/1400/2200/3200/4500/6000/8000). `EV(s)` liefert die aktuelle Stufe einer Schlange (`s.L` = Art). Neue Werte: `speed`, `turn`, `loot` (Anteil der Beute sofort als Masse beim Erledigen); `gal` = Farbverlauf der Endform
+- Arten und Schwerpunkt:
+  - **Drache** (Panzer & Flügel): unverändert, Glühwurm → Weltendrache
+  - **Gift** (Jäger, bis +60 % Beute): Giftlarve, Sumpfnatter, Säurezahn, Nebelkobra, Dornotter, Giftbasilisk, Pestwyrm, Nachtschattenkobra, Toxinhydra, Giftkaiserin – Giftzähne, Tropfen, Kobraschild
+  - **Sand** (Flitzer, bis +30 % Tempo, 30 % schärfer lenken): Sandwurm, Dünenotter, Klapperviper, Hornotter, Skarabäusnatter, Sturmläufer, Sonnenotter, Wüstenkönig, Glutsandwyrm, Sandsturmtitan – Klapperschwanz, Staub, Nackenkamm, Platten
+  - **Meer** (Sammler, Sog bis ×3): Wasserwurm, Riffnatter, Quallennatter, Tiefseeaal, Korallenschlange, Krakennatter, Sturmflutviper, Abgrunddrache, Gezeitenhydra, Leviathan – Blasen, Leuchtköder, Fangarme
+  - **Ranke** (Wachstum, Lichtpunkte bis ×2,6): Keimling, Rankennatter, Dornranke, Blütenviper, Mooswyrm, Lianenpython, Mondblütennatter, Hainwächter, Ewigdorn, Weltenbaumschlange – Blätter, Blüten, Dornen
+  - **Techno** (Panzer bis alle 5 s, Boost bis 20 %): Bitwurm, Pixelnatter, Servoviper, Chromotter, Laserkobra, Turbowurm, Drohnenhydra, Plasmadrache, Quantenwyrm, Omega-Mech – LED-Leiste, Antennen, Visier, Düsen
+- Neue Zeichenmerkmale: fangs, hood, drips, rattle, plates, dust, crest, bubbles, lure, tentacles, leaves, flowers, lights, antenna, visor
+- Titel: Artenwahl (6 Knöpfe mit Schwerpunkt und bester Stufe), Hinweistext gekürzt; KI-Schlangen bekommen zufällige Arten
+- Schlangenbuch (vorher Drachenbuch) mit Reitern je Art; Finale und Siegbildschirm nennen die Endform der gewählten Art
+- `localStorage`: neue Felder `type` (gewählte Art) und `st` (beste Stufe je Art); alte Stände übernehmen `stage` als Drachen-Stufe
+
 ## Release 2 (geplant)
 
 - KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling
