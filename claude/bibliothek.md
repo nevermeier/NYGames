@@ -90,6 +90,13 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Alles wird aus `GAMES` und den lokalen Aufträgen berechnet, alle 30 s neu gezeichnet. Keine neuen Capabilities.
 - Sync: Neonnatter v3.0 und Schattenwacht (neu) aus der Live-Bibliothek übernommen.
 
+### 6.1 Tagestipps aus echten Messwerten
+- Neues Skript `.claude/skills/feature/scripts/perf.js`: startet jedes Spiel aus `games/*/` auf iPad mini und iPad Pro 12,9" quer (offline, Touch), misst 5 s bei 4× gedrosselter CPU und schreibt mit `--write` je Spiel eine Zeile in `PERF` in `games/bibliothek/index.html`: `fps` (schlechtester Viewport), `p95` (Frame-Zeit in ms), `long` (Aufgaben > 50 ms), `small`/`overlap`/`clip` (Knöpfe), `err`, `kb`, `at` (Messzeit), `src` (letzter Commit der gemessenen Datei), `via` (Start über Knopf oder Bildschirmmitte). Start-Rezepte je Spiel in `START` (Neonfaust `#go`, Neonnatter `#play`; Krawallkommando ohne Knopf → Mitte antippen).
+- Tagestipps: zuerst bis zu 2 gemessene Befunde, sortiert nach Dringlichkeit (JS-Fehler > unter 50 fps > Touch-Probleme > über 400 KB), mit Kennzahl-Chips und „gemessen heute 23:16“. Ist das Live-Spiel neuer als der gemessene Quellstand (`up` > `src` + 5 Min), steht „alter Stand“ dabei und der Befund zählt weniger. Danach der tägliche Optimierungstipp. Der Auftrags-Button übernimmt die Messwerte in den Wunsch.
+- Dashboard: Tabelle „Messwerte“ (fps, p95, Ruckler, Touch, Fehler, Größe, Messzeit; langsamstes Spiel oben, Tippen öffnet „Verbessern“) mit Hinweis, wie viele Spiele gemessen sind.
+- Skill `feature` misst nach jedem Spiel-Update neu und ersetzt die `PERF`-Zeile auch live. Der Auftrag aus der Bibliothek nennt diesen Schritt.
+- Messstand 10.12.2026: Neonfaust 56 fps, Krawallkommando 27 fps (p95 50 ms), Neonnatter 11 fps (p95 133 ms, 69 lange Aufgaben; gemessen am Repo-Stand vor v3.0). Headless-Werte schwanken um etwa ±20 %: gut für die Reihenfolge, keine exakten iPad-Zahlen.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
@@ -98,7 +105,7 @@ Danach dieselbe Bibliothek neu veröffentlichen (Slug `a1f3aaf5-ce05-4bc9-9ca8-0
 
 ## Ideen für später
 
-- Tagestipps auf Basis echter Messwerte (fps, Ladezeit) aus dem Smoke-Test
+- Messwerte für Spiele, die nur als Artifact existieren (Live-Stand messen)
 - Verlauf als Export (Kopieren-Button) für Release-Notizen
 - Spiele-Liste automatisch aus dem Repo/den Artifacts erzeugen (z. B. Skript, das `claude/*.md` ausliest)
 - Eigene Cover-Screenshots je Spiel als Thumbnail-Dateien
