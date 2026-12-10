@@ -119,12 +119,24 @@ Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen. Vor
 - Drachen-Arten (Drache, Frost, Glut, `DRG`) teilen Beine, Mähne, Schuppen, Bauchwinkel, Kristalle und Schwanzspitze; neue Flügelstile `crystal` und `bug`
 - Titel: 10 Arten in 5×2-Raster mit Fähigkeit, „NEU“-Schild für noch nicht gespielte Arten (`save.tried`); Startmeldung erklärt die Fähigkeit; Schlangenbuch und Pause beschreiben sie; Kamerawackeln bei Laser, Nova, Biss
 
+## Release 2.1 (fertig): KI-Persönlichkeiten + Power-ups
+
+- **KI-Persönlichkeiten** (Tabelle `PERS`, Feld `s.pk`, Verhalten in `ai()`); Symbol vor dem Namen in der Arena und in der Bestenliste:
+  - 🎯 **Jäger** (25 %, große Bots 40 %): jagt Schlangen bis 1,7× eigener Masse im Umkreis 460 + 5·r, zielt weit voraus (130 + 4·r), boostet oft, denkt schneller
+  - 🍀 **Sammler** (35 %): kämpft nie, sucht Futter im größeren Umkreis (650), holt sich gezielt Power-ups
+  - ⭕ **Einkreiser** (20 %): umkreist kleinere Schlangen (bis 1,25×) in enger Spirale (`s.cw` = Drehrichtung)
+  - 💨 **Feigling** (20 %): flieht vor Schlangen ab 1,15× seiner Masse, boostet bei Nähe
+- **Power-ups** (Tabelle `PU`, Kugeln `pups`, Timer `s.pu[0..4]`): 5 + bis 2 zusätzliche bei größerer Arena (max. 12), erscheinen nach und nach, leben 45 s; gelten für Spieler und KI
+  - 🧲 Magnet 10 s (Sog ×3) · 🛡️ Schild 6 s (unverwundbar) · ⭐ Doppelfutter 12 s (jeder Lichtpunkt ×2) · 🚀 Turbo 10 s (Boost kostenlos) · 🔋 Energie 12 s (Spezialfähigkeit sofort bereit, lädt doppelt)
+- Anzeige: Chips mit Restzeit-Balken links unter der Minikarte, farbige Zeitbögen um den Kopf (auch bei KI), Power-ups als Quadrate auf der Minikarte; Aufheben mit Lichtring, Ton und Meldung („NEU!“ beim ersten Mal)
+- Game over nennt, wer dich erwischt hat (z. B. „erwischt von 🎯 Flackerfred (Jäger)“) oder „am Rand zerplatzt“
+- Legende (Gegner + Power-ups) in Pause und Schlangenbuch; Overlays scrollen, wenn sie höher als der Bildschirm sind
+- `localStorage`: `puN` (gesammelte Power-ups), `pus` (schon gefundene Arten)
+
 ## Release 2 (geplant)
 
-- KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling
-- Power-ups: Magnet, Schild, Doppelfutter
-- Balancing der Spezialfähigkeiten nach Spieltest auf dem iPad
 - Skins/Muster zum Freischalten
+- Balancing der Spezialfähigkeiten und Power-ups nach Spieltest auf dem iPad
 
 ## Release 3 (geplant)
 
