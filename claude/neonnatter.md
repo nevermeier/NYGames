@@ -36,6 +36,18 @@ Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen. Vor
 - HUD: Länge, erledigt, Bestenliste (Top 8 + eigener Platz), Minikarte, Boost-Knopf, Pause
 - Titel mit 8 Farben und Rekord, Game-over mit Länge/erledigt/bestem Platz/Zeit, Nochmal
 
+## Release 1.5 (fertig): Wachstum ohne Grenze + Entwicklungen
+
+- Kein Größenlimit: Dicke `8 + 6·ln(1 + m/12)`, Länge linear bis Masse 600, danach `m^0.85`; Kamera zoomt weiter heraus; Arena wächst mit der Spielerlänge (ab Länge 2500, max. 150 Einheiten/s), Futtermenge wächst mit der Fläche (max. 4500)
+- Kollisionsraster mit dynamischer Suchweite für sehr dicke Schlangen
+- Entwicklungen (Liste `EVOS` im Code, weitere Stufen einfach anhängen); gelten auch für KI-Schlangen, Stufe geht beim Boosten nicht verloren:
+  - Stufe 0 Glühwurm (Start)
+  - Stufe 1 Leuchtnatter ab Länge 1000: Flossen, Futter-Sog +50 %
+  - Stufe 2 Blitzviper ab 3000: Hörner, Blitze, Boost kostet die Hälfte
+  - Stufe 3 Sternendrache ab 8000: Flügel, Goldrand, Sternfunkeln, Drachenpanzer (übersteht alle 15 s einen Zusammenstoß oder den Rand, 1,5 s unverwundbar; goldener Ring = bereit)
+- HUD mit Stufe und Fortschrittsbalken, Entwicklungs-Meldung mit Fanfare und Lichtring; Titel zeigt die Kette (unbekannte Stufen als ???), Game-over zeigt erreichte Stufe; beste Stufe in `localStorage`
+- Weitere Entwicklungen folgen
+
 ## Release 2 (geplant)
 
 - KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling
