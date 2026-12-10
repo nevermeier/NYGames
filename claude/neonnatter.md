@@ -79,6 +79,17 @@ Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen. Vor
 - Schlangenbuch (vorher Drachenbuch) mit Reitern je Art; Finale und Siegbildschirm nennen die Endform der gewählten Art
 - `localStorage`: neue Felder `type` (gewählte Art) und `st` (beste Stufe je Art); alte Stände übernehmen `stage` als Drachen-Stufe
 
+## Release 1.8 (fertig): Neue Schlangen-Grafik, Hintergrund, Spielgefühl
+
+- **Zeichen-Engine neu** (`samples`, `band`, `drawSnake`, `drawHead`, `wing`): Körper als verjüngte Fläche aus Stützpunkten (Abstand ≈ r·0,5–0,65) mit Röhren-Schattierung (dunkler Rand, Grundfarbe, Glanzstreifen), Schwanz läuft je Art unterschiedlich spitz aus (`SHAPE`: ts/te); kurze Startkörper verjüngen sich weniger
+- **Arttypische Grundmuster**, die mit der Stufe deutlicher werden (Stufe 0 blass, ab 2 voll): Drache Schuppen + Rückenkamm, Gift Warnringe (ab 2 gelb gerändert, ab 4 Punkte), Sand Rautenmuster (ab 3 Seitenflecken), Meer Seitenlinie, Leuchtpunkte und Flossensaum, Ranke gedrehte Rinde mit Knoten, Techno Gliedersegmente mit Nieten
+- **Köpfe je Art**: Drache lange Schnauze mit Nüstern, Brauen (ab 2), Schlitzaugen (ab 3), Barteln (ab 5); Gift dreieckiger Vipernkopf mit Pfeilzeichnung und züngelnder Zunge; Sand runder Kopf mit Grubenorganen und Zunge; Meer Aalkopf mit Kiemen (ab 2); Ranke Knospenkopf mit Blattkappe, Blütenkranz (ab 3); Techno kantiger Kopf mit LED-Augen
+- **Schwanzenden**: Drachenspitze (ab 3), Klapper, Ruderschwanz (Meer), Rankenlocke, Düse (Techno, glüht beim Boost)
+- **Flügel je Art**: Fledermausflügel mit Fingerknochen (Drache), Federflügel (Sand), Mantaflosse mit Strahlen (Meer), Blattflügel mit Adern (Ranke), kantige Plasmaflügel (Techno); Hörner geschwungen, Ranke mit Geweihzacken, Sand als Augenhörnchen
+- **Detailstufen (LOD)** nach Bildschirmgröße: kleine/ferne Schlangen ohne Feinheiten; Schlangen außerhalb des Bildes werden nicht gezeichnet
+- **Hintergrund**: dunkelblaue Arena mit feinen Waben (nur im Sichtbereich gezeichnet, blendet beim Herauszoomen aus), Nebelwolken als eine vorgerenderte Textur, dunkler Randsaum, Rand mit Leuchtband und wandernden Lichtern, Sternenfeld mit Parallaxe außerhalb der Arena, Vignette per CSS
+- **Spielgefühl**: Kamera schaut in Fahrtrichtung voraus und zoomt beim Boost leicht heraus; Richtungspfeil vor dem Kopf beim Lenken; 2,5 s Startschutz als Schutzblase (Unverwundbarkeit allgemein als Blase statt Flackern); Panzer-bereit-Ring gestrichelt und rotierend; Krone ohne teures shadowBlur; Namen nur bei ausreichendem Zoom
+
 ## Release 2 (geplant)
 
 - KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling
