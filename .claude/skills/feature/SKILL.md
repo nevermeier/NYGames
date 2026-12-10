@@ -1,5 +1,5 @@
 ---
-name: "ipad-spiel-optimieren"
+name: "feature"
 description: "Baut neue Features in ein bestehendes iPad-Spiel-Artifact ein (z. B. Neonfaust) und optimiert es dabei für das iPad: bestehendes Spiel finden, Live-Stand abgleichen, Features als nächstes Release planen und nach Best Practice um passende, hochwertig aussehende Zusatzfunktionen anreichern, gezielt im Code ändern, iPad-Smoke-Test, dasselbe Artifact neu veröffentlichen, Projekt-Doc pflegen. Immer nutzen, wenn der Nutzer für ein schon vorhandenes Spiel neue Features, Änderungen, Verbesserungen, Balancing oder Fehlerkorrekturen nennt – auch ohne das Wort „Skill“. Für ein komplett neues Spiel stattdessen ipad-arcade-spiel."
 ---
 
@@ -11,7 +11,7 @@ Output: dasselbe Artifact in einer neuen Version, geprüft auf dem iPad-Viewport
 Projektaufbau (so liegen alle Spiele):
 - Quelle: `games/<spiel>/index.html` – eine eigenständige HTML-Datei
 - Projekt-Doc: `claude/<spiel>.md` – Artifact-Link, Entscheidungen, Technik, Releases (fertig/geplant)
-- Smoke-Test: `.claude/skills/ipad-spiel-optimieren/scripts/smoke.js`
+- Smoke-Test: `.claude/skills/feature/scripts/smoke.js`
 
 ## 1. Spiel finden und Stand abgleichen
 
@@ -71,7 +71,7 @@ Bei jedem Durchlauf die geänderten Bereiche (und offensichtliche Probleme im Re
 1. Syntax: Script-Blöcke extrahieren und `node --check` (oder den Smoke-Test, der Seitenfehler meldet).
 2. Smoke-Test auf iPad-Viewports:
    ```
-   node .claude/skills/ipad-spiel-optimieren/scripts/smoke.js games/<spiel>/index.html <scratchpad>/smoke --tap "#go" --seconds 6
+   node .claude/skills/feature/scripts/smoke.js games/<spiel>/index.html <scratchpad>/smoke --tap "#go" --seconds 6
    ```
    Lädt das Spiel als iPad mini (1024×768) und iPad Pro 12,9" (1366×1024) quer mit Touch und ohne Internet (externe Fonts blockiert = iPad offline), tippt die angegebenen Selektoren nacheinander an (z. B. Startbutton, dann Spielbuttons), lässt das Spiel laufen und meldet JS-Fehler, ungefangene Ausnahmen, gemessene fps, überlappende/zu kleine Buttons und abgeschnittene Button-Texte. Screenshots landen im angegebenen Ordner – selbst ansehen (Read), nicht dem Nutzer schicken.
    Mit `--hold "#btnP" --hold-ms 400` lässt sich ein Button gedrückt halten; `--eval "<js>"` führt nach dem Start Code aus (z. B. eine Welle überspringen), um das neue Feature direkt zu erreichen.
