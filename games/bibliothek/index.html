@@ -22,7 +22,7 @@ window.THEME=(function(){
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>NY Games Bibliothek</title>
-<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele. Jedes Spiel erscheint als illustrierte Cover-Kachel, ein Tipp öffnet sofort die neueste Version. Mit Suche, Filtern nach Genre und Spielerzahl, Favoriten und Weiterspielen-Leiste, gestaltet wie der Startbildschirm einer modernen Spielkonsole, standardmäßig dunkel mit Umschalter für hell oder System. Zeigt die letzten Updates mit Version, Datum und Uhrzeit. Eine Info-Blase zeigt, was jedes Spiel schon kann. Über Verbessern (mit passenden Vorschlägen) und Neues Spiel beschreibt man einen Wunsch, beantwortet Rückfragen und startet damit direkt eine Claude-Code-Sitzung, die das Spiel umbaut.">
+<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele, gestaltet wie der Startbildschirm einer Spielkonsole: illustrierte Cover, Suche, Filter, Favoriten und Weiterspielen, dunkel oder hell. Der zweite Reiter Cloud und Verlauf zeigt laufende Claude-Code-Aufträge, den Update-Verlauf mit Version und Uhrzeit, ein Dashboard mit Pflegebedarf und drei Tagestipps. Über Verbessern und Neues Spiel beschreibt man einen Wunsch, klärt Rückfragen und startet eine Claude-Code-Sitzung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -214,6 +214,56 @@ ol.log small{display:block;color:var(--mute);font-size:12px}
 .job span{flex:1;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .job small{color:var(--mute);font-size:13px;white-space:nowrap}
 ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
+/* Tabs: Alle Spiele | Cloud & Verlauf */
+.tabs{display:flex;gap:6px;padding:5px;border-radius:30px;background:var(--bg2);border:1.5px solid var(--line);width:max-content;max-width:100%;margin:0 0 22px}
+.tab{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 22px;border-radius:24px;border:0;background:transparent;color:var(--mute);font:800 16px Manrope,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.tab svg{width:20px;height:20px;flex:none}
+.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 6px 16px -10px var(--shadow)}
+.badge{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#4aa8ff;color:#06142c;font-size:12.5px;display:inline-grid;place-items:center}
+.badge.warn{background:#ffb84a}
+.peek{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;font-weight:700;font-size:14.5px}
+.peek i{width:9px;height:9px;border-radius:50%;flex:none}
+.peek span{margin-left:auto;color:var(--acc2);font-weight:800;white-space:nowrap}
+#pCloud .jobs{margin-top:0}
+.sec small{font:700 13px Manrope,system-ui,sans-serif;color:var(--mute);margin-left:8px}
+.tips{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
+.tipc{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:22px;background:var(--card);border:1.5px solid var(--line);overflow:hidden}
+.tipc.main{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 22%,var(--card)),var(--card) 70%);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.tipc .tk{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--acc2)}
+.tipc .tk em{font-style:normal;padding:2px 9px;border-radius:10px;background:var(--bg2);color:var(--mute)}
+.tipc b{font:600 17px/1.2 Unbounded,system-ui,sans-serif}
+.tipc p{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
+.tipc .btn{align-self:flex-start;height:44px;font-size:14px;padding:0 16px;margin-top:auto}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{padding:14px 16px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.kpi small{color:var(--mute);font-weight:700;font-size:12.5px}
+.kpi b{font:800 26px/1.15 Unbounded,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi b.s{font-size:18px;line-height:1.5}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.panel{padding:16px 18px;border-radius:22px;background:var(--card);border:1.5px solid var(--line);min-width:0}
+.panel h3{font:800 15px Manrope,system-ui,sans-serif;margin:0 0 12px}
+.panel h3 small{color:var(--mute);font-weight:700;margin-left:6px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:700 10px Manrope,system-ui,sans-serif;fill:var(--mute)}
+.care{display:flex;flex-direction:column;gap:7px;max-height:260px;overflow-y:auto}
+.crow{display:grid;grid-template-columns:minmax(0,130px) 1fr 70px;gap:10px;align-items:center;font-size:13.5px;font-weight:700;text-decoration:none}
+.crow span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .trk{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
+.crow .trk i{display:block;height:100%;border-radius:5px}
+.crow small{color:var(--mute);text-align:right;font-size:12.5px}
+.hist{display:flex;flex-direction:column;gap:18px;padding-bottom:10px}
+.hday h3{font:800 14px Manrope,system-ui,sans-serif;color:var(--mute);margin:0 0 8px}
+.hday ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.hitem{position:relative;display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);text-decoration:none}
+.hitem::before{content:"";position:absolute;left:-21px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+.hitem svg{width:48px;height:36px;border-radius:9px;flex:none}
+.hitem div{flex:1;min-width:0}
+.hitem b{font-size:15px}.hitem b em{font-style:normal;color:var(--acc2);font-size:13px;margin-left:6px}
+.hitem p{margin:1px 0 0;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.hitem time{font-weight:800;font-size:13px;color:var(--mute);white-space:nowrap}
+.hmore{align-self:center}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.tips{grid-template-columns:1fr 1fr}.tipc.main{grid-column:1/-1}}
+@media(max-width:760px){.panels,.tips{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{padding:0 16px}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero{grid-template-columns:1fr}.hero .art{min-height:220px}}
 @media(max-width:600px){.search{max-width:none;flex-basis:100%}.card p{display:none}.bar h2{width:100%}}
@@ -233,11 +283,15 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
     <button class="newbtn" id="newGame"><svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Neues Spiel</button>
   </header>
 
+  <nav class="tabs" role="tablist" aria-label="Bereiche">
+    <button class="tab" role="tab" id="tGames" data-tab="games" aria-controls="pGames"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Alle Spiele</button>
+    <button class="tab" role="tab" id="tCloud" data-tab="cloud" aria-controls="pCloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg>Cloud &amp; Verlauf<span class="badge" id="tBadge" hidden></span></button>
+  </nav>
+
+  <section id="pGames" role="tabpanel" aria-labelledby="tGames">
   <a class="hero" id="hero" href="#"></a>
   <div class="recent" id="recent" aria-label="Zuletzt gespielt"></div>
-  <div class="jobs" id="jobs" hidden></div>
-  <h2 class="sec">Letzte Updates</h2>
-  <div class="updates" id="updates" aria-label="Letzte Updates"></div>
+  <a class="peek" id="peek" href="#cloud" hidden></a>
 
   <div class="bar">
     <h2>Alle Spiele</h2>
@@ -249,6 +303,21 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
     </select>
   </div>
   <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="pCloud" role="tabpanel" aria-labelledby="tCloud" hidden>
+    <div class="jobs" id="jobs"></div>
+    <h2 class="sec">Tagestipps <small id="tipDate"></small></h2>
+    <div class="tips" id="tips"></div>
+    <h2 class="sec">Dashboard</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="panels">
+      <section class="panel"><h3>Updates pro Tag <small>letzte 14 Tage</small></h3><div id="chart"></div></section>
+      <section class="panel"><h3>Pflegebedarf <small>Tage seit dem letzten Update</small></h3><div id="care"></div></section>
+    </div>
+    <div class="bar"><h2>Verlauf</h2><select class="chip" id="hGame" aria-label="Verlauf nach Spiel filtern"></select></div>
+    <div class="hist" id="hist"></div>
+  </section>
 
   <footer>
     <span>Ein Tipp öffnet immer die aktuelle Version des Spiels.</span>
@@ -271,9 +340,10 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
    f: schon eingebaute Features (Info-Bubble), i: passende Verbesserungsideen (Vorschläge im Dialog)
    art: Motiv des Covers, c: [Hintergrund oben, unten, Motivfarbe, Akzent], repo:1 = Quelle liegt schon in games/<id>/ */
 const GAMES=[
+ {id:'schattenwacht',t:'Schattenwacht',d:'Düster-Fantasy-Tower-Defense: Türme auf Bauplätzen setzen, verbessern und die Heere der Finsternis samt Bossen aufhalten.',g:'Strategie',p:'1 Spieler',u:'W6ahJmnZJSy7zH1uRJkjaK',up:'2026-12-10T23:10:52Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-10T23:10:52Z", "t": "Erstes Release: Kampagne, 4 Bosse, Endlosmodus, Talentbaum, Musik"}],art:'castle',c:['#5a2440','#140c1c','#0c0810','#ff8a3a'],repo:1,f:["4 Türme mit 3 Stufen und je 2 Spezialisierungen", "Bauen per Tippen (Radialmenü) oder Ziehen von der Turmleiste", "Kampagne: 8 Gebiete, 13 Gegnertypen, 4 Bosse, Sterne", "Endlosmodus mit Rekord je Karte, Boss alle 10 Wellen", "Talentbaum mit 20 dauerhaften Upgrades, Zauber Feuerregen und Verstärkung", "Schwierigkeit passt sich an, Speichern vor jeder Welle, Musik und Effekte"],i:["Helden mit eigenen Fähigkeiten", "Herausforderungs-Modi je Gebiet (z. B. nur Magie)", "Weitere Gebiete und Bosse", "Bestiarium mit Gegnerwerten", "Erfolge und Ruhmeshalle"]},
  {id:'kampfkreis',t:'Kampfkreis',d:'3D-Kampfspiel im Comic-Look mit freien Kombos, Jonglagen und Ringen zum Durchbrechen: zu zweit an einem iPad oder online.',g:'Kampf',p:'1–2 Spieler',u:'EXZKCeRA7D3GU3WhycA2wN',up:'2026-12-10T20:47:13Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T20:47:13Z", "t": "Tasten-Fix zu zweit, Kostüme, Prüfungen, Bruch-Ringe, Comic-Look"}, {"v": "1.0", "at": "2026-12-10T18:34:23Z", "t": "Erstes Release: 3D-Duell mit freien Kombos, auch online"}],art:'versus',c:['#2a1630','#0f1016','#ff6a1f','#ffd23f'],repo:1,f:["4 Kämpfer mit je 3 Kostümen und 3 Siegerposen", "Freie Kombo-Ketten, Jonglagen, Würfe, Seitschritt", "5 Ringe, Lagerhalle und Eispalast mit Wänden und Böden zum Durchbrechen", "Zorn-Leiste, Wandtreffer laden sie schneller", "Zu zweit an einem iPad oder online, CPU in 3 Stufen", "Training mit 20 Kombo-Prüfungen, Comic-Look"],i:["Mehr Kämpfer mit eigenen Stilen", "Story- und Arcade-Modus mit Endgegner", "Prüfungen mit Wandbruch und Zornkunst", "Kostüm-Editor mit freien Farben"]},
  {id:"krawall",t:"Krawallkommando",d:"Pixel-Run-and-Gun: zerstörbares Gelände, Fahrzeuge, Bosse und befreite Helden für deinen Trupp.",g:"Kampf",p:"1–2 Spieler",u:"HWq4nzeJ8ymb1sTLSxZbyh",up:"2026-12-10T18:18:12Z",v:"4.1",n:5,log:[{"v": "4.1", "at": "2026-12-10T18:18:12Z", "t": "Fahrzeuge und Bosse in doppelter Pixeldichte mit Umriss"}, {"v": "4.0", "at": "2026-12-10T02:54:58Z", "t": "Doppelte Pixeldichte mit Gesichtern, feinere Kacheln, 4 neue Helden"}, {"v": "3.0", "at": "2026-12-10T02:38:36Z", "t": "Koop zu zweit, Kampagnen-Karte mit Endboss, Tagesmission, Erfolge"}, {"v": "2.0", "at": "2026-12-10T02:15:28Z", "t": "Bosse, Fahrzeuge, neue Gegner, 14 Helden, flüssiger und größer"}, {"v": "1.0", "at": "2026-12-10T01:43:29Z", "t": "Erstes Release: Run-and-Gun mit zerstörbarem Gelände"}],art:"boom",c:["#ff9a3c", "#7a2e1c", "#2b1a12", "#ffe14d"],f:["Pixel-Art in doppelter Dichte: Gesichter, Umriss, Schattierung", "Zerstörbares Gelände, Gebäude stürzen ein", "18 eigene Söldner und Superhelden, Gefangene befreien", "Koop zu zweit an einem iPad", "Kampagne mit 4 Gebieten und Endboss, Tagesmission, Erfolge", "Jeep, Kampfroboter und Bosse wie Panzer und Kampfhubschrauber"],i:["Weitere Fahrzeuge: Boot und steuerbarer Heli", "Koop-Kombos zweier Helden", "Gefangenen-Rettung unter Zeitdruck", "Neue Bosse mit eigenen Phasen"]},
- {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte, wachse endlos und lass die KI-Schlangen gegen dich prallen.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',up:'2026-12-10T02:19:58Z',v:'1.8',n:6,log:[{"v": "1.8", "at": "2026-12-10T02:19:58Z", "t": "Neue Schlangen-Grafik je Art, Hintergrund, Kamera und Startschutz"}, {"v": "1.7", "at": "2026-12-10T01:48:39Z", "t": "Sechs Schlangenarten mit je 10 Entwicklungsstufen"}, {"v": "1.6", "at": "2026-12-10T01:33:23Z", "t": "10 Drachenformen, Finale nach der Endstufe, Drachenbuch"}, {"v": "1.5", "at": "2026-12-10T01:14:19Z", "t": "Unbegrenztes Wachstum und Entwicklungsstufen"}, {"v": "1.0.1", "at": "2026-12-10T01:04:41Z", "t": "Schlange auf hochauflösenden Displays mittig"}, {"v": "1.0", "at": "2026-12-10T01:02:21Z", "t": "Erstes Release: Neon-Schlangen-Arena"}],art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8'],repo:1,f:["Arena mit 14 KI-Schlangen, Bestenliste und Minikarte", "Boost mit Massenverlust, Futter-Sog, Krone mit Kopfgeld", "Unbegrenztes Wachstum, Kamera zoomt mit", "6 Schlangenarten mit je 10 Entwicklungsstufen", "10 Drachenformen, Finale nach der Endstufe, Drachenbuch"],i:["KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling", "Power-ups: Magnet, Geist, Schild, Doppelfutter", "Skins und Muster zum Freischalten", "Modi: Zeitrennen, Überleben, 2 Spieler gegenüber", "Bestenliste der erreichten Drachenformen"]},
+ {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte, wachse endlos und lass die KI-Schlangen gegen dich prallen.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',up:'2026-12-10T23:07:42Z',v:'3.0',n:8,log:[{"v": "3.0", "at": "2026-12-10T23:07:42Z", "t": "Erfolge, Ruhmeshalle, Kopfschmuck, neue Muster, 15 Power-up-Kombos, Zoom-Kamera"}, {"v": "2.0", "at": "2026-12-10T21:21:00Z", "t": "Kleinere Schlangen fressen, Geist-Power-up, Skins und Muster freischalten"}, {"v": "1.8", "at": "2026-12-10T02:19:58Z", "t": "Neue Schlangen-Grafik je Art, Hintergrund, Kamera und Startschutz"}, {"v": "1.7", "at": "2026-12-10T01:48:39Z", "t": "Sechs Schlangenarten mit je 10 Entwicklungsstufen"}, {"v": "1.6", "at": "2026-12-10T01:33:23Z", "t": "10 Drachenformen, Finale nach der Endstufe, Drachenbuch"}, {"v": "1.5", "at": "2026-12-10T01:14:19Z", "t": "Unbegrenztes Wachstum und Entwicklungsstufen"}, {"v": "1.0.1", "at": "2026-12-10T01:04:41Z", "t": "Schlange auf hochauflösenden Displays mittig"}, {"v": "1.0", "at": "2026-12-10T01:02:21Z", "t": "Erstes Release: Neon-Schlangen-Arena"}],art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8'],repo:1,f:["Arena mit 14 KI-Schlangen und Würmchen, Bestenliste, Minikarte", "10 Schlangenarten mit je 10 Stufen, Spezialfähigkeit, Finale", "6 Power-ups und 15 Kombos wie Superanziehung", "57 Erfolgsstufen mit Belohnungen, Ruhmeshalle der Endformen", "16 Farben, 12 Muster und 6 Kopfschmuck-Teile freischalten", "KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling"],i:["Modi: Zeitrennen, Überleben, 2 Spieler gegenüber", "Game-Center-Bestenliste online", "Tägliche Herausforderung mit Erfolgs-Bonus"]},
  {id:'neonfaust',t:'Neonfaust',d:'Stickman-Kampfkunst mit 10 Stilen, Kombos, Bossen, Strecken-Modus und Koop zu zweit.',g:'Kampf',p:'1–2 Spieler',u:'AWPQWzmPgSavANSFJay2Gg',up:'2026-12-10T02:12:13Z',v:'3.9',n:9,log:[{"v": "3.9", "at": "2026-12-10T02:12:13Z", "t": "Kombos aller Champions mit Posen-Folgen und neuen Techniken"}, {"v": "3.8", "at": "2026-12-10T01:58:51Z", "t": "Natürlichere Kampfbewegungen, Trefferzonen, Bōjutsu, Kali, Krav Maga"}, {"v": "3.7", "at": "2026-12-10T01:45:27Z", "t": "iPad-Feinschliff, Auswahl mit 7 Spalten auf dem iPad mini"}, {"v": "3.6.1", "at": "2026-12-10T01:41:13Z", "t": "Klingen-Champions, flüssigere Kampfanimationen"}, {"v": "3.6", "at": "2026-12-10T01:11:52Z", "t": "Strecken-Modus, Startschwert, größere Oberfläche"}, {"v": "3.5", "at": "2026-12-09T21:14:56Z", "t": "Drei neue Champions, mehr Kombos, Schwierigkeitsstufen"}, {"v": "3.0", "at": "2026-12-09T20:45:16Z", "t": "Upgrades, Herausforderungen, 2-Spieler-Koop"}, {"v": "2.0", "at": "2026-12-09T20:03:33Z", "t": "Gegnertypen, Bosse, Waffen, Würfe, Arenen"}, {"v": "1.0", "at": "2026-12-09T00:15:46Z", "t": "Erstes Release: Neon-Stickman-Brawler"}],art:'fist',c:['#2a0a2e','#6b1240','#ff4f7b','#ffd166'],repo:1,f:["Über 10 Kampfstile inkl. Bōjutsu, Kali, Krav Maga, mit Kombos und Konter", "Wellen- und Strecken-Modus mit Bossen und 3 Arenen", "Waffen (Schwert, Bo-Stab, Nunchaku) und Items", "Upgrade-Karten, Herausforderungen, freischaltbare Champions", "2-Spieler-Koop an einem iPad, 3 Schwierigkeitsstufen"],i:["Story-Modus „Weg der Neonfaust“ mit 12 Stationen", "Trainings-Dojo mit Kombo-Aufgaben", "Tägliche Herausforderung mit Tagesrekord", "Kämpfer-Garderobe: Farben, Gürtel, Siegerposen", "Gegenüber-Modus für zwei Spieler"]},
  {id:'pixelkart',t:'Pixel-Kart Duell',d:'Kart-Rennen in Pixel-Optik mit Drifts, Schanzen und 13 Waffen – auch zu zweit auf zwei iPads.',g:'Rennen',p:'1–2 Spieler',u:'9AYE2rPZiNYA9CgWGptwwA',up:'2026-12-09T22:44:51Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-09T22:44:51Z", "t": "Letzter veröffentlichter Stand"}],art:'kart',c:['#3aa655','#1d6b3a','#ff5a3c','#fff3b0'],f:["Kart-Rennen in Draufsicht mit 4 KI-Gegnern", "4 Strecken: Wiese, Wüste, Eis, Burg", "Drift mit Mini-Turbo, Schanzen", "13 Waffen wie Zielrakete, Mine, Schockwelle, Blitz", "Duell auf zwei iPads per Raum-Code, Touch-Joystick"],i:["Grand Prix über alle 4 Strecken mit Punktewertung", "Zeitfahren mit Geisterfahrer", "Neue Strecken (z. B. Vulkan, Nachtstadt)", "Fahrer und Karts freischalten", "Splitscreen für 2 Spieler an einem iPad"]},
  {id:'moorvogel',t:'Moorvogel-Jagd',d:'Jagdduell am Küchentisch oder allein gegen den KI-Jäger: runde Moorvögel, seltene Leuchttiere, Power-ups und Erfolge.',g:'Duell',p:'1–2 Spieler',u:'7EArp6cQL365tBtaM8WT7Q',up:'2026-12-10T02:54:43Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T02:54:43Z", "t": "Erfolge, KI-Jäger, Power-ups, drei neue Tiere und Musik"}, {"v": "1.0", "at": "2026-12-09T22:42:50Z", "t": "Letzter veröffentlichter Stand"}],art:'bird',c:['#7cc8ff','#bfe8ff','#5c3b2e','#ff9f43'],repo:1,f:["Jagdduell zu zweit oder allein gegen KI-Jäger (3 Stufen)", "5 Karten mit Stimmungen Sommer, Herbst, Winter, Nacht", "19 Tierarten, u. a. Sturzfalke, Wendeschwalbe, Spukfink", "Power-ups: Zeitlupe, Streuschuss, Doppelpunkte", "15 Erfolge, Sammelalbum mit Sternen, Musik"],i:["Turnier über alle Karten", "Tägliche Jagd-Herausforderung", "Boss-Tier zum Rundenende", "Mehr KI-Jäger mit eigenen Namen und Stärken"]},
@@ -296,7 +366,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* lokaler Speicher (Favoriten, zuletzt gespielt, Filter) */
 const KEY='nygames.lib.v1';
-let st={fav:[],played:{},filter:'Alle',sort:'new'};
+let st={fav:[],played:{},filter:'Alle',sort:'new',tab:'games'};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
@@ -374,7 +444,91 @@ function updates(){
   const U=GAMES.filter(g=>!g.shared).flatMap(g=>(g.log||[]).map(x=>({g,...x}))).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,10);
   $('#updates').innerHTML=U.map((x,i)=>`<a class="upd" href="${href(x.g)}" data-id="${x.g.id}">${icon(x.g,'u'+i)}<span><b>${esc(x.g.t)}<span class="uv">${x.v!='–'?'v'+esc(x.v):''}</span></b><p>${esc(x.t)}</p><small>${fullTime(x.at)}</small></span></a>`).join('');
 }
-function render(){updates();hero();chips();list();$('#sort').value=st.sort}
+function render(){hero();chips();list();$('#sort').value=st.sort;if(st.tab=='cloud')renderCloud()}
+
+/* ---------- Tab 2: Cloud & Verlauf ---------- */
+function setTab(t,scroll){
+  st.tab=t=='cloud'?'cloud':'games';save();
+  const c=st.tab=='cloud';
+  $('#pGames').hidden=c;$('#pCloud').hidden=!c;
+  $('#tGames').setAttribute('aria-selected',String(!c));$('#tCloud').setAttribute('aria-selected',String(c));
+  if(c){closeTip();renderJobs();renderCloud()}
+  if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+const DAY=864e5,daysSince=iso=>Math.max(0,Math.floor((Date.now()-Date.parse(iso))/DAY));
+const own=()=>GAMES.filter(g=>!g.shared);
+const allLog=()=>own().flatMap(g=>(g.log||[]).filter(x=>x.at).map(x=>({g,...x}))).sort((a,b)=>b.at.localeCompare(a.at));
+/* Tagestipps: 1 Tipp des Tages (wechselt täglich) + 2 aus den Daten der Bibliothek */
+const TIPS=[
+ {k:'Leistung',t:'Hintergrund vorrendern',d:'Statische Ebenen einmal in ein Offscreen-Canvas zeichnen und pro Frame nur noch kopieren. Das spart auf dem iPad mini oft ein Drittel der Frame-Zeit.',w:'Leistung: statische Hintergründe in ein Offscreen-Canvas vorrendern und 60 fps auf dem iPad mini sichern'},
+ {k:'Leistung',t:'Leuchten ohne shadowBlur',d:'shadowBlur ist in Safari teuer. Neon-Glühen lieber als vorgerenderte Sprites oder mit „lighter“-Überblendung zeichnen.',w:'Leistung: Leuchteffekte ohne shadowBlur umsetzen, Partikel deckeln'},
+ {k:'Touch',t:'Große Touch-Ziele',d:'Spielknöpfe ab 64 px und mit sofortigem Feedback beim Antippen. Mehrere Finger gleichzeitig einzeln über pointerId verfolgen.',w:'iPad-Steuerung: größere Touch-Knöpfe mit sofortigem Feedback, Mehrfinger sauber trennen'},
+ {k:'Spielspaß',t:'Die ersten 30 Sekunden',d:'Neue Spieler sollten nach einer halben Minute den ersten Erfolg haben: kurzes Banner statt Textwand, leichter Einstieg, dann steigern.',w:'Einstieg: interaktives Kurz-Tutorial und sanfter Schwierigkeitsanstieg in den ersten 30 Sekunden'},
+ {k:'Spielspaß',t:'Tagesherausforderung',d:'Eine tägliche Aufgabe mit festem Zufallswert und Tagesrekord holt Spieler zurück, ohne neue Level bauen zu müssen.',w:'Tägliche Herausforderung mit festem Seed und Tagesrekord'},
+ {k:'Gefühl',t:'Treffer mit Gewicht',d:'40–80 ms Hitstop, ein kurzes Kamerawackeln und ein tiefer Ton machen Treffer spürbar. Sparsam einsetzen, sonst wird es unruhig.',w:'Trefferfeedback: Hitstop, Kamerawackeln und Sounds für wichtige Treffer'},
+ {k:'Robustheit',t:'Pause beim App-Wechsel',d:'Bei visibilitychange pausieren und den Audio-Kontext danach mit resume() wecken, sonst bleibt der Ton auf dem iPad stumm.',w:'Robustheit: automatische Pause beim App-Wechsel, Ton danach sicher wieder an'},
+ {k:'Offline',t:'Ohne Webfont testen',d:'Fehlt das Internet, greift die Fallback-Schrift. Knopftexte müssen trotzdem passen, z. B. mit clamp() oder kürzeren Beschriftungen.',w:'Offline-fest: Texte und Knöpfe mit Fallback-Schrift prüfen und anpassen'},
+ {k:'Pflege',t:'Kleine Releases',d:'Lieber oft kleine Updates als ein großes: leichter zu prüfen, schneller gemergt, und der Verlauf zeigt genau, was sich wann geändert hat.',w:''},
+ {k:'Speicher',t:'Spielstände mitnehmen',d:'Neue Felder im localStorage mit Standardwerten auffüllen statt den Schlüssel zu wechseln. So geht beim Update kein Fortschritt verloren.',w:'Speicherstand: neue Felder mit Standardwerten, alte Stände migrieren, Export/Import'}
+];
+function dailyTips(){
+  const now=new Date(),doy=Math.floor((dayStart(now)-new Date(now.getFullYear(),0,0))/DAY);
+  const O=own(),repo=O.filter(g=>g.repo).sort((a,b)=>a.up.localeCompare(b.up));
+  const base=TIPS[doy%TIPS.length],tg=base.w?repo[doy%Math.max(1,repo.length)]:null;
+  const L=[{main:1,k:base.k,t:base.t,d:base.d+(tg?` Heute passt es gut zu ${tg.t}.`:''),g:tg,w:base.w}];
+  const stale=[...O].sort((a,b)=>a.up.localeCompare(b.up))[0];
+  if(stale){const n=daysSince(stale.up);L.push({k:'Pflege',t:`${stale.t}: ${n} Tage ohne Update`,d:`Zuletzt ${fullTime(stale.up)} (${vlab(stale)||'ohne Version'}). Naheliegender nächster Schritt: ${(stale.i||[])[0]||'ein iPad-Optimierungs-Check'}.`,g:stale,w:(stale.i||[])[0]||'iPad-Optimierungs-Check: Leistung, Touch, Layout'})}
+  const noRepo=O.filter(g=>!g.repo);
+  if(noRepo.length){const g=noRepo[doy%noRepo.length];L.push({k:'Repo',t:`${noRepo.length} Spiele noch nicht im Repo`,d:`Ohne Quelle im Repo fehlt der Update-Verlauf. Beim nächsten „Verbessern“ übernimmt Claude Code den Live-Stand automatisch, zum Beispiel für ${g.t}.`,g,w:'Live-Stand ins Repo übernehmen und einen iPad-Optimierungs-Check machen'})}
+  else{const b=TIPS[(doy+5)%TIPS.length];L.push({k:b.k,t:b.t,d:b.d,g:b.w?repo[(doy+3)%Math.max(1,repo.length)]:null,w:b.w})}
+  return L.slice(0,3);
+}
+function renderTips(){
+  $('#tipDate').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+  $('#tips').innerHTML=dailyTips().map(x=>`<article class="tipc${x.main?' main':''}"><span class="tk">${x.main?'✦ Tipp des Tages':'Tipp'}<em>${esc(x.k)}</em></span><b>${esc(x.t)}</b><p>${esc(x.d)}</p>${x.g&&x.w?`<button class="btn${x.main?' pri':''}" data-tipgame="${x.g.id}" data-tipwish="${esc(x.w)}">Als Auftrag für ${esc(x.g.t)}</button>`:''}</article>`).join('');
+}
+function renderKpis(){
+  const O=own(),A=allLog(),wk=A.filter(x=>Date.now()-Date.parse(x.at)<7*DAY);
+  const per={};wk.forEach(x=>per[x.g.id]=(per[x.g.id]||0)+1);
+  const top=Object.entries(per).sort((a,b)=>b[1]-a[1])[0],tg=top&&GAMES.find(g=>g.id==top[0]);
+  const avg=Math.round(O.reduce((s,g)=>s+daysSince(g.up),0)/Math.max(1,O.length));
+  const jb=jobs.filter(j=>Date.now()-j.at<14*DAY).length;
+  const K=[['Spiele',GAMES.length,`${O.filter(g=>g.repo).length} im Repo`],['Updates gesamt',O.reduce((s,g)=>s+(g.n||0),0),'über alle Versionen'],['Letzte 7 Tage',wk.length,'Updates'],['Am aktivsten',tg?tg.t:'–',tg?`${top[1]} Updates in 7 Tagen`:'keine Updates',1],['Ø Alter',avg+' T',`seit letztem Update · ${jb} Aufträge (14 T)`]];
+  $('#kpis').innerHTML=K.map(([a,b,c,s])=>`<div class="kpi"><small>${a}</small><b class="${s?'s':''}" title="${esc(b)}">${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
+}
+function renderChart(){
+  const A=allLog(),N=14,t0=dayStart(new Date()),bins=Array(N).fill(0);
+  A.forEach(x=>{const d=Math.round((t0-dayStart(new Date(x.at)))/DAY);if(d>=0&&d<N)bins[N-1-d]++});
+  const W=420,H=250,pb=24,pt=20,bw=W/N,max=Math.max(1,...bins);
+  const bars=bins.map((v,i)=>{const h=v?Math.max(4,(H-pb-pt)*v/max):2,x=i*bw+3,y=H-pb-h,d=new Date(t0-(N-1-i)*DAY);
+    return `<rect x="${x}" y="${y}" width="${bw-6}" height="${h}" rx="5" fill="${v?(i==N-1?'var(--acc)':'#4aa8ff'):'var(--line)'}"><title>${d.toLocaleDateString('de-DE')}: ${v} Updates</title></rect>${v?`<text x="${x+(bw-6)/2}" y="${y-6}" text-anchor="middle">${v}</text>`:''}${i%2==N%2||i==N-1?`<text x="${x+(bw-6)/2}" y="${H-8}" text-anchor="middle">${i==N-1?'heute':d.getDate()+'.'+(d.getMonth()+1)+'.'}</text>`:''}`}).join('');
+  $('#chart').className='chart';$('#chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Updates pro Tag, letzte 14 Tage, insgesamt ${bins.reduce((a,b)=>a+b,0)}">${bars}</svg>`;
+}
+function renderCare(){
+  const O=own().map(g=>({g,d:daysSince(g.up)})).sort((a,b)=>b.d-a.d),max=Math.max(7,...O.map(x=>x.d));
+  $('#care').className='care';$('#care').innerHTML=O.map(({g,d})=>`<a class="crow" href="#" data-edit="${g.id}" title="${esc(g.t)} verbessern"><span>${esc(g.t)}</span><span class="trk"><i style="width:${Math.max(3,d/max*100)}%;background:${d<=7?'#3ecf8e':d<=30?'#ffb84a':'#ff5d5d'}"></i></span><small>${d==0?'heute':d==1?'1 Tag':d+' Tage'}</small></a>`).join('');
+}
+let histN=25;
+function renderHist(){
+  const sel=$('#hGame'),cur=sel.value||'';
+  if(!sel.options.length)sel.innerHTML='<option value="">Alle Spiele</option>'+[...own()].sort((a,b)=>a.t.localeCompare(b.t,'de')).map(g=>`<option value="${g.id}">${esc(g.t)}</option>`).join('');
+  sel.value=cur;
+  const A=allLog().filter(x=>!cur||x.g.id==cur),S=A.slice(0,histN),days=[];
+  S.forEach(x=>{const k=dayStart(new Date(x.at)).getTime();let d=days.find(y=>y.k==k);if(!d)days.push(d={k,L:[]});d.L.push(x)});
+  const dl=k=>{const n=Math.round((dayStart(new Date())-k)/DAY);return n==0?'Heute':n==1?'Gestern':new Date(k).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+  $('#hist').innerHTML=days.map(d=>`<div class="hday"><h3>${dl(d.k)} · ${d.L.length} ${d.L.length==1?'Update':'Updates'}</h3><ol>${d.L.map((x,i)=>`<li><a class="hitem" href="${href(x.g)}" data-id="${x.g.id}">${icon(x.g,'h'+d.k+i)}<div><b>${esc(x.g.t)}${x.v!='–'?`<em>v${esc(x.v)}</em>`:''}</b><p>${esc(x.t)}</p></div><time datetime="${x.at}">${hm(new Date(x.at))}</time></a></li>`).join('')}</ol></div>`).join('')
+    +(A.length>histN?`<button class="btn hmore" id="hMore">Ältere Updates zeigen (${A.length-histN})</button>`:'')||'<div class="empty">Noch keine Updates.</div>';
+}
+function renderCloud(){if($('#pCloud').hidden)return;renderTips();renderKpis();renderChart();renderCare();renderHist()}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const t=st.tab=='cloud'?'games':'cloud';setTab(t);$(t=='cloud'?'#tCloud':'#tGames').focus()}});
+$('#peek').addEventListener('click',e=>{e.preventDefault();setTab('cloud',1)});
+$('#hGame').addEventListener('change',()=>{histN=25;renderHist()});
+$('#pCloud').addEventListener('click',e=>{
+  if(e.target.id=='hMore'){histN+=25;renderHist();return}
+  const tb=e.target.closest('[data-tipgame]');
+  if(tb){const g=GAMES.find(x=>x.id==tb.dataset.tipgame);if(!g)return;openSheet('edit',g);const w=$('#wish');if(!w.value.includes(tb.dataset.tipwish)){w.value=(w.value.trim()?w.value.trim()+' ':'')+tb.dataset.tipwish;w.dispatchEvent(new Event('input'))}}
+});
 
 document.addEventListener('click',e=>{
   const fb=e.target.closest('[data-fav]');
@@ -391,7 +545,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-id]');
   if(a){st.played[a.dataset.id]=Date.now();save();setTimeout(render,400)}
 });
-$('#q').addEventListener('input',list);
+$('#q').addEventListener('input',()=>{if(st.tab=='cloud')setTab('games');list()});
 $('#sort').addEventListener('change',e=>{st.sort=e.target.value;save();list()});
 /* ---------- Auftrag an Claude Code: Wunsch → Rückfragen → fertiger Prompt ---------- */
 const SUGG={
@@ -611,8 +765,14 @@ function renderJobs(){
   const extra=[];GAMES.forEach(g=>(g.log||[]).forEach(l=>{if(l.at&&Date.now()-Date.parse(l.at)<48*36e5&&!doneKeys.has(g.id+'@'+l.v))extra.push({g,l})}));
   extra.sort((a,b)=>Date.parse(b.l.at)-Date.parse(a.l.at));
   const nOpen=bad.length+dr.length,nDone=done.length+Math.min(extra.length,3);
-  const el=$('#jobs');el.hidden=!(J.length||dr.length||extra.length);
-  if(el.hidden)return;
+  const el=$('#jobs');el.hidden=false;
+  const tb=$('#tBadge');tb.hidden=!(run.length||bad.length);tb.textContent=run.length||bad.length;tb.classList.toggle('warn',!run.length);
+  tb.title=run.length?run.length+' läuft':bad.length+' offen';
+  const pk=$('#peek'),today=GAMES.filter(g=>!g.shared&&Date.now()-Date.parse(g.up)<DAY).length;
+  pk.hidden=!(run.length||bad.length||today);
+  pk.innerHTML=run.length?`<i class="i-run"></i>${run.length==1?'1 Auftrag läuft':run.length+' Aufträge laufen'} gerade in Claude Code<span>Cloud &amp; Verlauf ›</span>`
+    :bad.length?`<i class="i-open"></i>${bad.length} ${bad.length==1?'Auftrag braucht':'Aufträge brauchen'} einen Blick<span>Cloud &amp; Verlauf ›</span>`
+    :`<i class="i-done"></i>${today} ${today==1?'Spiel wurde':'Spiele wurden'} in den letzten 24 Std. aktualisiert<span>Verlauf ›</span>`;
   const link=j=>SLINK.test(j.l||'')?j.l:'https://claude.ai/code';
   const ic=(g,k)=>g?icon(g,k):plusSvg;
   const runH=run.map(({j,st},i)=>{const g=GAMES.find(x=>x.id==j.id);const step=st.age<2*6e4?1:2;
@@ -648,9 +808,9 @@ const TH_NAME={dark:'Dunkel',light:'Hell',auto:'Wie das System'},TH_NEXT={dark:'
 function themeBtn(){const c=window.THEME?THEME.get():'dark',b=$('#themeBtn');b.innerHTML=TH_ICON[c];b.setAttribute('aria-label',`Darstellung: ${TH_NAME[c]} – tippen für ${TH_NAME[TH_NEXT[c]]}`);b.title=TH_NAME[c]}
 $('#themeBtn').addEventListener('click',()=>{if(window.THEME){THEME.set(TH_NEXT[THEME.get()]);themeBtn()}});
 themeBtn();
-render();renderJobs();
+setTab(location.hash=='#cloud'?'cloud':st.tab);render();renderJobs();
 if(jobs.some(j=>Date.now()-j.at<3*36e5)){pollRun();setInterval(()=>{if(!document.hidden&&jobs.some(j=>jobState(j).s=='run'))pollRun()},6e4)}
-setInterval(()=>{if(!document.hidden)renderJobs()},3e4);
+setInterval(()=>{if(!document.hidden){renderJobs();renderCloud()}},3e4);
 sampler();
 }
 </script>

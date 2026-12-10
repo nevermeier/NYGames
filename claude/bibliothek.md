@@ -77,6 +77,19 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Standardfragen ohne Claude: 8 statt 3.
 - Skill `gamecreation`: dieselbe Checkliste, beliebig viele gebündelte Runden; gebaut wird erst, wenn Ziel, Spieler, Steuerung, Optik, Fortschritt und MVP-Umfang feststehen.
 
+## Release 6 (fertig): Zwei Reiter – „Alle Spiele“ und „Cloud & Verlauf“
+
+- Unter dem Kopf ein Umschalter mit zwei Reitern (48 px hoch, Pfeiltasten wechseln). Die Wahl wird in `nygames.lib.v1` (`tab`) gemerkt; `#cloud` im Link öffnet direkt den zweiten Reiter. Tippen in die Suche springt zurück zu „Alle Spiele“.
+- **Alle Spiele** (Startseite): nur noch Hero, Weiterspielen, Filter und Raster. Die Leiste „Letzte Updates“ ist in den Verlauf gewandert. Eine schmale Hinweiszeile („1 Auftrag läuft gerade …“, „… braucht einen Blick“ oder „N Spiele in den letzten 24 Std. aktualisiert“) führt in den zweiten Reiter.
+- Abzeichen am Reiter „Cloud & Verlauf“: Zahl der laufenden Aufträge (blau) bzw. offenen Aufträge (orange).
+- **Cloud & Verlauf:**
+  - Auftrags-Dashboard (Läuft / Offen / Erledigt, wie 5.2), jetzt immer sichtbar.
+  - **Tagestipps** (3 Karten): Tipp des Tages aus einer Liste von 10 Optimierungstipps (wechselt täglich, mit passendem Spiel aus dem Repo), dazu ein Pflege-Tipp für das Spiel mit dem ältesten Update und ein Repo-Tipp (Spiele ohne Quelle im Repo) bzw. ein zweiter Optimierungstipp. Button „Als Auftrag für <Spiel>“ öffnet den Verbessern-Dialog mit vorausgefülltem Wunsch.
+  - **Dashboard:** Kennzahlen (Spiele / im Repo, Updates gesamt, Updates der letzten 7 Tage, aktivstes Spiel, Ø Tage seit letztem Update + Aufträge der letzten 14 Tage), Balkendiagramm „Updates pro Tag“ (14 Tage, heute in Koralle) und „Pflegebedarf“ (Tage seit dem letzten Update je Spiel, grün ≤ 7, orange ≤ 30, rot darüber; Tippen öffnet „Verbessern“).
+  - **Verlauf:** alle `log`-Einträge als Zeitleiste nach Tagen („Heute“, „Gestern“, Datum) mit Version und Uhrzeit, Filter nach Spiel, 25 Einträge und „Ältere Updates zeigen“.
+- Alles wird aus `GAMES` und den lokalen Aufträgen berechnet, alle 30 s neu gezeichnet. Keine neuen Capabilities.
+- Sync: Neonnatter v3.0 und Schattenwacht (neu) aus der Live-Bibliothek übernommen.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
@@ -85,6 +98,7 @@ Danach dieselbe Bibliothek neu veröffentlichen (Slug `a1f3aaf5-ce05-4bc9-9ca8-0
 
 ## Ideen für später
 
-- Status der Aufträge live anzeigen (läuft / fertig / Pull Request), z. B. über `list_triggers` → `last_run`
+- Tagestipps auf Basis echter Messwerte (fps, Ladezeit) aus dem Smoke-Test
+- Verlauf als Export (Kopieren-Button) für Release-Notizen
 - Spiele-Liste automatisch aus dem Repo/den Artifacts erzeugen (z. B. Skript, das `claude/*.md` ausliest)
 - Eigene Cover-Screenshots je Spiel als Thumbnail-Dateien
