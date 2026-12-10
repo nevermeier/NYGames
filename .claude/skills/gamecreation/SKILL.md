@@ -1,0 +1,76 @@
+---
+name: "gamecreation"
+description: "Baut aus einer 1–2-zeiligen Spielidee ein touchfreundliches iPad-Arcade-Spiel als Artifact – mit Web-Recherche zu ähnlichen Spielen, Release-Plan (MVP zuerst) und schrittweiser Umsetzung."
+---
+
+# Gamecreation – iPad-Arcade-Spiel als Artifact
+
+Input: 1–2 Zeilen Spielidee (z. B. „Snake für 2 Spieler gegenüber“). Output: ein spielbares Artifact plus ein Plan in Releases, im Projekt festgehalten.
+
+## 1. Idee verstehen und kurz nachfragen
+
+- Idee in einem Satz zurückspiegeln: Genre, Ziel, Kernmechanik.
+- Höchstens 3 Rückfragen in EINEM AskUserQuestion-Aufruf, nur wenn sie das Spiel wirklich verändern:
+  - Spieler: allein / 2 Spieler gegenüber an einem iPad / jeder auf eigenem iPad im selben WLAN
+  - Optik: Pixel-Art, flach-bunt, Neon …
+  - MVP-Umfang: was muss im ersten Release drin sein?
+- Keine Antwort oder unbeaufsichtigt: Standard nehmen (2 Spieler gegenüber an einem iPad, Querformat, Pixel-Art) und oben im Plan nennen.
+- Die Rückfragen können parallel zur Recherche (Schritt 2) laufen.
+
+## 2. Recherche zu ähnlichen Spielen (Pflicht)
+
+Vor dem Plan im Internet nach ähnlichen Spielen suchen, damit das Ergebnis so gut wie möglich wird.
+
+- 3–6 WebSearch-Anfragen, mehrere im selben Turn, z. B.:
+  - das Original bzw. Vorbild der Idee und seine Kernmechanik
+  - „best <Genre> games“ / bekannte Vertreter und Klassiker des Genres
+  - was das Genre spaßig macht (Game-Design-Analysen, Reviews, Spielerkritik)
+  - Touch-/Mobile-Umsetzungen des Genres: wie wird gesteuert, was funktioniert auf Tablets
+  - lokaler Multiplayer / Couch-Coop-Varianten, falls mehrere Spieler
+- Bei ergiebigen Treffern einzelne Seiten mit WebFetch lesen.
+- Daraus ableiten und dem Nutzer kurz (max. 5 Punkte) per SendUserMessage zeigen:
+  - Kernschleife, die das Genre ausmacht
+  - 2–3 Mechaniken/Ideen, die beliebt sind und gut ins MVP passen
+  - bewährte Touch-Steuerung für dieses Genre
+  - typische Fehler, die Spieler nerven (z. B. unfaire Schwierigkeit, fummelige Steuerung)
+  - eine eigene Idee, die das Spiel von den Vorbildern abhebt
+- Nur Mechaniken übernehmen, nie Figuren, Namen, Logos, Grafiken oder Musik bekannter Spiele – alles Sichtbare wird selbst erfunden.
+- Quellen kurz im Projekt-Doc vermerken.
+
+## 3. Plan erstellen
+
+- 3 Releases, gestützt auf die Recherche: R1 = spielbares MVP (Kernschleife, Start, Spielende, Revanche), R2 = Ausbau (mehr Inhalte, Gegner, Waffen, Level), R3 = Extras (Modi, Fortschritt, Feinschliff).
+- Plan dem Nutzer per SendUserMessage zeigen (kurz, als Liste), dann ohne Warten mit R1 beginnen.
+- Task-Liste (TaskCreate) für R1 anlegen: Recherche, Grundgerüst, Steuerung, Spiellogik, Grafik/Sound, Menüs, Prüfung, Veröffentlichen.
+
+## 4. Technische Regeln (iPad)
+
+- Eine selbst-enthaltene HTML-Datei, keine externen Assets; Grafik per Canvas (Pixel-Art: niedrige interne Auflösung, mit `image-rendering: pixelated` hochskalieren), Sound per WebAudio (erst nach erstem Tap starten).
+- Querformat, Vollbild-Layout mit `env(safe-area-inset-*)`; Zoom, Scrollen, Textauswahl und Long-Press-Menü unterbinden (`touch-action: none`, `user-select: none`, `-webkit-touch-callout: none`, passende Viewport-Meta).
+- Pointer Events mit Multi-Touch (jede `pointerId` einzeln verfolgen) – mehrere Spieler drücken gleichzeitig.
+- Große Buttons (min. ~64 px), klar beschriftet, Feedback bei Berührung.
+- 2 Spieler gegenüber an einem iPad: jede Seite bekommt eigene Steuerung, eigene Anzeige und eigenen Schuss-Button auf ihrer Bildschirmseite; die Hälfte des Gegenübers um 180° drehen.
+- Spielschleife mit `requestAnimationFrame` und Delta-Zeit (gedeckelt), Pause bei `visibilitychange`.
+- Highscores/Einstellungen in localStorage nur in try/catch.
+- Jeder auf eigenem iPad: vor dem Bauen `describe_capabilities` lesen und die room-Capability nutzen (Raum-Code, ein Host-iPad ist Autorität, Zustand per presence, Aktionen als Events). Hinweis: Mitspieler braucht Zugriff auf das Artifact.
+
+## 5. Bauen
+
+- Vor der ersten Veröffentlichung `guide` (topic: pages) lesen; `list_types` aufrufen – passt kein Typ, wird es eine handgebaute Seite.
+- In Stufen bauen: Grundgerüst + Steuerung → Kernmechanik → Menüs (Titel, Spielerwahl, Spielende, Revanche) → Grafik/Sound.
+- Zwischenstände nicht einzeln schicken; erst das spielbare R1 veröffentlichen.
+
+## 6. Prüfen
+
+- JavaScript auf Syntax prüfen (z. B. Script extrahieren und mit `node --check`).
+- Logik gegen den Plan abhaken: Start, Steuerung für jeden Spieler, Sieg/Niederlage, Revanche, die übernommenen Recherche-Erkenntnisse.
+- Optische Prüfung mit artifact-emulator nur, wenn der Nutzer sie will.
+
+## 7. Veröffentlichen und festhalten
+
+- Mit `publish_files` als Artifact veröffentlichen (Titel = Spielname, Icon z. B. „game“). Spätere Releases: dasselbe Artifact neu veröffentlichen.
+- Projekt-Doc `claude/<spielname>.md` schreiben/aktualisieren: Artifact-Link, Entscheidungen aus den Rückfragen, Recherche-Erkenntnisse mit Quellen, Technik, Release 1 (fertig), Release 2/3 (geplant).
+
+## 8. Abschluss
+
+Kurz: was spielbar ist, wie man startet (z. B. „iPad quer halten, jeder nimmt eine Seite“), und als nächster Schritt das Angebot, Release 2 zu bauen.
