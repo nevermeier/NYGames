@@ -104,5 +104,5 @@ Kurz auf Deutsch:
   - vorn in `log` einen Eintrag `{v, at, t}` anfügen (`t` = kurze Zusammenfassung, max. 12 Wörter); höchstens 10 Einträge behalten
   - `d`/`p` anpassen, falls sich Beschreibung oder Spielerzahl geändert haben
 - `f` (schon eingebaut, 3–6 kurze Punkte für die Info-Blase) um die neuen Features ergänzen bzw. zusammenfassen; umgesetzte Punkte aus `i` (Verbesserungsideen) entfernen und 1–2 neue, darauf aufbauende Ideen ergänzen (z. B. aus „Release N (geplant)“ im Projekt-Doc).
-- Bibliothek mit `edit_version` neu veröffentlichen (Slug in `claude/bibliothek.md`), im selben Commit mitnehmen.
+- Live-Bibliothek nur gezielt ändern: direkt vorher den Live-Stand lesen (`read_artifact`, Slug in `claude/bibliothek.md`) und mit `edit_version` **nur die Zeile des Spiels** in `GAMES` ersetzen. Nie die ganze Seite aus dem Repo veröffentlichen, weil andere Sitzungen parallel daran arbeiten. Dieselbe Änderung im Repo committen.
 - Abschluss: Arbeits-Branch pushen, Pull Request gegen den Standard-Branch erstellen und mergen (squash). Bei Konflikt den Standard-Branch hereinmergen, in `games/bibliothek/index.html` beide Änderungen behalten, erneut pushen und mergen.
