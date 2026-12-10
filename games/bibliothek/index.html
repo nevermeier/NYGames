@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>NY Games Bibliothek</title>
-<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele. Jedes Spiel erscheint als illustrierte Cover-Kachel, ein Tipp öffnet sofort die neueste Version. Mit Suche, Filtern nach Genre und Spielerzahl, Favoriten und Weiterspielen-Leiste, gestaltet wie der Startbildschirm einer modernen Spielkonsole. Über Verbessern und Neues Spiel beschreibt man einen Wunsch, beantwortet Rückfragen und erhält einen fertigen Auftrag für Claude Code.">
+<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele. Jedes Spiel erscheint als illustrierte Cover-Kachel, ein Tipp öffnet sofort die neueste Version. Mit Suche, Filtern nach Genre und Spielerzahl, Favoriten und Weiterspielen-Leiste, gestaltet wie der Startbildschirm einer modernen Spielkonsole. Über Verbessern und Neues Spiel beschreibt man einen Wunsch, beantwortet Rückfragen und startet damit direkt eine Claude-Code-Sitzung, die das Spiel umbaut.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -126,6 +126,15 @@ footer{color:var(--mute);font-size:13px;padding:10px 0 40px;display:flex;gap:16p
 .btn{height:48px;padding:0 20px;border-radius:24px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 16px Manrope,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#1a1322}
 .btn:disabled{opacity:.45;cursor:default}
+
+.sent{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--bg2)}
+.sent b{font-size:17px}.sent.err{background:light-dark(#ffe3dc,#3d1d22)}
+.jobs{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.jobs h3{font:700 15px Manrope,system-ui,sans-serif;color:var(--mute);margin:0}
+.job{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-decoration:none}
+.job svg{width:44px;height:33px;border-radius:9px;flex:none}
+.job span{flex:1;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job small{color:var(--mute);font-size:13px;white-space:nowrap}
 ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero{grid-template-columns:1fr}.hero .art{min-height:220px}}
@@ -147,6 +156,7 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
 
   <a class="hero" id="hero" href="#"></a>
   <div class="recent" id="recent" aria-label="Zuletzt gespielt"></div>
+  <div class="jobs" id="jobs" hidden></div>
 
   <div class="bar">
     <h2>Alle Spiele</h2>
@@ -194,6 +204,8 @@ const GAMES=[
  {id:'schlaengel',t:'Schlängel-Duell',d:'Schlangen-Duell zu zweit – mit dir geteilt.',g:'Duell',p:'2 Spieler',u:'Y8mpFYfDZHYwaXCYREPBN6',at:'2026-12-09',art:'duo',c:['#0f2a1d','#1f5a3a','#a6ff4d','#ff9f43'],shared:true}
 ];
 const BASE='https://claude.ai/artifact/';
+/* Geplante Aufgabe in Claude Code, die pro Auftrag eine neue Sitzung mit dem Repo NYGames startet (siehe claude/bibliothek.md) */
+const TRIGGER='trig_0118cWGpvnJREXDMi9aPpNs3',CCR='Claude Code Remote';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
@@ -361,8 +373,9 @@ function buildPrompt(){
 function step3(){
   sh.step=3;steps(3);const txt=buildPrompt();
   $('#shBody').innerHTML=`<label class="l">Dein Auftrag für Claude Code</label><pre class="out" id="out"></pre>
-   <ol class="how"><li>Auftrag kopieren.</li><li>Claude Code öffnen und eine Sitzung mit dem Repo <b>NYGames</b> starten.</li><li>Einfügen und senden – der Skill ${sh.mode=='edit'?'<b>feature</b>':'<b>gamecreation</b>'} übernimmt.</li></ol>
-   <div class="acts"><button class="btn" id="back2">Zurück</button><button class="btn" id="copy">Kopieren</button><a class="btn pri" href="https://claude.ai/code" id="openCC">Claude Code öffnen</a></div>`;
+   <p class="hint">„Jetzt starten“ öffnet eine neue Claude-Code-Sitzung mit dem Repo NYGames. Dort arbeitet der Skill ${sh.mode=='edit'?'<b>feature</b>':'<b>gamecreation</b>'}, stellt bei Bedarf Rückfragen, veröffentlicht das Spiel und legt einen Pull Request an. Du bekommst eine Mitteilung, wenn es fertig ist.</p>
+   <div id="res"></div>
+   <div class="acts"><button class="btn" id="back2">Zurück</button><button class="btn" id="copy">Kopieren</button><button class="btn pri" id="fire">Jetzt starten</button></div>`;
   $('#out').textContent=txt;
 }
 $('#sheet').addEventListener('click',async e=>{
@@ -379,11 +392,51 @@ $('#sheet').addEventListener('click',async e=>{
   else if(id=='toP')step3();
   else if(id=='back2')step2();
   else if(id=='copy'){const b=e.target;try{await navigator.clipboard.writeText($('#out').textContent);b.textContent='Kopiert ✓'}catch(err){const r=document.createRange();r.selectNodeContents($('#out'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Markiert – jetzt kopieren'}}
-  else if(id=='openCC'){try{await navigator.clipboard.writeText($('#out').textContent)}catch(err){}}
+  else if(id=='fire')fire(e.target);
 });
+let mcpP=null;
+const mcpNS=()=>mcpP||(mcpP=(window.claude&&claude.use?claude.use('mcp'):Promise.resolve(null)).catch(()=>null));
+const ERR={
+ server_not_connected:'Der Connector „Claude Code Remote“ ist nicht verbunden. In claude.ai unter Einstellungen → Connectoren hinzufügen.',
+ needs_reauth:'Bitte „Claude Code Remote“ in claude.ai unter Einstellungen → Connectoren neu verbinden.',
+ not_in_manifest:'Der Zugriff auf Claude Code wurde für diese Seite nicht erlaubt.',
+ approval_required:'Der Start braucht deine Freigabe – tippe noch einmal auf „Jetzt starten“ und erlaube ihn.',
+ blocked_by_policy:'Das Starten von Claude-Code-Aufträgen ist von hier aus nicht verfügbar.',
+ tool_error:'Claude Code hat den Auftrag abgelehnt.'
+};
+async function fire(btn){
+  const res=$('#res'),txt=$('#out').textContent;
+  btn.disabled=true;btn.textContent='Wird gestartet …';
+  const show=(ok,html)=>{res.innerHTML=`<div class="sent${ok?'':' err'}">${html}</div>`};
+  const m=await mcpNS();
+  if(!m){show(false,'<b>Direktstart hier nicht verfügbar.</b><span>Öffne die Bibliothek in der Claude-App oder auf claude.ai, oder kopiere den Auftrag und füge ihn in eine Claude-Code-Sitzung mit dem Repo NYGames ein.</span>');btn.disabled=false;btn.textContent='Jetzt starten';return}
+  try{
+    const r=await m.callTool(CCR,'fire_trigger',{trigger_id:TRIGGER,text:txt});
+    const sid=(JSON.stringify(r.payload||'').match(/session_[A-Za-z0-9]+/)||[])[0];
+    const link=sid?'https://claude.ai/code/'+sid:'https://claude.ai/code';
+    jobs.unshift({id:sh.g?sh.g.id:'',t:sh.g?sh.g.t+' verbessern':'Neues Spiel: '+sh.wish.trim().slice(0,60),at:Date.now(),l:link});jobs=jobs.slice(0,5);saveJobs();renderJobs();
+    delete drafts[sh.g?sh.g.id:'_new'];saveDraft();
+    show(true,`<b>Gestartet ✓</b><span>Claude Code arbeitet jetzt daran. Rückfragen beantwortest du in der Sitzung.</span><a class="btn pri" style="align-self:flex-start;margin-top:6px" href="${link}">In Claude Code verfolgen</a>`);
+    btn.textContent='Gestartet';
+  }catch(err){
+    const c=err&&err.code;
+    const msg=ERR[c]||(c=='server_unavailable'||c=='upstream_error'?'Claude Code hat nicht geantwortet. Der Auftrag ist eventuell trotzdem gestartet – schau in Claude Code nach, bevor du es erneut versuchst.':'Das hat nicht geklappt'+(c?' ('+esc(c)+')':'')+'.');
+    show(false,`<b>Nicht gestartet</b><span>${msg}</span><span>Alternativ: Auftrag kopieren und in Claude Code einfügen.</span>`);
+    btn.disabled=false;btn.textContent='Erneut versuchen';
+  }
+}
+const JKEY='nygames.lib.jobs.v1';
+let jobs=[];try{jobs=JSON.parse(localStorage.getItem(JKEY)||'[]')}catch(e){}
+const saveJobs=()=>{try{localStorage.setItem(JKEY,JSON.stringify(jobs))}catch(e){}};
+function renderJobs(){
+  const J=jobs.filter(j=>Date.now()-j.at<7*864e5);
+  $('#jobs').hidden=!J.length;
+  $('#jobs').innerHTML='<h3>Deine Aufträge an Claude Code</h3>'+J.map(j=>{const g=GAMES.find(x=>x.id==j.id);const tm=new Date(j.at);
+    return `<a class="job" href="${/^https:\/\/claude\.ai\//.test(j.l)?j.l:'https://claude.ai/code'}">${g?icon(g,'j'+j.at):'<svg viewBox="0 0 44 33"><rect width="44" height="33" fill="#ff6b4a"/><path d="M22 9v15M14.5 16.5h15" stroke="#1a1322" stroke-width="3.5" stroke-linecap="round"/></svg>'}<span>${esc(j.t)}</span><small>${tm.toLocaleDateString('de-DE',{day:'numeric',month:'short'})}, ${tm.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</small></a>`}).join('');
+}
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#sheet').hidden)closeSheet()});
 
-render();
+render();renderJobs();
 sampler();
 }
 </script>

@@ -18,7 +18,16 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - 3 Schritte: Wunsch/Idee eingeben (mit Vorschlags-Chips, Entwurf wird gemerkt) → bis zu 3 Rückfragen mit Antwort-Chips oder eigener Antwort → fertiger Auftrag mit „Kopieren“ und „Claude Code öffnen“.
 - Rückfragen erzeugt Claude über die Artifact-Fähigkeit `sample` (schnelles Modell, Einwilligung beim ersten Mal). Ohne sie erscheinen feste Standard-Rückfragen.
 - Der Auftrag beginnt mit `/feature <Spiel>` bzw. `/gamecreation <Idee>`, enthält Artifact-Link, Quellpfad (oder Hinweis „Noch nicht im Repo“), die geklärten Antworten und den Schritt, die Bibliothek nachzuziehen. Beide Skills übernehmen diese Antworten, ohne erneut zu fragen.
-- Grenze: Eine Artifact-Seite kann keine Claude-Code-Sitzung selbst starten (keine Fähigkeit dafür). Darum Kopieren + in einer Sitzung mit dem Repo NYGames einfügen.
+
+## Release 3 (fertig): Direktstart in Claude Code
+
+- Im letzten Schritt des Dialogs startet „Jetzt starten“ den Auftrag direkt, ohne Kopieren.
+- Technik: geplante Aufgabe „NYGames: Auftrag aus der Spielebibliothek“ (`trig_0118cWGpvnJREXDMi9aPpNs3`, ohne Zeitplan, nur auf Abruf). Sie startet pro Aufruf eine neue Sitzung in der Umgebung „NYGames“ mit dem Repo. Die Seite ruft über die Fähigkeit `mcp` den Connector „Claude Code Remote“ mit dem Werkzeug `fire_trigger` auf und hängt den Auftrag als Nachricht an.
+- Die Sitzung ruft den Skill `feature` bzw. `gamecreation` auf, stellt Rückfragen in der Sitzung (der Nutzer antwortet in Claude Code), veröffentlicht das Spiel, zieht die Bibliothek nach, committet und legt einen Pull Request an. Am Ende kommt eine Push-Mitteilung.
+- „Deine Aufträge an Claude Code“ unter der Hero-Kachel listet die Aufträge der letzten 7 Tage (`localStorage` `nygames.lib.jobs.v1`).
+- Ohne Connector bzw. außerhalb von claude.ai zeigt die Seite einen Hinweis. „Kopieren“ bleibt als Ausweg.
+- Bekannte Grenze: An die geplante Aufgabe lassen sich in dieser Organisation keine Connectoren hängen. Die Sitzung veröffentlicht deshalb mit dem eingebauten Artifact-Werkzeug. Klappt das nicht, steht es in der Zusammenfassung und im Pull Request.
+- Wer den Prompt der Aufgabe ändern will: `update_trigger` mit der ID oben. Wird die Aufgabe neu angelegt, die ID in `TRIGGER` in `games/bibliothek/index.html` anpassen.
 
 ## Neues Spiel aufnehmen
 
@@ -28,6 +37,6 @@ Danach dieselbe Bibliothek neu veröffentlichen (Slug `a1f3aaf5-ce05-4bc9-9ca8-0
 
 ## Ideen für später
 
-- Direktstart: Auftrag über einen geplanten Claude-Code-Task (Claude-Code-Remote-Connector, `fire_trigger`) senden, sobald geklärt ist, dass solche Sitzungen das Repo samt Skills auschecken
+- Status der Aufträge live anzeigen (läuft / fertig / Pull Request), z. B. über `list_triggers` → `last_run`
 - Spiele-Liste automatisch aus dem Repo/den Artifacts erzeugen (z. B. Skript, das `claude/*.md` ausliest)
 - Eigene Cover-Screenshots je Spiel als Thumbnail-Dateien
