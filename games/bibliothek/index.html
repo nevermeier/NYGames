@@ -252,6 +252,45 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
 .crow .trk i{display:block;height:100%;border-radius:5px}
 .crow small{color:var(--mute);text-align:right;font-size:12.5px}
 .panel.wide{grid-column:1/-1}
+/* Mehrfachauswahl, Mikrofon, Würfel, Aufgabenliste */
+.qq label.l{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.multi{font:700 12.5px Manrope,system-ui,sans-serif;color:var(--mute)}
+.chip.pick[aria-pressed=true]::before{content:"✓ "}
+.micwrap{position:relative;display:flex;gap:8px;align-items:center}
+.micwrap.big{align-items:stretch}.micwrap.big textarea{padding-right:136px}
+.micwrap.big .mic{position:absolute;right:10px;bottom:10px}
+.mic{display:none;align-items:center;gap:7px;height:44px;padding:0 14px 0 12px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 14px Manrope,system-ui,sans-serif;cursor:pointer;flex:none;white-space:nowrap}
+.mic svg{width:20px;height:20px}
+body.dict .mic{display:inline-flex}
+.dicthint{display:none}body.dict .dicthint{display:block;margin-top:-6px}
+.mic.on{background:#ff5d5d;border-color:#ff5d5d;color:#fff;animation:micp 1.3s infinite}
+@keyframes micp{0%{box-shadow:0 0 0 0 rgba(255,93,93,.55)}70%{box-shadow:0 0 0 12px rgba(255,93,93,0)}100%{box-shadow:0 0 0 0 rgba(255,93,93,0)}}
+.sechead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sechead .sec{margin-right:auto}
+.slrow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.chip.dice{display:inline-flex;align-items:center;gap:7px}
+.dsv,.dice>svg{display:inline-grid;width:20px;height:20px}.dsv svg,.dice>svg{width:20px;height:20px}
+.dice.spin .dsv,.dice.spin>svg{animation:roll .6s ease}
+@keyframes roll{to{transform:rotate(360deg)}}
+.pop{animation:popin .45s ease both}.tips .pop:nth-child(2){animation-delay:.07s}.tips .pop:nth-child(3){animation-delay:.14s}
+@keyframes popin{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.load.small{font-size:13px}.load.small::before{width:14px;height:14px;border-width:2px}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
+.qlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.qi{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--lv)}
+.qn{flex:none;width:30px;text-align:center;font:800 16px Unbounded,system-ui,sans-serif;color:var(--mute)}
+.qi>svg{width:48px;height:36px;border-radius:9px;flex:none}
+.qi>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.qi strong{font-size:15px}
+.qi small{color:var(--mute);font-size:13px;line-height:1.4}
+.ql{display:flex;gap:6px;align-items:center}
+.ql b{font-size:11.5px;font-weight:800;color:#0b1630;padding:2px 9px;border-radius:9px}
+.ql em{font-style:normal;font-size:12px;font-weight:700;color:var(--mute)}
+.qi .btn{flex:none;height:44px;font-size:14px;padding:0 16px}
+.btn.arm{background:#ff5d5d;border-color:#ff5d5d;color:#fff}
+.qrun{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;color:var(--mute);flex:none}.qrun i{width:9px;height:9px;border-radius:50%}
+.qerr{display:block;color:#ff5d5d;font-size:12.5px;flex-basis:100%}
+@media(max-width:600px){.qi{flex-wrap:wrap}.qi .btn{margin-left:42px}}
+@media(prefers-reduced-motion:reduce){.pop,.dice.spin .dsv,.mic.on{animation:none}}
 .tipc .tk{flex-wrap:wrap}.tipc .tk em.ms{background:transparent;padding:0;margin-left:auto;font-weight:700;white-space:nowrap}
 .mchips{display:flex;gap:6px;flex-wrap:wrap}.mchips i{font-style:normal;font-weight:800;font-size:13px;padding:3px 10px;border-radius:10px;background:var(--bg2);white-space:nowrap}
 .ptab{width:100%;border-collapse:collapse;font-size:14px}
@@ -321,8 +360,10 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
 
   <section id="pCloud" role="tabpanel" aria-labelledby="tCloud" hidden>
     <div class="jobs" id="jobs"></div>
-    <h2 class="sec">Tagestipps <small id="tipDate"></small></h2>
+    <div class="sechead"><h2 class="sec">Tagestipps <small id="tipDate"></small></h2><button class="chip dice" id="tipRoll" title="Zufällig neue Tipps und Vorschläge"><span class="dsv"></span>Neu würfeln</button></div>
     <div class="tips" id="tips"></div>
+    <div class="sechead"><h2 class="sec">Aufgaben nach Kritikalität <small>in dieser Reihenfolge abarbeiten</small></h2></div>
+    <div class="queue" id="queue"></div>
     <h2 class="sec">Dashboard</h2>
     <div class="kpis" id="kpis"></div>
     <div class="panels">
@@ -355,14 +396,14 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
    f: schon eingebaute Features (Info-Bubble), i: passende Verbesserungsideen (Vorschläge im Dialog)
    art: Motiv des Covers, c: [Hintergrund oben, unten, Motivfarbe, Akzent], repo:1 = Quelle liegt schon in games/<id>/ */
 const GAMES=[
- {id:'schattenwacht',t:'Schattenwacht',d:'Düster-Fantasy-Tower-Defense: Türme auf Bauplätzen setzen, verbessern und die Heere der Finsternis samt Bossen aufhalten.',g:'Strategie',p:'1 Spieler',u:'W6ahJmnZJSy7zH1uRJkjaK',up:'2026-12-10T23:10:52Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-10T23:10:52Z", "t": "Erstes Release: Kampagne, 4 Bosse, Endlosmodus, Talentbaum, Musik"}],art:'castle',c:['#5a2440','#140c1c','#0c0810','#ff8a3a'],repo:1,f:["4 Türme mit 3 Stufen und je 2 Spezialisierungen", "Bauen per Tippen (Radialmenü) oder Ziehen von der Turmleiste", "Kampagne: 8 Gebiete, 13 Gegnertypen, 4 Bosse, Sterne", "Endlosmodus mit Rekord je Karte, Boss alle 10 Wellen", "Talentbaum mit 20 dauerhaften Upgrades, Zauber Feuerregen und Verstärkung", "Schwierigkeit passt sich an, Speichern vor jeder Welle, Musik und Effekte"],i:["Helden mit eigenen Fähigkeiten", "Herausforderungs-Modi je Gebiet (z. B. nur Magie)", "Weitere Gebiete und Bosse", "Bestiarium mit Gegnerwerten", "Erfolge und Ruhmeshalle"]},
- {id:'kampfkreis',t:'Kampfkreis',d:'3D-Kampfspiel im Comic-Look mit freien Kombos, Jonglagen und Ringen zum Durchbrechen: zu zweit an einem iPad oder online.',g:'Kampf',p:'1–2 Spieler',u:'EXZKCeRA7D3GU3WhycA2wN',up:'2026-12-10T20:47:13Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T20:47:13Z", "t": "Tasten-Fix zu zweit, Kostüme, Prüfungen, Bruch-Ringe, Comic-Look"}, {"v": "1.0", "at": "2026-12-10T18:34:23Z", "t": "Erstes Release: 3D-Duell mit freien Kombos, auch online"}],art:'versus',c:['#2a1630','#0f1016','#ff6a1f','#ffd23f'],repo:1,f:["4 Kämpfer mit je 3 Kostümen und 3 Siegerposen", "Freie Kombo-Ketten, Jonglagen, Würfe, Seitschritt", "5 Ringe, Lagerhalle und Eispalast mit Wänden und Böden zum Durchbrechen", "Zorn-Leiste, Wandtreffer laden sie schneller", "Zu zweit an einem iPad oder online, CPU in 3 Stufen", "Training mit 20 Kombo-Prüfungen, Comic-Look"],i:["Mehr Kämpfer mit eigenen Stilen", "Story- und Arcade-Modus mit Endgegner", "Prüfungen mit Wandbruch und Zornkunst", "Kostüm-Editor mit freien Farben"]},
- {id:"krawall",t:"Krawallkommando",d:"Pixel-Run-and-Gun: zerstörbares Gelände, Fahrzeuge, Bosse und befreite Helden für deinen Trupp.",g:"Kampf",p:"1–2 Spieler",u:"HWq4nzeJ8ymb1sTLSxZbyh",up:"2026-12-10T18:18:12Z",v:"4.1",n:5,log:[{"v": "4.1", "at": "2026-12-10T18:18:12Z", "t": "Fahrzeuge und Bosse in doppelter Pixeldichte mit Umriss"}, {"v": "4.0", "at": "2026-12-10T02:54:58Z", "t": "Doppelte Pixeldichte mit Gesichtern, feinere Kacheln, 4 neue Helden"}, {"v": "3.0", "at": "2026-12-10T02:38:36Z", "t": "Koop zu zweit, Kampagnen-Karte mit Endboss, Tagesmission, Erfolge"}, {"v": "2.0", "at": "2026-12-10T02:15:28Z", "t": "Bosse, Fahrzeuge, neue Gegner, 14 Helden, flüssiger und größer"}, {"v": "1.0", "at": "2026-12-10T01:43:29Z", "t": "Erstes Release: Run-and-Gun mit zerstörbarem Gelände"}],art:"boom",c:["#ff9a3c", "#7a2e1c", "#2b1a12", "#ffe14d"],f:["Pixel-Art in doppelter Dichte: Gesichter, Umriss, Schattierung", "Zerstörbares Gelände, Gebäude stürzen ein", "18 eigene Söldner und Superhelden, Gefangene befreien", "Koop zu zweit an einem iPad", "Kampagne mit 4 Gebieten und Endboss, Tagesmission, Erfolge", "Jeep, Kampfroboter und Bosse wie Panzer und Kampfhubschrauber"],i:["Weitere Fahrzeuge: Boot und steuerbarer Heli", "Koop-Kombos zweier Helden", "Gefangenen-Rettung unter Zeitdruck", "Neue Bosse mit eigenen Phasen"]},
- {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte, wachse endlos und lass die KI-Schlangen gegen dich prallen.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',up:'2026-12-10T23:07:42Z',v:'3.0',n:8,log:[{"v": "3.0", "at": "2026-12-10T23:07:42Z", "t": "Erfolge, Ruhmeshalle, Kopfschmuck, neue Muster, 15 Power-up-Kombos, Zoom-Kamera"}, {"v": "2.0", "at": "2026-12-10T21:21:00Z", "t": "Kleinere Schlangen fressen, Geist-Power-up, Skins und Muster freischalten"}, {"v": "1.8", "at": "2026-12-10T02:19:58Z", "t": "Neue Schlangen-Grafik je Art, Hintergrund, Kamera und Startschutz"}, {"v": "1.7", "at": "2026-12-10T01:48:39Z", "t": "Sechs Schlangenarten mit je 10 Entwicklungsstufen"}, {"v": "1.6", "at": "2026-12-10T01:33:23Z", "t": "10 Drachenformen, Finale nach der Endstufe, Drachenbuch"}, {"v": "1.5", "at": "2026-12-10T01:14:19Z", "t": "Unbegrenztes Wachstum und Entwicklungsstufen"}, {"v": "1.0.1", "at": "2026-12-10T01:04:41Z", "t": "Schlange auf hochauflösenden Displays mittig"}, {"v": "1.0", "at": "2026-12-10T01:02:21Z", "t": "Erstes Release: Neon-Schlangen-Arena"}],art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8'],repo:1,f:["Arena mit 14 KI-Schlangen und Würmchen, Bestenliste, Minikarte", "10 Schlangenarten mit je 10 Stufen, Spezialfähigkeit, Finale", "6 Power-ups und 15 Kombos wie Superanziehung", "57 Erfolgsstufen mit Belohnungen, Ruhmeshalle der Endformen", "16 Farben, 12 Muster und 6 Kopfschmuck-Teile freischalten", "KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling"],i:["Modi: Zeitrennen, Überleben, 2 Spieler gegenüber", "Game-Center-Bestenliste online", "Tägliche Herausforderung mit Erfolgs-Bonus"]},
+ {id:'schattenwacht',t:'Schattenwacht',d:'Düster-Fantasy-Tower-Defense: Türme auf Bauplätzen setzen, verbessern und die Heere der Finsternis samt Bossen aufhalten.',g:'Strategie',p:'1 Spieler',u:'W6ahJmnZJSy7zH1uRJkjaK',up:'2026-12-10T23:10:52Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-10T23:10:52Z", "t": "Erstes Release: Kampagne, 4 Bosse, Endlosmodus, Talentbaum, Musik"}],art:'castle',c:['#5a2440','#140c1c','#0c0810','#ff8a3a'],f:["4 Türme mit 3 Stufen und je 2 Spezialisierungen", "Bauen per Tippen (Radialmenü) oder Ziehen von der Turmleiste", "Kampagne: 8 Gebiete, 13 Gegnertypen, 4 Bosse, Sterne", "Endlosmodus mit Rekord je Karte, Boss alle 10 Wellen", "Talentbaum mit 20 dauerhaften Upgrades, Zauber Feuerregen und Verstärkung", "Schwierigkeit passt sich an, Speichern vor jeder Welle, Musik und Effekte"],i:["Helden mit eigenen Fähigkeiten", "Herausforderungs-Modi je Gebiet (z. B. nur Magie)", "Weitere Gebiete und Bosse", "Bestiarium mit Gegnerwerten", "Erfolge und Ruhmeshalle"]},
+ {id:'kampfkreis',t:'Kampfkreis',d:'3D-Kampfspiel im Comic-Look mit freien Kombos, Jonglagen und Ringen zum Durchbrechen: zu zweit an einem iPad oder online.',g:'Kampf',p:'1–2 Spieler',u:'EXZKCeRA7D3GU3WhycA2wN',up:'2026-12-10T20:47:13Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T20:47:13Z", "t": "Tasten-Fix zu zweit, Kostüme, Prüfungen, Bruch-Ringe, Comic-Look"}, {"v": "1.0", "at": "2026-12-10T18:34:23Z", "t": "Erstes Release: 3D-Duell mit freien Kombos, auch online"}],art:'versus',c:['#2a1630','#0f1016','#ff6a1f','#ffd23f'],f:["4 Kämpfer mit je 3 Kostümen und 3 Siegerposen", "Freie Kombo-Ketten, Jonglagen, Würfe, Seitschritt", "5 Ringe, Lagerhalle und Eispalast mit Wänden und Böden zum Durchbrechen", "Zorn-Leiste, Wandtreffer laden sie schneller", "Zu zweit an einem iPad oder online, CPU in 3 Stufen", "Training mit 20 Kombo-Prüfungen, Comic-Look"],i:["Mehr Kämpfer mit eigenen Stilen", "Story- und Arcade-Modus mit Endgegner", "Prüfungen mit Wandbruch und Zornkunst", "Kostüm-Editor mit freien Farben"]},
+ {id:"krawall",t:"Krawallkommando",d:"Pixel-Run-and-Gun: zerstörbares Gelände, Fahrzeuge, Bosse und befreite Helden für deinen Trupp.",g:"Kampf",p:"1–2 Spieler",u:"HWq4nzeJ8ymb1sTLSxZbyh",up:"2026-12-10T23:29:00Z",v:"5.0",n:6,log:[{"v": "5.0", "at": "2026-12-10T23:29:00Z", "t": "Zielhilfe, bessere Touch-Steuerung, Leuchteffekte, leichterer fester Schwierigkeitsgrad"}, {"v": "4.1", "at": "2026-12-10T18:18:12Z", "t": "Fahrzeuge und Bosse in doppelter Pixeldichte mit Umriss"}, {"v": "4.0", "at": "2026-12-10T02:54:58Z", "t": "Doppelte Pixeldichte mit Gesichtern, feinere Kacheln, 4 neue Helden"}, {"v": "3.0", "at": "2026-12-10T02:38:36Z", "t": "Koop zu zweit, Kampagnen-Karte mit Endboss, Tagesmission, Erfolge"}, {"v": "2.0", "at": "2026-12-10T02:15:28Z", "t": "Bosse, Fahrzeuge, neue Gegner, 14 Helden, flüssiger und größer"}, {"v": "1.0", "at": "2026-12-10T01:43:29Z", "t": "Erstes Release: Run-and-Gun mit zerstörbarem Gelände"}],art:"boom",c:["#ff9a3c", "#7a2e1c", "#2b1a12", "#ffe14d"],repo:1,dir:"krawallkommando",f:["Zielhilfe zielt automatisch, analoger Stick, große Knöpfe", "Leuchteffekte, Schockwellen, Funken, Pixel-Art mit Gesichtern", "Zerstörbares Gelände, Gebäude stürzen ein", "18 eigene Helden, 3 Herzen mit Regeneration", "Koop zu zweit, Kampagne mit Endboss, Tagesmission", "Jeep, Kampfroboter und Bosse wie Panzer und Hubschrauber"],i:["Ausweichrolle mit kurzer Unverwundbarkeit", "Weitere Fahrzeuge: Boot und steuerbarer Heli", "Koop-Kombos zweier Helden", "Neue Bosse mit eigenen Phasen"]},
+ {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte, wachse endlos und lass die KI-Schlangen gegen dich prallen.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',up:'2026-12-10T23:29:44Z',v:'4.0',n:9,log:[{"v": "4.0", "at": "2026-12-10T23:29:44Z", "t": "Wetterzonen mit Nebel, Sturm und Blitzen, Fusionen zu 45 Hybridformen"}, {"v": "3.0", "at": "2026-12-10T23:07:42Z", "t": "Erfolge, Ruhmeshalle, Kopfschmuck, neue Muster, 15 Power-up-Kombos, Zoom-Kamera"}, {"v": "2.0", "at": "2026-12-10T21:21:00Z", "t": "Kleinere Schlangen fressen, Geist-Power-up, Skins und Muster freischalten"}, {"v": "1.8", "at": "2026-12-10T02:19:58Z", "t": "Neue Schlangen-Grafik je Art, Hintergrund, Kamera und Startschutz"}, {"v": "1.7", "at": "2026-12-10T01:48:39Z", "t": "Sechs Schlangenarten mit je 10 Entwicklungsstufen"}, {"v": "1.6", "at": "2026-12-10T01:33:23Z", "t": "10 Drachenformen, Finale nach der Endstufe, Drachenbuch"}, {"v": "1.5", "at": "2026-12-10T01:14:19Z", "t": "Unbegrenztes Wachstum und Entwicklungsstufen"}, {"v": "1.0.1", "at": "2026-12-10T01:04:41Z", "t": "Schlange auf hochauflösenden Displays mittig"}, {"v": "1.0", "at": "2026-12-10T01:02:21Z", "t": "Erstes Release: Neon-Schlangen-Arena"}],art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8'],repo:1,f:["Arena mit 14 KI-Schlangen, Würmchen und KI-Charakteren", "10 Schlangenarten mit je 10 Stufen, Spezialfähigkeit, Finale", "Wetterzonen: Nebel, Sturm und lähmende Blitze", "Fusion mit Gefährten zu 45 Hybridformen", "6 Power-ups, 15 Kombos, 69 Erfolgsstufen, Ruhmeshalle", "16 Farben, 15 Muster und 8 Kopfschmuck-Teile freischalten"],i:["Modi: Zeitrennen, Überleben, 2 Spieler gegenüber", "Weitere Wetterarten wie Polarlicht mit Doppelfutter", "Tägliche Herausforderung mit Erfolgs-Bonus"]},
  {id:'neonfaust',t:'Neonfaust',d:'Stickman-Kampfkunst mit 10 Stilen, Kombos, Bossen, Strecken-Modus und Koop zu zweit.',g:'Kampf',p:'1–2 Spieler',u:'AWPQWzmPgSavANSFJay2Gg',up:'2026-12-10T02:12:13Z',v:'3.9',n:9,log:[{"v": "3.9", "at": "2026-12-10T02:12:13Z", "t": "Kombos aller Champions mit Posen-Folgen und neuen Techniken"}, {"v": "3.8", "at": "2026-12-10T01:58:51Z", "t": "Natürlichere Kampfbewegungen, Trefferzonen, Bōjutsu, Kali, Krav Maga"}, {"v": "3.7", "at": "2026-12-10T01:45:27Z", "t": "iPad-Feinschliff, Auswahl mit 7 Spalten auf dem iPad mini"}, {"v": "3.6.1", "at": "2026-12-10T01:41:13Z", "t": "Klingen-Champions, flüssigere Kampfanimationen"}, {"v": "3.6", "at": "2026-12-10T01:11:52Z", "t": "Strecken-Modus, Startschwert, größere Oberfläche"}, {"v": "3.5", "at": "2026-12-09T21:14:56Z", "t": "Drei neue Champions, mehr Kombos, Schwierigkeitsstufen"}, {"v": "3.0", "at": "2026-12-09T20:45:16Z", "t": "Upgrades, Herausforderungen, 2-Spieler-Koop"}, {"v": "2.0", "at": "2026-12-09T20:03:33Z", "t": "Gegnertypen, Bosse, Waffen, Würfe, Arenen"}, {"v": "1.0", "at": "2026-12-09T00:15:46Z", "t": "Erstes Release: Neon-Stickman-Brawler"}],art:'fist',c:['#2a0a2e','#6b1240','#ff4f7b','#ffd166'],repo:1,f:["Über 10 Kampfstile inkl. Bōjutsu, Kali, Krav Maga, mit Kombos und Konter", "Wellen- und Strecken-Modus mit Bossen und 3 Arenen", "Waffen (Schwert, Bo-Stab, Nunchaku) und Items", "Upgrade-Karten, Herausforderungen, freischaltbare Champions", "2-Spieler-Koop an einem iPad, 3 Schwierigkeitsstufen"],i:["Story-Modus „Weg der Neonfaust“ mit 12 Stationen", "Trainings-Dojo mit Kombo-Aufgaben", "Tägliche Herausforderung mit Tagesrekord", "Kämpfer-Garderobe: Farben, Gürtel, Siegerposen", "Gegenüber-Modus für zwei Spieler"]},
  {id:'pixelkart',t:'Pixel-Kart Duell',d:'Kart-Rennen in Pixel-Optik mit Drifts, Schanzen und 13 Waffen – auch zu zweit auf zwei iPads.',g:'Rennen',p:'1–2 Spieler',u:'9AYE2rPZiNYA9CgWGptwwA',up:'2026-12-09T22:44:51Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-09T22:44:51Z", "t": "Letzter veröffentlichter Stand"}],art:'kart',c:['#3aa655','#1d6b3a','#ff5a3c','#fff3b0'],f:["Kart-Rennen in Draufsicht mit 4 KI-Gegnern", "4 Strecken: Wiese, Wüste, Eis, Burg", "Drift mit Mini-Turbo, Schanzen", "13 Waffen wie Zielrakete, Mine, Schockwelle, Blitz", "Duell auf zwei iPads per Raum-Code, Touch-Joystick"],i:["Grand Prix über alle 4 Strecken mit Punktewertung", "Zeitfahren mit Geisterfahrer", "Neue Strecken (z. B. Vulkan, Nachtstadt)", "Fahrer und Karts freischalten", "Splitscreen für 2 Spieler an einem iPad"]},
- {id:'moorvogel',t:'Moorvogel-Jagd',d:'Jagdduell am Küchentisch oder allein gegen den KI-Jäger: runde Moorvögel, seltene Leuchttiere, Power-ups und Erfolge.',g:'Duell',p:'1–2 Spieler',u:'7EArp6cQL365tBtaM8WT7Q',up:'2026-12-10T02:54:43Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T02:54:43Z", "t": "Erfolge, KI-Jäger, Power-ups, drei neue Tiere und Musik"}, {"v": "1.0", "at": "2026-12-09T22:42:50Z", "t": "Letzter veröffentlichter Stand"}],art:'bird',c:['#7cc8ff','#bfe8ff','#5c3b2e','#ff9f43'],repo:1,f:["Jagdduell zu zweit oder allein gegen KI-Jäger (3 Stufen)", "5 Karten mit Stimmungen Sommer, Herbst, Winter, Nacht", "19 Tierarten, u. a. Sturzfalke, Wendeschwalbe, Spukfink", "Power-ups: Zeitlupe, Streuschuss, Doppelpunkte", "15 Erfolge, Sammelalbum mit Sternen, Musik"],i:["Turnier über alle Karten", "Tägliche Jagd-Herausforderung", "Boss-Tier zum Rundenende", "Mehr KI-Jäger mit eigenen Namen und Stärken"]},
- {id:'strichlegion',t:'Strich-Legion',d:'Echtzeit-Strategie mit Strichmännchen-Armeen: Feldzug in zwei Akten, Duell gegen KI-Rivalen, Zauber und Helden.',g:'Strategie',p:'1 Spieler',u:'Pa67ops6bKcgNYgu1jS3RG',up:'2026-12-10T17:47:52Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T17:47:52Z", "t": "Duell-Modus, Zauber und Held, Schmiede-Vorschau, Wellenbonus, Akt II"}, {"v": "1.0", "at": "2026-12-09T00:14:10Z", "t": "Letzter veröffentlichter Stand"}],art:'castle',c:['#ffb86b','#ff7e5f','#3b2a4a','#fff1d6'],repo:1,f:["Echtzeit-Strategie mit 7 Einheiten, Schmiede mit Diagramm-Vorschau", "Duell gegen 3 KI-Rivalen (Best of 3)", "Zauber und aufsteigender Held im Feldzug, Endlos und Duell", "Feldzug mit 15 Leveln in 2 Akten, Berserker und Schamanen", "7 Arenen mit Ereignissen wie Gewitter und Sumpfgas", "Endlos-Wellen mit Wellenbonus und Stern-Multiplikator"],i:["2-Spieler-Duell an einem iPad", "Neue Fraktion mit eigenen Einheiten", "Mehrere Helden zur Auswahl", "Täglicher Feldzug-Level"]},
+ {id:'moorvogel',t:'Moorvogel-Jagd',d:'Jagdduell am Küchentisch oder allein gegen den KI-Jäger: runde Moorvögel, seltene Leuchttiere, Power-ups und Erfolge.',g:'Duell',p:'1–2 Spieler',u:'7EArp6cQL365tBtaM8WT7Q',up:'2026-12-10T02:54:43Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T02:54:43Z", "t": "Erfolge, KI-Jäger, Power-ups, drei neue Tiere und Musik"}, {"v": "1.0", "at": "2026-12-09T22:42:50Z", "t": "Letzter veröffentlichter Stand"}],art:'bird',c:['#7cc8ff','#bfe8ff','#5c3b2e','#ff9f43'],f:["Jagdduell zu zweit oder allein gegen KI-Jäger (3 Stufen)", "5 Karten mit Stimmungen Sommer, Herbst, Winter, Nacht", "19 Tierarten, u. a. Sturzfalke, Wendeschwalbe, Spukfink", "Power-ups: Zeitlupe, Streuschuss, Doppelpunkte", "15 Erfolge, Sammelalbum mit Sternen, Musik"],i:["Turnier über alle Karten", "Tägliche Jagd-Herausforderung", "Boss-Tier zum Rundenende", "Mehr KI-Jäger mit eigenen Namen und Stärken"]},
+ {id:'strichlegion',t:'Strich-Legion',d:'Echtzeit-Strategie mit Strichmännchen-Armeen: Feldzug in zwei Akten, Duell gegen KI-Rivalen, Zauber und Helden.',g:'Strategie',p:'1 Spieler',u:'Pa67ops6bKcgNYgu1jS3RG',up:'2026-12-10T17:47:52Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T17:47:52Z", "t": "Duell-Modus, Zauber und Held, Schmiede-Vorschau, Wellenbonus, Akt II"}, {"v": "1.0", "at": "2026-12-09T00:14:10Z", "t": "Letzter veröffentlichter Stand"}],art:'castle',c:['#ffb86b','#ff7e5f','#3b2a4a','#fff1d6'],f:["Echtzeit-Strategie mit 7 Einheiten, Schmiede mit Diagramm-Vorschau", "Duell gegen 3 KI-Rivalen (Best of 3)", "Zauber und aufsteigender Held im Feldzug, Endlos und Duell", "Feldzug mit 15 Leveln in 2 Akten, Berserker und Schamanen", "7 Arenen mit Ereignissen wie Gewitter und Sumpfgas", "Endlos-Wellen mit Wellenbonus und Stern-Multiplikator"],i:["2-Spieler-Duell an einem iPad", "Neue Fraktion mit eigenen Einheiten", "Mehrere Helden zur Auswahl", "Täglicher Feldzug-Level"]},
  {id:'bombenkrater',t:'Bombenkrater',d:'Bomben legen, Wände sprengen: Duell gegenüber am selben iPad, jeder an seiner Kante.',g:'Duell',p:'2 Spieler',u:'1fY9fMr2SULeGBBUm8cFcG',up:'2026-12-08T20:22:17Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-08T20:22:17Z", "t": "Letzter veröffentlichter Stand"}],art:'bomb',c:['#d3a76b','#a8743e','#12141c','#ff5a3c'],f:["Bomben-Duell gegenüber an einem iPad oder gegen CPU", "6 Arenen: Krater, Friedhof, Eissee, Fabrik, Portale, Festung", "Zombies aus Gräbern (einstellbar 0–3)", "Power-ups: mehr Bomben, Reichweite, Tempo", "Sudden Death nach 2 Minuten, 3 Siege gewinnen"],i:["Neue Power-ups: Bomben kicken, Fernzünder", "Mehr Arenen (z. B. Vulkan, Dschungel)", "Turnier mit Rundenwertung", "Spielfiguren und Farben wählen", "4 Spieler auf einem iPad"]},
  {id:'blaulicht',t:'Blaulicht City',d:'Offene Stadt aus der Vogelperspektive: Autos, Missionen, Polizei-Sterne – zu zweit gegeneinander oder im Koop.',g:'Duell',p:'2 Spieler',u:'QkYkWthG96mBm2U9MYPk4w',up:'2026-11-29T09:54:57Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-11-29T09:54:57Z", "t": "Letzter veröffentlichter Stand"}],art:'siren',c:['#2d3340','#4a5263','#2f9bff','#ff3b3b'],f:["Offene Stadt zu zweit mit Autos, Booten und Motorrädern", "Missionen: Autodiebstahl, Kurier, Taxi, Flucht, Boss", "Polizei-Sterne, Waffen-, Mode-Shops und Garagen", "Level und Ränge, Figuren-Editor, Tag/Nacht und Regen", "5 Modi: Geld-Rennen, Zeit, Deathmatch, Frei, Koop mit Story"],i:["Neue Stadtteile und Sehenswürdigkeiten", "Mehr Story-Missionen im Koop", "Rennen-Events quer durch die Stadt", "Immobilien mit Einkommen ausbauen", "Minikarte mit Wegpunkten verbessern"]},
  {id:'hasenkrater',t:'Hasenkrater',d:'Comic-Artillerie mit Hasen-Teams: Wind beachten, Waffe wählen, Krater sprengen.',g:'Strategie',p:'1–2 Spieler',u:'LbLLoQTRkKpFP4iK8UAHLo',up:'2026-10-16T20:31:03Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-10-16T20:31:03Z", "t": "Letzter veröffentlichter Stand"}],art:'bunny',c:['#5fb8ff','#a8dcff','#ffffff','#ff7eb6'],f:["Runden-Artillerie mit Hasen-Teams", "Lobby: Spieler, Teamfarben, Hasen pro Team", "Karten zur Auswahl, Wind und Zugzeit", "Laufen, Springen, Richtung und Kraft einstellen", "Kamera mit Zoom, Waffenleiste"],i:["Neue Waffen (z. B. Karottenrakete, Luftschlag)", "KI-Gegner für Solo-Spiel", "Zerstörbare Brücken und Fallen", "Kampagne mit kleinen Missionen", "Hüte und Kostüme für die Hasen"]},
@@ -377,7 +418,7 @@ const GAMES=[
    fps/p95: Bilder/s und 95. Perzentil der Frame-Zeit (ms) bei 4x gedrosselter CPU, schlechtester iPad-Viewport;
    long: lange Aufgaben (>50 ms) in 5 s; small/overlap/clip: zu kleine, überlappende, abgeschnittene Knöpfe; err: JS-Fehler; kb: Dateigröße */
 const PERF={
- "krawall":{"at":"2026-12-10T23:16:32Z","fps":27,"p95":50,"load":25,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":155,"via":"Mitte angetippt","src":"2026-12-10T21:21:24Z"},
+ "krawall":{"at":"2026-12-10T23:28:54Z","fps":60,"p95":17,"load":30,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":162,"via":"Spiel","src":"2026-12-10T23:28:41Z"},
  "neonfaust":{"at":"2026-12-10T23:16:46Z","fps":56,"p95":33,"load":53,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":127,"via":"Spiel","src":"2026-12-10T02:12:26Z"},
  "neonnatter":{"at":"2026-12-10T23:17:00Z","fps":11,"p95":133,"load":50,"long":69,"err":0,"small":0,"overlap":0,"clip":0,"kb":125,"via":"Spiel","src":"2026-12-10T22:48:34Z"},
 };
@@ -523,9 +564,24 @@ function dailyTips(){
   else{const b=TIPS[(doy+5)%TIPS.length];L.push({k:b.k,t:b.t,d:b.d,g:b.w?repo[(doy+3)%Math.max(1,repo.length)]:null,w:b.w})}
   return L.slice(0,3);
 }
-function renderTips(){
+/* Alle geladenen Tipps und Vorschläge: Messbefunde, Best-Practice-Tipps, Pflege und Ideen der Spiele */
+function tipPool(){
+  const O=own(),repo=O.filter(g=>g.repo),P=[...findings()];
+  TIPS.forEach(b=>{const g=b.w&&repo.length?repo[Math.floor(Math.random()*repo.length)]:null;P.push({k:b.k,t:b.t,d:b.d+(g?` Passt gut zu ${g.t}.`:''),g,w:b.w})});
+  O.forEach(g=>(g.i||[]).forEach(x=>P.push({k:'Idee',t:`${g.t}: ${x}`,d:`Vorschlag aus der Bibliothek für ${g.t} (${vlab(g)||'geteilt'}, letztes Update ${when(g.up)}). Baut auf dem auf, was schon drin ist: ${(g.f||[]).slice(0,2).join(', ')}.`,g,w:x})));
+  return P;
+}
+let tipRolled=null;
+function rollTips(){
+  /* je Kategorie höchstens ein Tipp, damit nicht nur Ideen kommen */
+  const by={};tipPool().forEach(x=>(by[x.k]=by[x.k]||[]).push(x));
+  const L=shuffle(Object.keys(by)).slice(0,3).map(k=>by[k][Math.floor(Math.random()*by[k].length)]);
+  L.forEach((x,i)=>x.main=i==0?1:0);tipRolled=L;renderTips(true);
+}
+function renderTips(anim){
   $('#tipDate').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
-  $('#tips').innerHTML=dailyTips().map(x=>`<article class="tipc${x.main?' main':''}"><span class="tk">${x.main?'✦ Tipp des Tages':'Tipp'}<em>${esc(x.k)}</em>${x.p?`<em class="ms" title="Smoke-Test ${fullTime(x.p.at)}">gemessen ${when(x.p.at)}${x.old?' · alter Stand':''}</em>`:''}</span><b>${esc(x.t)}</b>${x.m?`<span class="mchips">${x.m.map(c=>`<i>${esc(c)}</i>`).join('')}</span>`:''}<p>${esc(x.d)}</p>${x.g&&x.w?`<button class="btn${x.main?' pri':''}" data-tipgame="${x.g.id}" data-tipwish="${esc(x.w)}">Als Auftrag für ${esc(x.g.t)}</button>`:''}</article>`).join('');
+  $('#tipRoll .dsv').innerHTML=DICE_SVG;
+  $('#tips').innerHTML=(tipRolled||dailyTips()).map(x=>`<article class="tipc${x.main?' main':''}${anim?' pop':''}"><span class="tk">${x.main?(tipRolled?'✦ Zufallstipp':'✦ Tipp des Tages'):'Tipp'}<em>${esc(x.k)}</em>${x.p?`<em class="ms" title="Smoke-Test ${fullTime(x.p.at)}">gemessen ${when(x.p.at)}${x.old?' · alter Stand':''}</em>`:''}</span><b>${esc(x.t)}</b>${x.m?`<span class="mchips">${x.m.map(c=>`<i>${esc(c)}</i>`).join('')}</span>`:''}<p>${esc(x.d)}</p>${x.g&&x.w?`<button class="btn${x.main?' pri':''}" data-tipgame="${x.g.id}" data-tipwish="${esc(x.w)}">Als Auftrag für ${esc(x.g.t)}</button>`:''}</article>`).join('');
 }
 function renderKpis(){
   const O=own(),A=allLog(),wk=A.filter(x=>Date.now()-Date.parse(x.at)<7*DAY);
@@ -566,12 +622,53 @@ function renderPerf(){
   $('#perf').innerHTML=R.length?`<div class="scroll"><table class="ptab"><thead><tr><th>Spiel</th><th>fps</th><th>p95</th><th>Ruckler</th><th>Touch</th><th>Fehler</th><th>Größe</th><th>Gemessen</th></tr></thead><tbody>${R.map(({g,p})=>{const tp=p.small+p.overlap+p.clip;return `<tr data-edit="${g.id}" title="${esc(g.t)} verbessern"><td>${icon(g,'pf'+g.id)}<b>${esc(g.t)}</b></td><td><i style="background:${col(p.fps,55,40)}"></i>${p.fps}</td><td>${p.p95} ms</td><td>${p.long}</td><td>${tp?`<i style="background:#ffb84a"></i>${tp}`:'ok'}</td><td>${p.err?`<i style="background:#ff5d5d"></i>${p.err}`:'0'}</td><td>${p.kb} KB</td><td title="Quellstand ${fullTime(p.src||p.at)}">${when(p.at)}${perfOld(g,p)?' <em>alt</em>':''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="hint">Noch keine Messwerte.</p>';
   $('#perf').insertAdjacentHTML('beforeend',`<p class="hint pnote">Gemessen: ${R.length} von ${own().length} Spielen (nur Spiele mit Quelle im Repo${miss?`, ${miss} fehlen noch`:''}). fps und p95 bei 4× gedrosselter CPU als Näherung an ein älteres iPad; Ziel 60 fps und p95 ≤ 17 ms. „alt“: gemessen wurde ein Quellstand von vor dem letzten Live-Update. Neue Werte liefert jeder „Verbessern“-Auftrag.</p>`);
 }
-function renderCloud(){if($('#pCloud').hidden)return;renderTips();renderKpis();renderChart();renderCare();renderPerf();renderHist()}
+/* ---------- Aufgabenliste: alle Befunde nach Kritikalität ---------- */
+const LVL=[[90,'Kritisch','#ff5d5d'],[60,'Hoch','#ff8a3c'],[35,'Mittel','#ffb84a'],[0,'Niedrig','#7fa6d9']];
+const lvl=v=>LVL.find(l=>v>=l[0]);
+let qAll=false,qArm=null;
+function tasks(){
+  const T=[],O=own();
+  jobs.filter(j=>Date.now()-j.at<14*DAY).forEach(j=>{const st=jobState(j);if(st.s=='err'||st.s=='stale'){const g=GAMES.find(x=>x.id==j.id);T.push({sev:95,k:'Auftrag',g,t:`Auftrag prüfen: ${j.t}`,why:st.why+' – in Claude Code nachsehen, bevor du neu startest.',link:SLINK.test(j.l||'')?j.l:'https://claude.ai/code'})}});
+  findings().forEach(f=>{const p=f.p;let v=f.k=='Fehler'?100+p.err:f.k=='Leistung'?(p.fps<30?80:65)+(50-p.fps)/10:f.k=='Touch'?45:20;if(f.old)v-=10;
+    T.push({sev:v,k:f.k,g:f.g,t:f.t,why:f.d,w:f.w,m:f.m})});
+  O.forEach(g=>{const d=daysSince(g.up),p=PERF[g.id];
+    if(!g.repo){const lost=g.n>1&&d<=7;T.push({sev:lost?85:55+Math.min(d,60)/6,k:'Repo',g,t:`${g.t} ins Repo übernehmen`,why:lost?`Live erst ${when(g.up)} auf ${vlab(g)} aktualisiert, der Quellcode ist aber nicht im Repo angekommen. Ohne ihn geht die Arbeit beim nächsten Umbau verloren.`:`Liegt nur als Artifact vor (${d} Tage ohne Update). Ohne Quelle im Repo fehlen Verlauf, Messwerte und Pull Requests.`,w:'Nur aufräumen: Live-Stand ins Repo übernehmen (games/<id>/index.html, claude/<id>.md anlegen), iPad-Optimierungs-Check, Messwerte mit perf.js erfassen – keine neuen Spielfunktionen'.replace(/<id>/g,g.id)})}
+    else if(!p)T.push({sev:50,k:'Messung',g,t:`${g.t}: noch keine Messwerte`,why:'Ohne Messung fehlt das Spiel in den Tagestipps und in der Tabelle „Messwerte“.',w:'Nur Messwerte erfassen: perf.js laufen lassen und PERF in der Bibliothek ergänzen – keine Spieländerungen'});
+    else if(perfOld(g,p))T.push({sev:75,k:'Repo',g,t:`${g.t}: Repo hinkt der Live-Version hinterher`,why:`Live ist ${vlab(g)} vom ${fullTime(g.up)}, im Repo liegt ein älterer Stand (${fullTime(p.src||p.at)}). Live-Stand übernehmen, committen und neu messen.`,w:'Nur aufräumen: Live-Stand des Artifacts ins Repo übernehmen, Projekt-Doc nachziehen, Messwerte mit perf.js erneuern – keine Spieländerungen'});
+    if(g.repo&&d>30)T.push({sev:35+Math.min(d,90)/9,k:'Pflege',g,t:`${g.t}: ${d} Tage ohne Update`,why:`Nächster sinnvoller Schritt laut Bibliothek: ${(g.i||[])[0]||'iPad-Optimierungs-Check'}.`,w:(g.i||[])[0]||'iPad-Optimierungs-Check: Leistung, Touch, Layout'});
+    else if(d>7&&d<=30)T.push({sev:20+d/3,k:'Pflege',g,t:`${g.t}: ${d} Tage ohne Update`,why:`Kleines Update hält das Spiel frisch, z. B. ${(g.i||[])[0]||'Feinschliff'}.`,w:(g.i||[])[0]||'Feinschliff und iPad-Optimierungs-Check'});
+    if(g.i&&g.i[0]&&d<=7)T.push({sev:10,k:'Ausbau',g,t:`${g.t}: ${g.i[0]}`,why:'Nächste geplante Idee aus der Bibliothek.',w:g.i[0]});
+  });
+  return T.sort((a,b)=>b.sev-a.sev).map((x,i)=>({...x,n:i+1,run:x.g&&jobs.some(j=>j.id==x.g.id&&jobState(j).s=='run')}));
+}
+function renderQueue(){
+  const T=tasks(),cnt=LVL.map(l=>[l,T.filter(x=>lvl(x.sev)==l).length]),S=qAll?T:T.slice(0,8),nx=T.find(x=>x.w&&!x.run);
+  $('#queue').innerHTML=`<div class="qhead"><div class="dstat">${cnt.map(([l,n])=>`<span><i style="background:${l[2]}"></i>${n} ${l[1]}</span>`).join('')}</div>
+   ${nx?`<button class="btn pri" data-qrun="${nx.n}">Nächste Aufgabe starten: Nr. ${nx.n}</button>`:''}</div>
+   <ol class="qlist">${S.map(x=>{const l=lvl(x.sev);return `<li class="qi" style="--lv:${l[2]}"><span class="qn">${x.n}</span>${x.g?icon(x.g,'q'+x.n):plusSvg}<div><span class="ql"><b style="background:${l[2]}">${l[1]}</b><em>${esc(x.k)}</em></span><strong>${esc(x.t)}</strong><small>${esc(x.why)}</small></div>
+     ${x.link?`<a class="btn" href="${x.link}">Prüfen</a>`:x.run?'<span class="qrun"><i class="i-run"></i>läuft</span>':x.w?`<button class="btn" data-qrun="${x.n}">Ausführen</button>`:''}</li>`}).join('')}</ol>
+   ${T.length>8?`<button class="btn hmore" id="qAll">${qAll?'Weniger zeigen':`Alle ${T.length} Aufgaben zeigen`}</button>`:''}
+   <p class="hint pnote">„Ausführen“ startet sofort eine neue Claude-Code-Sitzung mit dem Skill feature (zweimal tippen zum Bestätigen). Die Reihenfolge ergibt sich aus Fehlern, Messwerten, Repo-Stand und Alter der Spiele.</p>`;
+}
+async function runTask(btn){
+  const n=+btn.dataset.qrun,x=tasks().find(t=>t.n==n);if(!x||!x.g||!x.w)return;
+  if(qArm!==btn){if(qArm)renderQueue();qArm=btn;btn.dataset.lbl=btn.textContent;btn.textContent='Wirklich starten?';btn.classList.add('pri','arm');
+    setTimeout(()=>{if(qArm===btn){qArm=null;renderQueue()}},5000);return}
+  qArm=null;btn.disabled=true;btn.textContent='Wird gestartet …';
+  const r=await fireText(promptFor('edit',x.g,x.w,[]),{id:x.g.id,t:`${x.g.t}: ${x.k}`,skill:'/feature'});
+  btn.disabled=false;
+  if(r.ok){btn.outerHTML=`<a class="btn pri" href="${r.link}">Läuft – ansehen</a>`;renderJobs()}
+  else{btn.textContent='Erneut versuchen';btn.title=r.msg;const li=btn.closest('li,.qhead');if(li&&!li.querySelector('.qerr'))li.insertAdjacentHTML('beforeend',`<small class="qerr">${esc(r.msg)}</small>`)}
+}
+function renderCloud(){if($('#pCloud').hidden)return;renderTips();renderQueue();renderKpis();renderChart();renderCare();renderPerf();renderHist()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const t=st.tab=='cloud'?'games':'cloud';setTab(t);$(t=='cloud'?'#tCloud':'#tGames').focus()}});
 $('#peek').addEventListener('click',e=>{e.preventDefault();setTab('cloud',1)});
 $('#hGame').addEventListener('change',()=>{histN=25;renderHist()});
 $('#pCloud').addEventListener('click',e=>{
+  if(e.target.closest('#tipRoll')){const b=e.target.closest('#tipRoll');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');rollTips();return}
+  const qr=e.target.closest('[data-qrun]');if(qr){runTask(qr);return}
+  if(e.target.id=='qAll'){qAll=!qAll;renderQueue();return}
   if(e.target.id=='hMore'){histN+=25;renderHist();return}
   const tb=e.target.closest('[data-tipgame]');
   if(tb){const g=GAMES.find(x=>x.id==tb.dataset.tipgame);if(!g)return;openSheet('edit',g);const w=$('#wish');if(!w.value.includes(tb.dataset.tipwish)){w.value=(w.value.trim()?w.value.trim()+' ':'')+tb.dataset.tipwish;w.dispatchEvent(new Event('input'))}}
@@ -630,21 +727,44 @@ let samplerP=null;
 const sampler=()=>samplerP||(samplerP=(window.claude&&claude.use?claude.use('sample'):Promise.resolve(null)).catch(()=>null));
 
 function openSheet(mode,g){
-  sh={mode,g,step:1,wish:drafts[g?g.id:'_new']||'',qs:null,ans:{}};
+  sh={mode,g,step:1,wish:drafts[g?g.id:'_new']||'',qs:null,sel:{},own:{}};
   $('#shT').textContent=mode=='edit'?g.t+' verbessern':'Neues Spiel anlegen';
   $('#shArt').innerHTML=g?icon(g,'sh'):'';
   $('#sheet').hidden=false;document.body.style.overflow='hidden';
   step1();
 }
-function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow=''}
+function closeSheet(){stopMic();$('#sheet').hidden=true;document.body.style.overflow=''}
+/* Spracheingabe über die Fähigkeit dictation; ohne sie bleiben die Mikrofone verborgen */
+let DICT=null,micT=null,micBase='',micOn=false;
+const MIC_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+const micBtn=(target,label)=>`<button type="button" class="mic" data-mic="${target}" aria-label="${label||'Antwort einsprechen'}" aria-pressed="false">${MIC_SVG}<span>Sprechen</span></button>`;
+const joinTxt=(a,b)=>!a.trim()?b:!b?a:a.replace(/\s+$/,'')+(/[.!?,]$/.test(a.trim())?' ':' ')+b;
+function micUI(){document.querySelectorAll('[data-mic]').forEach(b=>{const on=micOn&&micT&&b.dataset.mic==micT.id;b.setAttribute('aria-pressed',String(on));b.classList.toggle('on',on);b.querySelector('span').textContent=on?'Hört zu …':'Sprechen'})}
+function toggleMic(b){
+  if(!DICT)return;
+  if(micOn){const same=micT&&micT.id==b.dataset.mic;stopMic();if(same)return}
+  const el=document.getElementById(b.dataset.mic);if(!el)return;
+  micT=el;micBase=el.value;micOn=true;micUI();
+  DICT.start().catch(err=>{micOn=false;micUI();const c=err&&(err.code||err.message);
+    if(/not_granted/.test(String(c))){document.body.classList.remove('dict');DICT=null}
+    const h=$('.dicthint');if(h)h.textContent=/not_granted/.test(String(c))?'Mikrofon nicht erlaubt – du kannst weiter tippen.':'Spracheingabe gerade nicht verfügbar – bitte tippen.'});
+}
+function stopMic(){if(DICT&&micOn){try{DICT.stop().catch(()=>{})}catch(e){}}micOn=false;micUI()}
+function micSet(t){if(!micT||!document.body.contains(micT))return;micT.value=t;micT.dispatchEvent(new Event('input'))}
+(window.claude&&claude.use?claude.use('dictation'):Promise.resolve(null)).then(d=>{if(!d)return;DICT=d;document.body.classList.add('dict');
+  d.onPartial(({text})=>{if(micOn)micSet(joinTxt(micBase,text))});
+  d.onFinal(({text})=>{micBase=joinTxt(micBase,text);micSet(micBase)});
+  d.onState(({state})=>{const on=state=='listening';if(!on&&micOn){micOn=false;micUI()}else if(on&&!micOn&&micT){micOn=true;micUI()}});
+}).catch(()=>{});
 function steps(n){document.querySelectorAll('.steps i').forEach((x,i)=>x.classList.toggle('on',i<n))}
 
 function step1(){
-  sh.step=1;steps(1);const ed=sh.mode=='edit';
+  stopMic();sh.step=1;steps(1);const ed=sh.mode=='edit';
   $('#shBody').innerHTML=`<label class="l" for="wish">${ed?'Was soll sich ändern?':'Deine Spielidee in 1–2 Zeilen'}</label>
-   <textarea id="wish" placeholder="${ed?'z. B. Ein Bossrush-Modus und die Gegner sollen weniger Leben haben':'z. B. Zwei Pinguine schubsen sich auf einer schmelzenden Eisscholle ins Wasser'}"></textarea>
+   <div class="micwrap big"><textarea id="wish" placeholder="${ed?'z. B. Ein Bossrush-Modus und die Gegner sollen weniger Leben haben':'z. B. Zwei Pinguine schubsen sich auf einer schmelzenden Eisscholle ins Wasser'}"></textarea>${micBtn('wish','Wunsch einsprechen')}</div>
+   <p class="hint dicthint">Tipp aufs Mikrofon und sprich deinen Wunsch – der Text erscheint direkt im Feld und lässt sich danach noch ändern.</p>
    ${ed&&sh.g.f?`<details class="have"><summary>Schon eingebaut in ${esc(sh.g.t)}</summary><ul>${sh.g.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
-   ${ed&&sh.g.i?`<p class="slabel">Vorschläge passend zu ${esc(sh.g.t)}</p><div class="sugg" id="ideas">${sh.g.i.map(x=>`<button class="chip idea" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+   ${ed&&sh.g.i?`<div class="slrow"><p class="slabel">Vorschläge passend zu ${esc(sh.g.t)}</p><button class="chip dice" id="reroll" title="Andere Vorschläge">${DICE_SVG}Neu würfeln</button></div><div class="sugg" id="ideas">${sh.g.i.map(x=>`<button class="chip idea" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
    <p class="slabel">${ed?'Allgemein':'Schnellwahl'}</p>
    <div class="sugg">${SUGG[sh.mode].map(x=>`<button class="chip" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>
    <p class="hint">Claude prüft danach, was noch unklar ist, und stellt so viele Rückfragen wie nötig – bei Bedarf in mehreren Runden.</p>
@@ -654,17 +774,29 @@ function step1(){
   w.addEventListener('input',upd);upd();
   if(ed)aiIdeas(sh.g);
 }
-const ideaCache={};
-async function aiIdeas(g){
+const ideaCache={},ideaSeen={};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const DICE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor"/></svg>';
+/* Neu würfeln: notierte Ideen gemischt (3 davon) plus 3 frische Ideen von Claude, die noch nicht vorkamen */
+async function rerollIdeas(btn){
+  const g=sh.g,box=$('#ideas');if(!g||!box)return;
+  btn.classList.add('spin');
+  const pool=shuffle([...(g.i||[]),...(ideaSeen[g.id]||[])]).slice(0,3);
+  box.innerHTML=pool.map(x=>`<button class="chip idea pop" data-sug="${esc(x)}">${esc(x)}</button>`).join('')+'<span class="load small">Claude würfelt neue Ideen …</span>';
+  delete ideaCache[g.id];await aiIdeas(g,true);
+  const l=box.querySelector('.load');if(l)l.remove();btn.classList.remove('spin');
+}
+async function aiIdeas(g,fresh){
   const box=$('#ideas');if(!box)return;
   let L=ideaCache[g.id];
   if(!L){const s=await sampler();if(!s)return;
+    const seen=ideaSeen[g.id]||[];
     try{const r=await s.json(`Du kennst das iPad-Spiel "${g.t}" (${g.g}, ${g.p}): ${g.d}
 Schon eingebaut: ${(g.f||[]).join('; ')}.
-Schon als Idee notiert: ${(g.i||[]).join('; ')}.
-Schlage 3 weitere, konkrete Verbesserungen vor, die auf den vorhandenen Features aufbauen und Spielspaß auf dem iPad bringen. Nichts, was schon eingebaut oder notiert ist. Je höchstens 8 Wörter, Deutsch.
+Schon als Idee notiert: ${[...(g.i||[]),...seen].join('; ')}.
+${fresh?'Sei diesmal überraschend und wähle andere Richtungen (z. B. Spielgefühl, Leistung auf dem iPad, Bedienung, Wiederspielwert, Optik). ':''}Schlage 3 weitere, konkrete Verbesserungen vor, die auf den vorhandenen Features aufbauen und Spielspaß auf dem iPad bringen. Nichts, was schon eingebaut oder notiert ist. Je höchstens 8 Wörter, Deutsch.
 Antworte nur mit JSON: {"ideas":["…","…","…"]}`,{modelTier:'quick'});
-      L=((r&&r.ideas)||[]).slice(0,3).map(String).filter(Boolean);ideaCache[g.id]=L;
+      L=((r&&r.ideas)||[]).slice(0,3).map(String).filter(Boolean);ideaCache[g.id]=L;ideaSeen[g.id]=[...seen,...L].slice(-12);
     }catch(e){return}}
   const b2=$('#ideas');if(!b2||!sh.g||sh.g.id!==g.id||sh.step!==1)return;
   b2.insertAdjacentHTML('beforeend',L.map(x=>`<button class="chip idea ai" data-sug="${esc(x)}" title="Vorschlag von Claude">✦ ${esc(x)}</button>`).join(''));
@@ -674,10 +806,10 @@ function cleanQs(r){return ((r&&r.questions)||[]).filter(x=>x&&x.q&&Array.isArra
 async function moreQs(btn){
   const s=await sampler();if(!s){btn.textContent='Nur in claude.ai verfügbar';return}
   btn.disabled=true;btn.textContent='Claude prüft …';
-  const g=sh.g,done=sh.qs.map((x,i)=>`- ${x.q} → ${sh.ans[i]&&sh.ans[i].trim()?sh.ans[i].trim():'(offen)'}`).join('\n');
+  const g=sh.g,done=sh.qs.map((x,i)=>`- ${x.q} → ${ans(i)||'(offen)'}`).join('\n');
   try{const r=await s.json(`Du hilfst, einen Auftrag für ein iPad-Spiel vorzubereiten, das Claude Code danach baut.
 ${sh.mode=='edit'?`Bestehendes Spiel: "${g.t}". Schon eingebaut: ${(g.f||[]).join('; ')}\nGewünschte Änderung: ${sh.wish}`:`Neue Spielidee: ${sh.wish}`}
-Bisherige Rückfragen und Antworten:\n${done}
+Bisherige Rückfragen und Antworten (mehrere Antworten je Frage möglich):\n${done}
 Prüfe, ob für ein wirklich gutes Ergebnis noch etwas Wichtiges offen ist, auch was sich aus den Antworten neu ergibt. Wenn ja: so viele neue Fragen wie nötig (0 bis ${sh.mode=='new'?8:6}), nichts doppelt.${sh.mode=='new'?' Achte darauf, dass am Ende Spielziel, Spieler, Steuerung, Optik, Fortschritt, Schwierigkeit und Umfang des ersten Release geklärt sind.':''} Wenn alles klar ist: leere Liste.
 Antworte nur mit JSON: {"reason":"Ein Satz","questions":[{"q":"Frage?","options":["A","B"]}]}`);
     const add=cleanQs(r).filter(x=>!sh.qs.some(y=>y.q==x.q)).slice(0,Math.max(0,20-sh.qs.length));
@@ -686,7 +818,7 @@ Antworte nur mit JSON: {"reason":"Ein Satz","questions":[{"q":"Frage?","options"
   }catch(e){btn.disabled=false;btn.textContent='Erneut prüfen'}
 }
 async function step2(){
-  sh.step=2;steps(2);
+  stopMic();sh.step=2;steps(2);
   $('#shBody').innerHTML=`<div class="load">Claude überlegt sich Rückfragen …</div>`;
   if(!sh.qs){
     let qs=null;const s=await sampler();
@@ -702,31 +834,36 @@ Antworte nur mit JSON: {"reason":"Ein Satz, warum so viele Fragen nötig sind","
     sh.qs=qs||FALLBACK[sh.mode].slice();sh.ai=!!qs;
   }
   if(sh.step!=2)return;
-  $('#shBody').innerHTML=`<p class="hint">${sh.ai?`Claude hält ${sh.qs.length} Rückfragen für nötig${sh.round>1?' (Runde '+sh.round+')':''}${sh.why?': '+esc(sh.why):'.'}`:'Standard-Rückfragen.'} Alles ist freiwillig – offene Punkte klärt Claude Code selbst.</p>
-   <div class="qs">${sh.qs.map((x,i)=>`<div class="qq"><label class="l">${esc(x.q)}</label><div class="sugg">${x.o.map(o=>`<button class="chip" data-qi="${i}" data-o="${esc(o)}" aria-pressed="${sh.ans[i]==o}">${esc(o)}</button>`).join('')}</div><input class="own" data-own="${i}" placeholder="Eigene Antwort" value="${esc(sh.ans[i]&&!x.o.includes(sh.ans[i])?sh.ans[i]:'')}"></div>`).join('')}</div>
+  $('#shBody').innerHTML=`<p class="hint">${sh.ai?`Claude hält ${sh.qs.length} Rückfragen für nötig${sh.round>1?' (Runde '+sh.round+')':''}${sh.why?': '+esc(sh.why.replace(/([^.!?])$/,'$1.')):'.'}`:'Standard-Rückfragen.'} Du kannst je Frage <b>mehrere Antworten</b> antippen und eine eigene ergänzen. Alles ist freiwillig – offene Punkte klärt Claude Code selbst.</p>
+   <div class="qs">${sh.qs.map((x,i)=>`<div class="qq"><label class="l">${esc(x.q)}<small class="multi">${(sh.sel[i]||[]).length>1?(sh.sel[i].length+' gewählt'):'Mehrfachauswahl'}</small></label><div class="sugg">${x.o.map(o=>`<button class="chip pick" data-qi="${i}" data-o="${esc(o)}" aria-pressed="${(sh.sel[i]||[]).includes(o)}">${esc(o)}</button>`).join('')}</div><div class="micwrap"><input class="own" id="own${i}" data-own="${i}" placeholder="Eigene Antwort (tippen oder sprechen)" value="${esc(sh.own[i]||'')}">${micBtn('own'+i)}</div></div>`).join('')}</div>
    <div class="acts"><button class="btn" id="back1">Zurück</button><button class="btn" id="moreQ">Weitere Rückfragen</button><button class="btn pri" id="toP">Auftrag erstellen</button></div>`;
   $('#moreQ').addEventListener('click',e=>moreQs(e.currentTarget));
-  document.querySelectorAll('[data-own]').forEach(inp=>inp.addEventListener('input',()=>{const i=+inp.dataset.own;sh.ans[i]=inp.value;document.querySelectorAll(`[data-qi="${i}"]`).forEach(b=>b.setAttribute('aria-pressed','false'))}));
+  document.querySelectorAll('[data-own]').forEach(inp=>inp.addEventListener('input',()=>{sh.own[+inp.dataset.own]=inp.value}));
 }
+/* Antwort auf Rückfrage i: alle angetippten Optionen plus eigene Antwort */
+const ans=i=>[...(sh.sel[i]||[]),(sh.own[i]||'').trim()].filter(Boolean).join(', ');
 function buildPrompt(){
-  const g=sh.g,L=[];
-  const done=sh.qs.map((x,i)=>sh.ans[i]&&sh.ans[i].trim()?`- ${x.q} → ${sh.ans[i].trim()}`:'').filter(Boolean);
-  if(sh.mode=='edit'){
+  return promptFor(sh.mode,sh.g,sh.wish,sh.qs.map((x,i)=>ans(i)?`- ${x.q} → ${ans(i)}`:'').filter(Boolean));
+}
+/* Auftragstext für Claude Code – auch für Direktstarts aus der Aufgabenliste */
+function promptFor(mode,g,wish,done){
+  const L=[];
+  if(mode=='edit'){
     L.push(`/feature ${g.t}`,'',`Spiel: ${g.t} – Artifact ${href(g)}`);
-    L.push(g.repo?`Quelle: games/${g.id}/index.html, Doc: claude/${g.id}.md`:`Noch nicht im Repo: zuerst den Live-Stand des Artifacts nach games/${g.id}/index.html übernehmen und claude/${g.id}.md anlegen.`);
+    L.push(g.repo?`Quelle: games/${g.dir||g.id}/index.html, Doc: claude/${g.dir||g.id}.md`:`Noch nicht im Repo: zuerst den Live-Stand des Artifacts nach games/${g.id}/index.html übernehmen und claude/${g.id}.md anlegen.`);
     if(g.f)L.push(`Schon eingebaut (laut Bibliothek): ${g.f.join('; ')}`);
-    L.push('',`Wunsch: ${sh.wish.trim()}`);
+    L.push('',`Wunsch: ${wish.trim()}`);
   }else{
-    L.push(`/gamecreation ${sh.wish.trim()}`);
+    L.push(`/gamecreation ${wish.trim()}`);
   }
   if(done.length)L.push('','Schon geklärt (aus der Spielebibliothek):',...done);
   L.push('','Prüfe selbst anhand dieses Auftrags und der geklärten Punkte, was für ein wirklich gutes Ergebnis noch offen ist, und stell so viele Rückfragen wie dafür nötig (gebündelt, nichts doppelt).');
-  L.push(sh.mode=='edit'?`Danach in der Spielebibliothek (games/bibliothek/index.html) beim Eintrag ${g.id} die Version erhöhen (aktuell ${g.v}), n um 1 erhöhen, up auf jetzt setzen, einen log-Eintrag vorn anfügen, f und i anpassen und die Messwerte in PERF mit .claude/skills/feature/scripts/perf.js erneuern – im Repo und in der Live-Bibliothek (dort nur diese Zeile per edit_version ändern, nie die ganze Seite neu veröffentlichen).`:'Nach dem Veröffentlichen das Spiel in die Spielebibliothek eintragen (games/bibliothek/index.html, Array GAMES) – im Repo und in der Live-Bibliothek (dort nur die neue Zeile per edit_version einfügen).');
+  L.push(mode=='edit'?`Danach in der Spielebibliothek (games/bibliothek/index.html) beim Eintrag ${g.id} die Version erhöhen (aktuell ${g.v}), n um 1 erhöhen, up auf jetzt setzen, einen log-Eintrag vorn anfügen, f und i anpassen und die Messwerte in PERF mit .claude/skills/feature/scripts/perf.js erneuern – im Repo und in der Live-Bibliothek (dort nur diese Zeile per edit_version ändern, nie die ganze Seite neu veröffentlichen).`:'Nach dem Veröffentlichen das Spiel in die Spielebibliothek eintragen (games/bibliothek/index.html, Array GAMES) – im Repo und in der Live-Bibliothek (dort nur die neue Zeile per edit_version einfügen).');
   L.push('Zum Schluss: alles committen, pushen, einen Pull Request gegen den Standard-Branch erstellen und ihn mergen.');
   return L.join('\n');
 }
 function step3(){
-  sh.step=3;steps(3);const txt=buildPrompt();
+  stopMic();sh.step=3;steps(3);const txt=buildPrompt();
   $('#shBody').innerHTML=`<label class="l">Dein Auftrag für Claude Code</label><pre class="out" id="out"></pre>
    <p class="hint">Jeder Auftrag öffnet eine eigene, neue Claude-Code-Sitzung mit dem Repo NYGames. Dort arbeitet der Skill ${sh.mode=='edit'?'<b>feature</b>':'<b>gamecreation</b>'}, stellt bei Bedarf Rückfragen, veröffentlicht das Spiel mit neuer Version, erstellt einen Pull Request und mergt ihn. Du bekommst eine Mitteilung, wenn es fertig ist.</p>
    <div id="res"></div>
@@ -734,15 +871,16 @@ function step3(){
   $('#out').textContent=txt;
 }
 $('#sheet').addEventListener('click',async e=>{
+  const mb=e.target.closest('[data-mic]');if(mb){e.preventDefault();toggleMic(mb);return} // start() direkt im Tipp, ohne vorheriges await
   if(e.target.id=='sheet'||e.target.id=='shX'){closeSheet();return}
   const sg=e.target.closest('[data-sug]');
   if(sg){const w=$('#wish');if(w.value.includes(sg.dataset.sug))return;w.value=(w.value.trim()?w.value.trim()+(/[.!?]$/.test(w.value.trim())?' ':', '):'')+sg.dataset.sug;w.dispatchEvent(new Event('input'));w.focus();return}
   const qb=e.target.closest('[data-qi]');
-  if(qb){const i=+qb.dataset.qi;sh.ans[i]=qb.getAttribute('aria-pressed')=='true'?'':qb.dataset.o;
-    document.querySelectorAll(`[data-qi="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o==sh.ans[i])));
-    const o=document.querySelector(`[data-own="${i}"]`);if(o)o.value='';return}
+  if(qb){const i=+qb.dataset.qi,o=qb.dataset.o,L=sh.sel[i]=sh.sel[i]||[];const k=L.indexOf(o);if(k<0)L.push(o);else L.splice(k,1);
+    qb.setAttribute('aria-pressed',String(k<0));const m=qb.closest('.qq').querySelector('.multi');if(m)m.textContent=L.length>1?L.length+' gewählt':'Mehrfachauswahl';return}
   const id=e.target.id;
-  if(id=='toQ'){if(sh.wishSent!==sh.wish){sh.qs=null;sh.ans={};sh.wishSent=sh.wish}step2()}
+  if(e.target.closest('#reroll')){rerollIdeas(e.target.closest('#reroll'));return}
+  if(id=='toQ'){if(sh.wishSent!==sh.wish){sh.qs=null;sh.sel={};sh.own={};sh.wishSent=sh.wish}step2()}
   else if(id=='back1')step1();
   else if(id=='toP')step3();
   else if(id=='back2')step2();
@@ -759,23 +897,33 @@ const ERR={
  blocked_by_policy:'Das Starten von Claude-Code-Aufträgen ist von hier aus nicht verfügbar.',
  tool_error:'Claude Code hat den Auftrag abgelehnt.'
 };
-async function fire(btn){
-  const res=$('#res'),txt=$('#out').textContent;
-  btn.disabled=true;btn.textContent='Wird gestartet …';
-  const show=(ok,html)=>{res.innerHTML=`<div class="sent${ok?'':' err'}">${html}</div>`};
+/* Startet eine neue Claude-Code-Sitzung über die geplante Aufgabe und merkt sich den Auftrag */
+async function fireText(txt,job){
   const m=await mcpNS();
-  if(!m){show(false,'<b>Direktstart hier nicht verfügbar.</b><span>Öffne die Bibliothek in der Claude-App oder auf claude.ai, oder kopiere den Auftrag und füge ihn in eine Claude-Code-Sitzung mit dem Repo NYGames ein.</span>');btn.disabled=false;btn.textContent='Claude-Code-Sitzung starten';return}
+  if(!m)return {ok:false,none:1,msg:'Direktstart nur in der Claude-App oder auf claude.ai.'};
   try{
     const r=await m.callTool(CCR,'fire_trigger',{trigger_id:TRIGGER,text:txt});
     const sm=JSON.stringify(r.payload||'').match(/(?:session|cse)_([A-Za-z0-9]{12,})/);
     const link=sm?'https://claude.ai/code/session_'+sm[1]:'https://claude.ai/code';
-    jobs.unshift({id:sh.g?sh.g.id:'',t:sh.g?sh.g.t+' verbessern':'Neues Spiel: '+sh.wish.trim().slice(0,60),at:Date.now(),l:link,sid:sm?'session_'+sm[1]:'',skill:sh.g?'/feature':'/gamecreation',known:sh.g?undefined:GAMES.map(g=>g.id)});jobs=jobs.slice(0,20);saveJobs();renderJobs();
+    jobs.unshift({...job,at:Date.now(),l:link,sid:sm?'session_'+sm[1]:''});jobs=jobs.slice(0,20);saveJobs();renderJobs();
+    return {ok:true,link};
+  }catch(err){
+    const c=err&&err.code;
+    return {ok:false,msg:ERR[c]||(c=='server_unavailable'||c=='upstream_error'?'Claude Code hat nicht geantwortet. Der Auftrag ist eventuell trotzdem gestartet – schau in Claude Code nach, bevor du es erneut versuchst.':'Das hat nicht geklappt'+(c?' ('+esc(c)+')':'')+'.')};
+  }
+}
+async function fire(btn){
+  const res=$('#res'),txt=$('#out').textContent;
+  btn.disabled=true;btn.textContent='Wird gestartet …';
+  const show=(ok,html)=>{res.innerHTML=`<div class="sent${ok?'':' err'}">${html}</div>`};
+  const r=await fireText(txt,{id:sh.g?sh.g.id:'',t:sh.g?sh.g.t+' verbessern':'Neues Spiel: '+sh.wish.trim().slice(0,60),skill:sh.g?'/feature':'/gamecreation',known:sh.g?undefined:GAMES.map(g=>g.id)});
+  if(r.none){show(false,'<b>Direktstart hier nicht verfügbar.</b><span>Öffne die Bibliothek in der Claude-App oder auf claude.ai, oder kopiere den Auftrag und füge ihn in eine Claude-Code-Sitzung mit dem Repo NYGames ein.</span>');btn.disabled=false;btn.textContent='Claude-Code-Sitzung starten';return}
+  if(r.ok){const link=r.link;
     delete drafts[sh.g?sh.g.id:'_new'];saveDraft();
     show(true,`<b>Sitzung gestartet ✓</b><span>Eine neue Claude-Code-Sitzung („⚡ NYGames: Auftrag aus der Spielebibliothek“) arbeitet jetzt daran und schließt mit Pull Request und Merge ab. Je nach Umfang dauert das 10–40 Minuten; Rückfragen beantwortest du in der Sitzung. Bitte nicht doppelt starten.</span><a class="btn pri" style="align-self:flex-start;margin-top:6px" href="${link}">In Claude Code verfolgen</a>`);
     btn.textContent='Gestartet';
-  }catch(err){
-    const c=err&&err.code;
-    const msg=ERR[c]||(c=='server_unavailable'||c=='upstream_error'?'Claude Code hat nicht geantwortet. Der Auftrag ist eventuell trotzdem gestartet – schau in Claude Code nach, bevor du es erneut versuchst.':'Das hat nicht geklappt'+(c?' ('+esc(c)+')':'')+'.');
+  }else{
+    const msg=r.msg;
     show(false,`<b>Nicht gestartet</b><span>${msg}</span><span>Alternativ: Auftrag kopieren und in Claude Code einfügen.</span>`);
     btn.disabled=false;btn.textContent='Erneut versuchen';
   }
@@ -857,7 +1005,7 @@ $('#themeBtn').addEventListener('click',()=>{if(window.THEME){THEME.set(TH_NEXT[
 themeBtn();
 setTab(location.hash=='#cloud'?'cloud':st.tab);render();renderJobs();
 if(jobs.some(j=>Date.now()-j.at<3*36e5)){pollRun();setInterval(()=>{if(!document.hidden&&jobs.some(j=>jobState(j).s=='run'))pollRun()},6e4)}
-setInterval(()=>{if(!document.hidden){renderJobs();renderCloud()}},3e4);
+setInterval(()=>{if(!document.hidden){renderJobs();if(!qArm)renderCloud()}},3e4);
 sampler();
 }
 </script>

@@ -97,10 +97,21 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Skill `feature` misst nach jedem Spiel-Update neu und ersetzt die `PERF`-Zeile auch live. Der Auftrag aus der Bibliothek nennt diesen Schritt.
 - Messstand 10.12.2026: Neonfaust 56 fps, Krawallkommando 27 fps (p95 50 ms), Neonnatter 11 fps (p95 133 ms, 69 lange Aufgaben; gemessen am Repo-Stand vor v3.0). Headless-Werte schwanken um etwa ±20 %: gut für die Reihenfolge, keine exakten iPad-Zahlen.
 
+### 6.2 Spracheingabe, Mehrfachauswahl, Würfel, Aufgabenliste
+- **Mehrfachauswahl bei Rückfragen:** Jede Antwort-Option lässt sich einzeln an- und abwählen (✓), dazu eine eigene Antwort. Im Auftrag stehen alle gewählten Antworten kommagetrennt („Endlos, Koop, …“). Zustand je Dialog in `sh.sel[i]` (Liste) und `sh.own[i]`.
+- **Spracheingabe:** Fähigkeit `dictation` (neu deklariert). Knopf „Sprechen“ im Wunschfeld und neben jeder eigenen Antwort; Live-Text erscheint direkt im Feld, „Hört zu …“ pulsiert rot. Ohne Fähigkeit (z. B. Safari-Webansicht außerhalb von claude.ai) sind die Knöpfe verborgen, bei „nicht erlaubt“ erscheint ein Hinweis. Diktat stoppt beim Schrittwechsel und beim Schließen.
+- **Neu würfeln:** im Reiter „Cloud & Verlauf“ neben „Tagestipps“ – zieht 3 Zufallstipps aus allen geladenen Tipps (Messbefunde, 10 Best-Practice-Tipps, Ideen `i` aller Spiele), je Kategorie höchstens einer. Im Dialog „Verbessern“ neben „Vorschläge passend zu …“ – mischt die notierten Ideen und holt 3 neue, noch nicht gezeigte Ideen von Claude.
+- **Aufgaben nach Kritikalität:** sortierte, nummerierte Liste aller Befunde mit Stufen Kritisch (≥ 90), Hoch (≥ 60), Mittel (≥ 35), Niedrig:
+  - Kritisch: JS-Fehler im Test, hängende oder fehlgeschlagene Aufträge
+  - Hoch: Live-Update ohne Quellcode im Repo (85), unter 30 fps (80+), Repo hinkt der Live-Version hinterher (75), unter 50 fps (65+), Spiel liegt nur als Artifact vor (55–65 je nach Alter)
+  - Mittel/Niedrig: keine Messwerte (50), Touch-Probleme (45), lange ohne Update, Dateigröße, nächste Idee
+- **Direktstart:** „Ausführen“ je Aufgabe und „Nächste Aufgabe starten: Nr. 1“ oben; erster Tipp → „Wirklich starten?“ (5 s), zweiter Tipp startet über `fire_trigger` eine neue Claude-Code-Sitzung mit `/feature` und dem Aufräum- bzw. Optimierungsauftrag. Läuft schon ein Auftrag für das Spiel, steht „läuft“ statt des Knopfs.
+- Katalog korrigiert: Krawallkommando `repo:1` mit neuem Feld `dir:"krawallkommando"` (Ordnername ≠ ID). Kampfkreis, Moorvogel-Jagd, Strich-Legion und Schattenwacht hatten `repo:1`, ihr Quellcode ist aber in keinem Branch – Markierung entfernt, sie stehen jetzt oben in der Aufgabenliste. Sync: Krawallkommando 5.0 und Neonnatter 4.0 aus der Live-Bibliothek.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
-`repo` (1, wenn die Quelle unter `games/<id>/` liegt), `f` (schon eingebaut), `i` (Ideen), `id, t (Titel), d (Kurzbeschreibung), g (Genre), p (Spieler), u (Artifact-ID aus dem Link), up, v, n, log (siehe Release 5), art (Cover-Motiv aus MOT oder neues), c ([Verlauf oben, unten, Motiv, Akzent])`
+`repo` (1, wenn die Quelle im Repo liegt), `dir` (nur wenn der Ordner unter `games/` anders heißt als `id`), `f` (schon eingebaut), `i` (Ideen), `id, t (Titel), d (Kurzbeschreibung), g (Genre), p (Spieler), u (Artifact-ID aus dem Link), up, v, n, log (siehe Release 5), art (Cover-Motiv aus MOT oder neues), c ([Verlauf oben, unten, Motiv, Akzent])`
 Danach dieselbe Bibliothek neu veröffentlichen (Slug `a1f3aaf5-ce05-4bc9-9ca8-0c2143ab4ada`).
 
 ## Ideen für später
