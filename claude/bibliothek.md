@@ -10,7 +10,7 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Hero-Kachel „Weiterspielen“ (zuletzt gespielt) bzw. „Neu in der Bibliothek“, darunter Leiste mit weiteren zuletzt gespielten Spielen
 - Raster aus illustrierten SVG-Covern (je Spiel eigenes Motiv und Farben), Suche, Filter (Favoriten, Arcade, Kampf, Duell, Rennen, Strategie, 2 Spieler), Sortierung (neu, zuletzt gespielt, A–Z)
 - Favoriten (Herz) und „zuletzt gespielt“ in `localStorage` (`nygames.lib.v1`), nur auf dem jeweiligen Gerät
-- „Neu“-Marke für Spiele, die in den letzten 4 Tagen aktualisiert wurden (Feld `at`)
+- „Neu“-Marke für Spiele, die in den letzten 3 Tagen aktualisiert wurden (Feld `up`)
 
 ## Release 2 (fertig): Spiele verbessern und neue anlegen
 
@@ -42,10 +42,20 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Das Theme wird schon im `<head>` gesetzt (kein Aufblitzen) und gegen das `data-theme` des Viewers gehalten; bei „Wie das System“ gilt wieder die Vorgabe des Viewers bzw. des Geräts.
 - Farben in Blau: dunkel Nachtblau (Grund #0a1222, Karten #142039, Linien #2a3a5a), hell kühles Blaugrau (#eef2f8). Akzent bleibt Koralle #ff6b4a, Text darauf #0b1630. Schatten über `--shadow` je Theme, `theme-color` passend.
 
+## Release 5 (fertig): Versionen, Update-Verlauf, PR + Merge
+
+- Katalog-Felder je Spiel: `v` (Version), `n` (Anzahl Updates), `up` (letztes Update, ISO/UTC), `log` (letzte Updates `{v, at, t}`, neuestes zuerst). `at` (nur Datum) entfällt.
+- Karten zeigen „v3.9 · heute 03:12“ (Ortszeit), die Hero-Kachel ebenso. Sortierung „Neueste zuerst“ nach `up`.
+- Info-Blase: Version groß, Anzahl Updates, „zuletzt TT.MM.JJJJ, HH:MM Uhr“, die letzten 3 Updates mit Version, Text, Datum und Uhrzeit, darunter „Schon eingebaut“.
+- Neuer Abschnitt „Letzte Updates“ auf der Startseite: die 10 neuesten Updates aller Spiele als Leiste.
+- Quellen der Startdaten: Git-Verlauf für Neonfaust (9 Updates, v3.9), Neonnatter (6, v1.8) und Krawallkommando (2, v2.0); `updated_at` der Artifacts für alle anderen (v1.0, 1 erfasstes Update – frühere Änderungen sind nicht bekannt).
+- Neues Spiel aufgenommen: Krawallkommando (Pixel-Run-and-Gun, eigenes Cover-Motiv `boom`).
+- Verbessern startet je Auftrag eine **neue Claude-Code-Sitzung** (Button „Claude-Code-Sitzung starten“). Die geplante Aufgabe verlangt jetzt: Version hochzählen, `log` fortschreiben, Pull Request erstellen **und mergen** (squash); bei Konflikt Standard-Branch hereinmergen und erneut versuchen.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
-`repo` (1, wenn die Quelle unter `games/<id>/` liegt), `f` (schon eingebaut), `i` (Ideen), `id, t (Titel), d (Kurzbeschreibung), g (Genre), p (Spieler), u (Artifact-ID aus dem Link), at (Datum letzter Stand), art (Cover-Motiv aus MOT oder neues), c ([Verlauf oben, unten, Motiv, Akzent])`
+`repo` (1, wenn die Quelle unter `games/<id>/` liegt), `f` (schon eingebaut), `i` (Ideen), `id, t (Titel), d (Kurzbeschreibung), g (Genre), p (Spieler), u (Artifact-ID aus dem Link), up, v, n, log (siehe Release 5), art (Cover-Motiv aus MOT oder neues), c ([Verlauf oben, unten, Motiv, Akzent])`
 Danach dieselbe Bibliothek neu veröffentlichen (Slug `a1f3aaf5-ce05-4bc9-9ca8-0c2143ab4ada`).
 
 ## Ideen für später
