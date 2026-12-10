@@ -40,7 +40,7 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 
 - Standard ist dunkel. Der Mond-Knopf im Kopf schaltet Dunkel → Hell → Wie das System; die Wahl wird gespeichert (`localStorage` `nygames.lib.theme`).
 - Das Theme wird schon im `<head>` gesetzt (kein Aufblitzen) und gegen das `data-theme` des Viewers gehalten; bei „Wie das System“ gilt wieder die Vorgabe des Viewers bzw. des Geräts.
-- Dunkle Palette etwas tiefer (#15101c), Schatten über `--shadow` je Theme, `theme-color` passend.
+- Farben in Blau: dunkel Nachtblau (Grund #0a1222, Karten #142039, Linien #2a3a5a), hell kühles Blaugrau (#eef2f8). Akzent bleibt Koralle #ff6b4a, Text darauf #0b1630. Schatten über `--shadow` je Theme, `theme-color` passend.
 
 ## Neues Spiel aufnehmen
 
