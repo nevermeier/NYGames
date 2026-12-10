@@ -59,6 +59,19 @@ Stickman-Kampfspiel (Mixed Martial Arts) im Neon-Look, iPad quer, 1 Spieler gege
 - Schwierigkeitsstufen Leicht / Normal / Meister (Gegnerstärke, Leben, Punkte-Multiplikator).
 - Beste Kombo wird gespeichert, „NEU“-Marke für frisch freigeschaltete Champions, kompaktere Champion-Auswahl.
 
+## Release 3.6 (fertig): Strecken-Modus und Startschwert
+
+- Neuer Spielmodus „Strecke“ (neben „Wellen“): seitlich scrollende Route von START bis ZIEL-Tor.
+  - Pro Strecke 4–7 Gegnerzonen („Hinterhalt!“): Die Kamera sperrt, bis alle Gegner besiegt sind. Vor dem Ziel wartet ein Boss.
+  - Die Strecken werden länger, die Arena wechselt pro Strecke.
+  - Vasen/Kisten und Items liegen am Weg; Laternen zeigen die Meter bis zum Ziel.
+  - Ziel: Punkte- und Zeitbonus, dann Upgrade-Wahl und nächste Strecke.
+  - Karte oben in der Mitte: Start, Zonen (Boss gold, erledigt grün), Ziel, Spieler, sichtbarer Ausschnitt.
+  - Freischalten zählt auch über Strecken (Karate: Strecke 2, Sumo: Strecke 4); bester Strecken-Rekord wird gespeichert.
+- Startwaffe: Jeder Kämpfer hat immer ein Schwert über den neuen Button „Waffe“ (Taste U / 6). Bo-Stab und Nunchaku ersetzen es bis zum Zerbrechen. Die Schlag-Kombos des Stils bleiben erhalten.
+  - Waffe ×3, Waffe·Waffe·Tritt (Klingenwirbel / Stab-Heber / Nunchaku-Sturm), Waffe in der Luft (Fallschnitt).
+- Größere Oberfläche: größere Leisten, Schrift und Buttons; Button-Feld mit 7 Tasten.
+
 ## Release 4 (geplant)
 
 - Story-Modus „Weg der Neonfaust“: Karte mit 12 Stationen über alle Arenen, kurze Dialogtafeln vor den Bossen, eigene Siegbedingungen je Station (z. B. „nur Würfe“, „überlebe 60 s“, „besiege den Meister ohne Super“)
