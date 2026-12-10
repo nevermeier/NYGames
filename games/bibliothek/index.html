@@ -518,11 +518,11 @@ async function fire(btn){
   if(!m){show(false,'<b>Direktstart hier nicht verfügbar.</b><span>Öffne die Bibliothek in der Claude-App oder auf claude.ai, oder kopiere den Auftrag und füge ihn in eine Claude-Code-Sitzung mit dem Repo NYGames ein.</span>');btn.disabled=false;btn.textContent='Claude-Code-Sitzung starten';return}
   try{
     const r=await m.callTool(CCR,'fire_trigger',{trigger_id:TRIGGER,text:txt});
-    const sid=(JSON.stringify(r.payload||'').match(/session_[A-Za-z0-9]+/)||[])[0];
-    const link=sid?'https://claude.ai/code/'+sid:'https://claude.ai/code';
+    const sm=JSON.stringify(r.payload||'').match(/(?:session|cse)_([A-Za-z0-9]{12,})/);
+    const link=sm?'https://claude.ai/code/session_'+sm[1]:'https://claude.ai/code';
     jobs.unshift({id:sh.g?sh.g.id:'',t:sh.g?sh.g.t+' verbessern':'Neues Spiel: '+sh.wish.trim().slice(0,60),at:Date.now(),l:link});jobs=jobs.slice(0,5);saveJobs();renderJobs();
     delete drafts[sh.g?sh.g.id:'_new'];saveDraft();
-    show(true,`<b>Sitzung gestartet ✓</b><span>Eine neue Claude-Code-Sitzung arbeitet jetzt daran und schließt mit Pull Request und Merge ab. Rückfragen beantwortest du in der Sitzung.</span><a class="btn pri" style="align-self:flex-start;margin-top:6px" href="${link}">In Claude Code verfolgen</a>`);
+    show(true,`<b>Sitzung gestartet ✓</b><span>Eine neue Claude-Code-Sitzung („⚡ NYGames: Auftrag aus der Spielebibliothek“) arbeitet jetzt daran und schließt mit Pull Request und Merge ab. Je nach Umfang dauert das 10–40 Minuten; Rückfragen beantwortest du in der Sitzung. Bitte nicht doppelt starten.</span><a class="btn pri" style="align-self:flex-start;margin-top:6px" href="${link}">In Claude Code verfolgen</a>`);
     btn.textContent='Gestartet';
   }catch(err){
     const c=err&&err.code;

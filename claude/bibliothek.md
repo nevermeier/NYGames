@@ -52,6 +52,11 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Neues Spiel aufgenommen: Krawallkommando (Pixel-Run-and-Gun, eigenes Cover-Motiv `boom`).
 - Verbessern startet je Auftrag eine **neue Claude-Code-Sitzung** (Button „Claude-Code-Sitzung starten“). Die geplante Aufgabe verlangt jetzt: Version hochzählen, `log` fortschreiben, Pull Request erstellen **und mergen** (squash); bei Konflikt Standard-Branch hereinmergen und erneut versuchen.
 
+### 5.1 Fix: Sitzungsstart
+- Die geplante Aufgabe behandelt den `<routine-fire-payload>` jetzt ausdrücklich als Auftrag. Vorher beendete die Sitzung ihren ersten Zug mit „kein Auftrag angekommen“ (Push-Mitteilung) und arbeitete erst danach weiter.
+- Sitzungslink: Die Antwort von `fire_trigger` liefert `cse_…`; die Bibliothek baut daraus `https://claude.ai/code/session_…`.
+- Start-Hinweis nennt den Sitzungstitel „⚡ NYGames: Auftrag aus der Spielebibliothek“ und warnt vor Doppelstarts.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
