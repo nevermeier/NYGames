@@ -90,6 +90,20 @@ Stickman-Kampfspiel (Mixed Martial Arts) im Neon-Look, iPad quer, 1 Spieler gege
 - iPad-Optimierung (Smoke-Test des Skills `feature`): Ersatzschrift Avenir Next Condensed, falls Teko offline fehlt; Button-Texte verkleinern sich automatisch, bis sie passen. Smoke-Test: 60 fps, keine Fehler, nichts abgeschnitten auf 1024×768 und 1366×1024.
 - Recherche-Quellen: [Kenjutsu](https://en.wikipedia.com/wiki/Kenjutsu), [Iaido](https://fightingarts.com/iaido/), [Melee-Animation](https://www.slynyrd.com/blog/2018/9/8/pixelblog-9-melee-attacks), [Juicy Attacks](https://www.gdquest.com/library/juicy_attack), [12 Animationsprinzipien in Spielen](https://www.gamedeveloper.com/production/the-12-principles-of-animation-in-video-games).
 
+## Release 3.8 (fertig): Kampfgefühl und 3 neue Champions
+
+- **Natürlichere Körpermechanik:** Schultern drehen mit dem Schlagarm mit, die Hüfte schiebt beim Tritt nach vorn, Arme und Beine setzen an versetzten Schulter-/Hüftpunkten an. Bei jedem Schlag macht die Figur einen kleinen Schritt nach vorn; nach dem Treffer schwingt der Arm nach (Follow-through), bevor er in die Grundhaltung zurückgeht.
+- **Eigene Kampfhaltung je Stil** (Tabelle `STN`): Boxer-Deckung mit Hüpfen, Muay-Thai-Langdeckung, Judo-Griffhaltung, Capoeira-Ginga (wiegt zwischen zwei Haltungen), Sumo breit, Wing Chun eng, Ninja tief usw. Auch beim Laufen bleiben die Arme in der Haltung.
+- **Trefferzonen:** Jede Attacke trifft Kopf, Körper oder Beine (`m.zone`, aus der Pose berechnet). Kopftreffer reißen den Kopf nach hinten, Körpertreffer krümmen nach vorn, Beintreffer knicken ein (`hurtL`). Funken erscheinen auf Zonenhöhe. Ein Feder-Rückstoß (`rk/rkv`) lässt den Körper nachfedern.
+- **Aufprall:** Hart fallende Gegner prallen einmal vom Boden ab. Beim letzten K.O. einer Welle gibt es Zeitlupe und Zoom.
+- **Finisher-Effekte je Stil** (`s.fx`, `impactFX`): Ring, Funkenstern, Klingenkreuz, Rauch, Beben oder Windstoß bei Finishern, Spezial, Super und kritischen Treffern.
+- **Boxen überarbeitet:** „Eins-Zwei-Knockout“ als 3-Treffer-Finisher.
+- **Neue Champions:**
+  - **Bōjutsu** (Bō-Stab, Waffen-Champion): größte Reichweite, Windmühle, Bergspalter mit Schockwelle, Stabsprung, Super „Tornado-Stab“. Freischalten: Welle 6 oder Strecke 3.
+  - **Kali** (zwei Stöcke): Hiebe treffen doppelt, Stockhagel, Spezial „Entwaffnen“ reißt Schilde weg, Super „Tausend Schläge“. Freischalten: 5 Herausforderungen.
+  - **Krav Maga**: Knie, Ellbogen, Takedown, Spezial „Abwehr-Gegenschlag“ (unverwundbar + Knie-Serie, bricht Schilde). Freischalten: insgesamt 10 Konter (`rec.parT`).
+- Champion-Auswahl mit 8 Spalten (16 Champions), lange Namen etwas kleiner.
+
 ## Release 4 (geplant)
 
 - Story-Modus „Weg der Neonfaust“: Karte mit 12 Stationen über alle Arenen, kurze Dialogtafeln vor den Bossen, eigene Siegbedingungen je Station (z. B. „nur Würfe“, „überlebe 60 s“, „besiege den Meister ohne Super“)
