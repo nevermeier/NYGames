@@ -26,8 +26,9 @@ Pixel-Art-Run-and-Gun mit zerstörbarem Gelände, iPad quer, 1 Spieler. Idee des
 
 ## Technik
 
-- Welt-Canvas mit 150 px logischer Höhe (seit R2, vorher 200, dadurch alles größer), Breite nach Seitenverhältnis. Gerendert mit 4-facher Überabtastung (`RS=4`, Positionen per `snap()` auf 1/4 Pixel), daher ruckelfreie Bewegung trotz Pixel-Optik. Zweites Canvas für Oberfläche und Texte, DPR auf 1,5 gedeckelt.
-- Kacheln je 8 px: Erde (3 TP), Ziegel (6), Stahl (unzerstörbar), Holzkiste (2), Holzbrücke (2), Leiter (eigene Ebene `L.lad`, Oberkante trägt). Hintergrund-Kacheln für Bunker und Tunnel. Kachel-Atlas per Code erzeugt.
+- Welt-Canvas mit 136 px logischer Höhe (R4; R2: 150, R1: 200, dadurch alles größer), Breite nach Seitenverhältnis. Gerendert mit 4-facher Überabtastung (`RS=4`, Positionen per `snap()` auf 1/4 Pixel), daher ruckelfreie Bewegung trotz Pixel-Optik. Zweites Canvas für Oberfläche und Texte, DPR auf 1,5 gedeckelt.
+- Kacheln je 8 px: Erde (3 TP), Ziegel (6), Stahl (unzerstörbar), Holzkiste (2), Holzbrücke (2), Leiter (eigene Ebene `L.lad`, Oberkante trägt). Hintergrund-Kacheln für Bunker und Tunnel. Kachel-Atlas per Code erzeugt, seit R4 mit 16×16 Kunstpixeln je Kachel (doppelte Dichte, gezeichnet auf 8×8 Weltpixel).
+- Figuren (seit R4): vorgerenderte Sprites mit 2 Kunstpixeln je Weltpixel (32×40, Trefferfeld ab Kunstpixel 10/16). `buildSpr` zeichnet Beine je Pose (`LEGS`: st, r0–r3, air, c0/c1), Rumpf mit Schattierung, Gesicht (Augen, Brauen, Nase, Ohr, Mund), Kopfstil und Waffe, danach 1 px dunklen Umriss per ImageData. Zwischenspeicher je Look-Objekt (`WeakMap`) und Schlüssel aus Pose, Arm (n/p/ch), Blickrichtung und Blinkbit. Porträts schneiden den Kopf-/Oberkörperbereich aus demselben Sprite (`getSpr`). Hunde haben eigene 2×-Sprites.
 - Bildschleife: vergangene Zeit (max. 0,05 s) in gleich lange Teilschritte von höchstens 1/120 s zerlegt. Das ersetzt den alten Akkumulator und behebt das Haken. Zeitlupe skaliert dt. Aufräumen der Listen ohne neue Arrays (`compact`), Parallax-Ebenen vorgerendert, Kamera mit geglättetem Vorausblick, sperrt in der Boss-Arena.
 - Bewegung: achsengetrennte Kollision, Wandklettern (auch aus dem Stand), automatisches Hochsteigen auf 1-Kachel-Stufen, Wandsprung, Coyote-Zeit, Sprungpuffer, variable Sprunghöhe, Leitern, Doppelsprung (Kobalt), Sprint-Stoß (Kralle).
 - Einsturz: zerstörte Kacheln kommen in eine Warteschlange; zusammenhängende Ziegel/Holz-Gruppen ohne Erde, Stahl oder Boden darunter werden zu fallenden Blöcken, die Gegner erschlagen.
@@ -115,7 +116,21 @@ Pixel-Art-Run-and-Gun mit zerstörbarem Gelände, iPad quer, 1 Spieler. Idee des
 - **Neuer Titel**: Heldenraster, drei Modus-Knöpfe mit Fortschritt (Sterne, Rekord, Tagesmodifikator) und eine Optionszeile (Spielerzahl, Schwierigkeit, Erfolge).
 - **Behoben**: Stirbt man im Bosskampf, landet der nächste Held am Arena-Eingang statt am Checkpoint (vorher sperrte die Kamera die Arena und der Held war unsichtbar). Alte Meldungen werden beim Einsatzstart geleert.
 
+## Release 4 (fertig)
+
+- **Grafik mit doppelter Pixeldichte**: Alle Figuren (Helden, Gegner, Gefangene, Leichen, Porträts) haben ein erkennbares Gesicht mit Augen, Pupillen, Brauen, Nase, Ohr und Mund, schattierte Kleidung, Gürtel mit Schnalle, 4 Laufbilder und einen dunklen Umriss. Waffen sind detaillierter (Magazin, Visier, Patronengurt, Zielfernrohr usw.).
+- **Kacheln** mit 16×16 Details: Erde mit Steinen, Grasdecke, versetzte Steinziegel mit Licht/Schatten, Stahlplatte mit Nieten und Fase, Kiste mit Kreuzstrebe, Holzbohlen, Leiter. Risse feiner (halbe Pixel).
+- **Leicht größere Darstellung**: Sichthöhe 150 → 136 Weltpixel.
+- **4 neue eigene Helden** (die gewünschten Anime-/Marvel-Figuren sind geschützt und wurden nicht übernommen):
+  - Klang (befreie 62): Schallwelle (Nahkampf-Kegel, schiebt weg, zerstört Holz) · Schallschrei (Schaden + 1,5 s Betäubung im Umkreis 110, bricht Ziegel/Holz/Kisten).
+  - Ranke (70): Dornensamen (Schuss, 0,9 s gefesselt) · Wurzelfalle (alle Gegner im Umkreis 130 für 3 s gefesselt, Wurzeln sichtbar).
+  - Splitter (78): Kristallsplitter (3 Pfeile im Fächer) · Kristallspitzen (6 Spitzen schießen nacheinander aus dem Boden).
+  - Spektra (86): Prismastrahl (durchschlägt bis zu 3 Gegner) · Blendblitz (weißer Blitz, alle Gegner im Bild 2,5 s geblendet, Bosse nehmen Schaden).
+- Zusätzlich: Erfolge-Raster mit 5 Spalten, Erfolg „Voller Kader“ zählt jetzt alle Helden, eigene Effekte für die neuen Kräfte (Schallringe, Wurzeln, Kristallspitzen, Prisma-Strahl, Blendung).
+
 ## Geplant / Ideen
+
+- Fahrzeuge und Bosse ebenfalls auf doppelte Pixeldichte umstellen
 
 - Weitere Fahrzeuge (Boot, steuerbarer Heli)
 - Koop-Kombos (z. B. Gravita + Granit), Online-Rangliste für die Tagesmission ist ohne Server nicht möglich
