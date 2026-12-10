@@ -46,7 +46,23 @@ Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen. Vor
   - Stufe 2 Blitzviper ab 3000: Hörner, Blitze, Boost kostet die Hälfte
   - Stufe 3 Sternendrache ab 8000: Flügel, Goldrand, Sternfunkeln, Drachenpanzer (übersteht alle 15 s einen Zusammenstoß oder den Rand, 1,5 s unverwundbar; goldener Ring = bereit)
 - HUD mit Stufe und Fortschrittsbalken, Entwicklungs-Meldung mit Fanfare und Lichtring; Titel zeigt die Kette (unbekannte Stufen als ???), Game-over zeigt erreichte Stufe; beste Stufe in `localStorage`
-- Weitere Entwicklungen folgen
+## Release 1.6 (fertig): 10 Drachenformen + Finale
+
+- `EVOS` hat jetzt 10 Stufen (0–9). Jede Stufe hat Formmerkmale (`l`: fins, horns, bolts, wings, wings4, stars, spikes, flames, heads, aura, rays, galaxy), eine Randfarbe (`rim`) und Werte, die von der vorigen Stufe geerbt werden (`sog`, `boost`, `shield`, `food`):
+  - 0 Glühwurm (0) · 1 Leuchtnatter (1000): Sog ×1,5 · 2 Blitzviper (3000): Boost ½ · 3 Sternendrache (8000): Panzer alle 15 s
+  - 4 Kristallwyrm (14000): Kristallzacken, natürliches Futter ×1,25
+  - 5 Flammenlindwurm (22000): Feuerschweif, Boost ¼
+  - 6 Sturmhydra (32000): drei Köpfe, Panzer alle 10 s
+  - 7 Schattendrache (45000): Schattenaura, 4 Flügel, Sog ×2,2
+  - 8 Sonnendrache (60000): Sonnenkranz, Futter ×1,5
+  - 9 Weltendrache (80000): Galaxie-Körper (Regenbogen), drei Köpfe, Panzer alle 6 s, Futter ×2
+- Futter-Bonus gilt nur für natürliche Lichtpunkte (keine Boost-Spur-Schleife)
+- Wachstum bleibt unbegrenzt. Mit Stufe 9 startet das **Finale**: 2 Minuten Countdown (HUD oben mittig, letzte 10 s pink pulsierend mit Ticks), man wächst weiter; danach Sieg-Bildschirm „Weltendrache!“. Tod im Finale = normales Game over
+- Entwicklung: Zeitlupe 0,6 s, Lichtblitz in der Randfarbe, doppelter Lichtring, „NEU!“ bei erstmals erreichter Form, Fanfare steigt mit der Stufe
+- Ab Stufe 4 spawnen gelegentlich Riesen-KI (20–50 % der Spielermasse, max. 3500 Masse) mit hohen Formen als Beute
+- Drachenbuch (Titel): alle 10 Formen als animierte Vorschau in der eigenen Farbe, unbekannte als Silhouette, Schwellen und Perks
+- `localStorage`: neues Feld `wins` (Finale geschafft), Titel zeigt entdeckte Formen x/10
+- Test-Zugang `window.__nn` (player, state, finalT, EVOS) für den Smoke-Test
 
 ## Release 2 (geplant)
 
