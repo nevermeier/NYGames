@@ -251,6 +251,20 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
 .crow .trk{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
 .crow .trk i{display:block;height:100%;border-radius:5px}
 .crow small{color:var(--mute);text-align:right;font-size:12.5px}
+.panel.wide{grid-column:1/-1}
+.tipc .tk{flex-wrap:wrap}.tipc .tk em.ms{background:transparent;padding:0;margin-left:auto;font-weight:700;white-space:nowrap}
+.mchips{display:flex;gap:6px;flex-wrap:wrap}.mchips i{font-style:normal;font-weight:800;font-size:13px;padding:3px 10px;border-radius:10px;background:var(--bg2);white-space:nowrap}
+.ptab{width:100%;border-collapse:collapse;font-size:14px}
+.ptab th{text-align:right;font-size:12.5px;color:var(--mute);font-weight:800;padding:0 10px 8px;white-space:nowrap}
+.ptab th:first-child,.ptab td:first-child{text-align:left;padding-left:0}
+.ptab td{text-align:right;padding:8px 10px;border-top:1px solid var(--line);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptab td:first-child{display:flex;align-items:center;gap:10px}
+.ptab td svg{width:40px;height:30px;border-radius:8px;flex:none}
+.ptab td i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.ptab td em{font-style:normal;color:#ffb84a;font-size:12px}
+.ptab tbody tr{cursor:pointer}.ptab tbody tr:hover td{background:var(--bg2)}
+.pnote{font-size:12.5px;margin-top:10px}
+.scroll{overflow-x:auto}
 .hist{display:flex;flex-direction:column;gap:18px;padding-bottom:10px}
 .hday h3{font:800 14px Manrope,system-ui,sans-serif;color:var(--mute);margin:0 0 8px}
 .hday ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
@@ -314,6 +328,7 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
     <div class="panels">
       <section class="panel"><h3>Updates pro Tag <small>letzte 14 Tage</small></h3><div id="chart"></div></section>
       <section class="panel"><h3>Pflegebedarf <small>Tage seit dem letzten Update</small></h3><div id="care"></div></section>
+      <section class="panel wide"><h3>Messwerte <small>Smoke-Test auf iPad mini und iPad Pro, CPU 4× gedrosselt</small></h3><div id="perf"></div></section>
     </div>
     <div class="bar"><h2>Verlauf</h2><select class="chip" id="hGame" aria-label="Verlauf nach Spiel filtern"></select></div>
     <div class="hist" id="hist"></div>
@@ -358,6 +373,14 @@ const GAMES=[
  {id:'neonsnake',t:'Neon Snake',d:'Die klassische Schlange in Neon: fressen, wachsen, nicht in sich selbst beißen.',g:'Arcade',p:'1 Spieler',u:'Nh4BavYP2AMk9apm81NYN6',up:'2026-10-16T15:34:57Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-10-16T15:34:57Z", "t": "Letzter veröffentlichter Stand"}],art:'grid',c:['#03140d','#08321f','#39ff9f','#ffe14d'],f:["Klassisches Snake auf 20×20-Feld", "Level steigt mit Punkten, Tempo wird höher", "Durch Wände gehen als Option", "Wischen, Steuerkreuz oder Tasten, Pause", "Rekord wird gespeichert"],i:["Hindernisse und Level-Layouts", "Sonder-Futter mit Effekten", "2 Schlangen gegeneinander", "Bestenliste mit Namen"]},
  {id:'schlaengel',t:'Schlängel-Duell',d:'Schlangen-Duell zu zweit – mit dir geteilt.',g:'Duell',p:'2 Spieler',u:'Y8mpFYfDZHYwaXCYREPBN6',up:'2026-12-09T22:02:46Z',v:'–',n:1,log:[{"v": "–", "at": "2026-12-09T22:02:46Z", "t": "Mit dir geteilt"}],art:'duo',c:['#0f2a1d','#1f5a3a','#a6ff4d','#ff9f43'],shared:true,f:["Schlangen-Duell zu zweit", "Mit dir geteilt – Details liegen beim Ersteller"],i:["Eigene Kopie anlegen und ausbauen", "KI-Gegner für Solo-Spiel"]}
 ];
+/* Messwerte aus dem Smoke-Test (.claude/skills/feature/scripts/perf.js --write), je Spiel eine Zeile.
+   fps/p95: Bilder/s und 95. Perzentil der Frame-Zeit (ms) bei 4x gedrosselter CPU, schlechtester iPad-Viewport;
+   long: lange Aufgaben (>50 ms) in 5 s; small/overlap/clip: zu kleine, überlappende, abgeschnittene Knöpfe; err: JS-Fehler; kb: Dateigröße */
+const PERF={
+ "krawall":{"at":"2026-12-10T23:16:32Z","fps":27,"p95":50,"load":25,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":155,"via":"Mitte angetippt","src":"2026-12-10T21:21:24Z"},
+ "neonfaust":{"at":"2026-12-10T23:16:46Z","fps":56,"p95":33,"load":53,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":127,"via":"Spiel","src":"2026-12-10T02:12:26Z"},
+ "neonnatter":{"at":"2026-12-10T23:17:00Z","fps":11,"p95":133,"load":50,"long":69,"err":0,"small":0,"overlap":0,"clip":0,"kb":125,"via":"Spiel","src":"2026-12-10T22:48:34Z"},
+};
 const BASE='https://claude.ai/artifact/';
 /* Geplante Aufgabe in Claude Code, die pro Auftrag eine neue Sitzung mit dem Repo NYGames startet (siehe claude/bibliothek.md) */
 const TRIGGER='trig_0118cWGpvnJREXDMi9aPpNs3',CCR='Claude Code Remote';
@@ -471,11 +494,28 @@ const TIPS=[
  {k:'Pflege',t:'Kleine Releases',d:'Lieber oft kleine Updates als ein großes: leichter zu prüfen, schneller gemergt, und der Verlauf zeigt genau, was sich wann geändert hat.',w:''},
  {k:'Speicher',t:'Spielstände mitnehmen',d:'Neue Felder im localStorage mit Standardwerten auffüllen statt den Schlüssel zu wechseln. So geht beim Update kein Fortschritt verloren.',w:'Speicherstand: neue Felder mit Standardwerten, alte Stände migrieren, Export/Import'}
 ];
+/* Befunde aus den Messwerten, nach Dringlichkeit sortiert */
+/* alt: das Live-Spiel ist neuer als der gemessene Quellstand im Repo */
+const perfOld=(g,p)=>Date.parse(g.up)>Date.parse(p.src||p.at)+3e5;
+function findings(){
+  const F=[];
+  own().forEach(g=>{const p=PERF[g.id];if(!p)return;const old=perfOld(g,p),f=old?.6:1,
+    m=[`${p.fps} fps`,`p95 ${p.p95} ms`,...(p.long?[`${p.long} Ruckler`]:[])];
+    if(p.err)F.push({sev:(100+p.err)*f,k:'Fehler',g,old,p,m:[`${p.err} Fehler`],t:`${g.t}: ${p.err} JS-${p.err==1?'Fehler':'Fehler'} im Test`,d:`Beim Start auf dem iPad-Viewport ist ${p.err==1?'ein Skriptfehler':p.err+' Skriptfehler'} aufgetreten. Fehler zuerst beheben, sonst bleiben Spielstände oder Bedienung hängen.`,w:'Fehler beheben: JS-Fehler aus dem Smoke-Test finden und beseitigen'});
+    if(p.fps<50)F.push({sev:(60+50-p.fps)*f,k:'Leistung',g,old,p,m,t:`${g.t} ruckelt auf älteren iPads`,d:`Nur ${p.fps} fps bei 4× gedrosselter CPU, die langsamsten 5 % der Bilder brauchen ${p.p95} ms (Ziel: 17 ms)${p.long?`, dazu ${p.long} lange Aufgaben über 50 ms in 5 Sekunden`:''}. Typische Hebel: Hintergründe vorrendern, shadowBlur ersetzen, Partikel deckeln, keine Objekte pro Frame erzeugen.`,w:`Leistung: von ${p.fps} auf 60 fps bei 4× gedrosselter CPU (Smoke-Test-Messung, p95 ${p.p95} ms${p.long?`, ${p.long} lange Aufgaben`:''}) – Hintergründe vorrendern, shadowBlur ersetzen, Partikel deckeln, Allokationen pro Frame vermeiden`});
+    const tp=p.small+p.overlap+p.clip;
+    if(tp)F.push({sev:(30+tp)*f,k:'Touch',g,old,p,m:[`${p.small} zu klein`,`${p.overlap} überlappend`,`${p.clip} abgeschnitten`],t:`${g.t}: ${tp} Touch-${tp==1?'Problem':'Probleme'}`,d:`${p.small} Knöpfe unter 44 px, ${p.overlap} überlappen, ${p.clip} Beschriftungen passen ohne Webfont nicht. Auf dem iPad führt das zu Fehltipps.`,w:'iPad-Bedienung: zu kleine, überlappende und abgeschnittene Knöpfe aus dem Smoke-Test beheben'});
+    if(p.kb>400)F.push({sev:20*f,k:'Größe',g,old,p,m:[`${p.kb} KB`],t:`${g.t} ist ${p.kb} KB groß`,d:'Große Seiten laden unterwegs spürbar langsamer. Wiederholte Daten in Tabellen auslagern, Grafiken prozedural erzeugen.',w:'Dateigröße verkleinern: Daten in Tabellen, Grafiken prozedural'});
+  });
+  return F.sort((a,b)=>b.sev-a.sev);
+}
 function dailyTips(){
   const now=new Date(),doy=Math.floor((dayStart(now)-new Date(now.getFullYear(),0,0))/DAY);
   const O=own(),repo=O.filter(g=>g.repo).sort((a,b)=>a.up.localeCompare(b.up));
+  const L=findings().slice(0,2);
   const base=TIPS[doy%TIPS.length],tg=base.w?repo[doy%Math.max(1,repo.length)]:null;
-  const L=[{main:1,k:base.k,t:base.t,d:base.d+(tg?` Heute passt es gut zu ${tg.t}.`:''),g:tg,w:base.w}];
+  L.push({k:base.k,t:base.t,d:base.d+(tg?` Heute passt es gut zu ${tg.t}.`:''),g:tg,w:base.w});
+  L[0].main=1;
   const stale=[...O].sort((a,b)=>a.up.localeCompare(b.up))[0];
   if(stale){const n=daysSince(stale.up);L.push({k:'Pflege',t:`${stale.t}: ${n} Tage ohne Update`,d:`Zuletzt ${fullTime(stale.up)} (${vlab(stale)||'ohne Version'}). Naheliegender nächster Schritt: ${(stale.i||[])[0]||'ein iPad-Optimierungs-Check'}.`,g:stale,w:(stale.i||[])[0]||'iPad-Optimierungs-Check: Leistung, Touch, Layout'})}
   const noRepo=O.filter(g=>!g.repo);
@@ -485,7 +525,7 @@ function dailyTips(){
 }
 function renderTips(){
   $('#tipDate').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
-  $('#tips').innerHTML=dailyTips().map(x=>`<article class="tipc${x.main?' main':''}"><span class="tk">${x.main?'✦ Tipp des Tages':'Tipp'}<em>${esc(x.k)}</em></span><b>${esc(x.t)}</b><p>${esc(x.d)}</p>${x.g&&x.w?`<button class="btn${x.main?' pri':''}" data-tipgame="${x.g.id}" data-tipwish="${esc(x.w)}">Als Auftrag für ${esc(x.g.t)}</button>`:''}</article>`).join('');
+  $('#tips').innerHTML=dailyTips().map(x=>`<article class="tipc${x.main?' main':''}"><span class="tk">${x.main?'✦ Tipp des Tages':'Tipp'}<em>${esc(x.k)}</em>${x.p?`<em class="ms" title="Smoke-Test ${fullTime(x.p.at)}">gemessen ${when(x.p.at)}${x.old?' · alter Stand':''}</em>`:''}</span><b>${esc(x.t)}</b>${x.m?`<span class="mchips">${x.m.map(c=>`<i>${esc(c)}</i>`).join('')}</span>`:''}<p>${esc(x.d)}</p>${x.g&&x.w?`<button class="btn${x.main?' pri':''}" data-tipgame="${x.g.id}" data-tipwish="${esc(x.w)}">Als Auftrag für ${esc(x.g.t)}</button>`:''}</article>`).join('');
 }
 function renderKpis(){
   const O=own(),A=allLog(),wk=A.filter(x=>Date.now()-Date.parse(x.at)<7*DAY);
@@ -519,7 +559,14 @@ function renderHist(){
   $('#hist').innerHTML=days.map(d=>`<div class="hday"><h3>${dl(d.k)} · ${d.L.length} ${d.L.length==1?'Update':'Updates'}</h3><ol>${d.L.map((x,i)=>`<li><a class="hitem" href="${href(x.g)}" data-id="${x.g.id}">${icon(x.g,'h'+d.k+i)}<div><b>${esc(x.g.t)}${x.v!='–'?`<em>v${esc(x.v)}</em>`:''}</b><p>${esc(x.t)}</p></div><time datetime="${x.at}">${hm(new Date(x.at))}</time></a></li>`).join('')}</ol></div>`).join('')
     +(A.length>histN?`<button class="btn hmore" id="hMore">Ältere Updates zeigen (${A.length-histN})</button>`:'')||'<div class="empty">Noch keine Updates.</div>';
 }
-function renderCloud(){if($('#pCloud').hidden)return;renderTips();renderKpis();renderChart();renderCare();renderHist()}
+function renderPerf(){
+  const R=own().filter(g=>PERF[g.id]).map(g=>({g,p:PERF[g.id]})).sort((a,b)=>a.p.fps-b.p.fps);
+  const col=(v,good,ok,inv)=>(inv?v<=good:v>=good)?'#3ecf8e':(inv?v<=ok:v>=ok)?'#ffb84a':'#ff5d5d';
+  const miss=own().filter(g=>!PERF[g.id]).length;
+  $('#perf').innerHTML=R.length?`<div class="scroll"><table class="ptab"><thead><tr><th>Spiel</th><th>fps</th><th>p95</th><th>Ruckler</th><th>Touch</th><th>Fehler</th><th>Größe</th><th>Gemessen</th></tr></thead><tbody>${R.map(({g,p})=>{const tp=p.small+p.overlap+p.clip;return `<tr data-edit="${g.id}" title="${esc(g.t)} verbessern"><td>${icon(g,'pf'+g.id)}<b>${esc(g.t)}</b></td><td><i style="background:${col(p.fps,55,40)}"></i>${p.fps}</td><td>${p.p95} ms</td><td>${p.long}</td><td>${tp?`<i style="background:#ffb84a"></i>${tp}`:'ok'}</td><td>${p.err?`<i style="background:#ff5d5d"></i>${p.err}`:'0'}</td><td>${p.kb} KB</td><td title="Quellstand ${fullTime(p.src||p.at)}">${when(p.at)}${perfOld(g,p)?' <em>alt</em>':''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="hint">Noch keine Messwerte.</p>';
+  $('#perf').insertAdjacentHTML('beforeend',`<p class="hint pnote">Gemessen: ${R.length} von ${own().length} Spielen (nur Spiele mit Quelle im Repo${miss?`, ${miss} fehlen noch`:''}). fps und p95 bei 4× gedrosselter CPU als Näherung an ein älteres iPad; Ziel 60 fps und p95 ≤ 17 ms. „alt“: gemessen wurde ein Quellstand von vor dem letzten Live-Update. Neue Werte liefert jeder „Verbessern“-Auftrag.</p>`);
+}
+function renderCloud(){if($('#pCloud').hidden)return;renderTips();renderKpis();renderChart();renderCare();renderPerf();renderHist()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const t=st.tab=='cloud'?'games':'cloud';setTab(t);$(t=='cloud'?'#tCloud':'#tGames').focus()}});
 $('#peek').addEventListener('click',e=>{e.preventDefault();setTab('cloud',1)});
@@ -674,7 +721,7 @@ function buildPrompt(){
   }
   if(done.length)L.push('','Schon geklärt (aus der Spielebibliothek):',...done);
   L.push('','Prüfe selbst anhand dieses Auftrags und der geklärten Punkte, was für ein wirklich gutes Ergebnis noch offen ist, und stell so viele Rückfragen wie dafür nötig (gebündelt, nichts doppelt).');
-  L.push(sh.mode=='edit'?`Danach in der Spielebibliothek (games/bibliothek/index.html) beim Eintrag ${g.id} die Version erhöhen (aktuell ${g.v}), n um 1 erhöhen, up auf jetzt setzen, einen log-Eintrag vorn anfügen sowie f und i anpassen – im Repo und in der Live-Bibliothek (dort nur diese Zeile per edit_version ändern, nie die ganze Seite neu veröffentlichen).`:'Nach dem Veröffentlichen das Spiel in die Spielebibliothek eintragen (games/bibliothek/index.html, Array GAMES) – im Repo und in der Live-Bibliothek (dort nur die neue Zeile per edit_version einfügen).');
+  L.push(sh.mode=='edit'?`Danach in der Spielebibliothek (games/bibliothek/index.html) beim Eintrag ${g.id} die Version erhöhen (aktuell ${g.v}), n um 1 erhöhen, up auf jetzt setzen, einen log-Eintrag vorn anfügen, f und i anpassen und die Messwerte in PERF mit .claude/skills/feature/scripts/perf.js erneuern – im Repo und in der Live-Bibliothek (dort nur diese Zeile per edit_version ändern, nie die ganze Seite neu veröffentlichen).`:'Nach dem Veröffentlichen das Spiel in die Spielebibliothek eintragen (games/bibliothek/index.html, Array GAMES) – im Repo und in der Live-Bibliothek (dort nur die neue Zeile per edit_version einfügen).');
   L.push('Zum Schluss: alles committen, pushen, einen Pull Request gegen den Standard-Branch erstellen und ihn mergen.');
   return L.join('\n');
 }
