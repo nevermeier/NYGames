@@ -36,6 +36,12 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Die Feature-Liste geht in die Rückfragen an Claude und in den Auftrag ein („Schon eingebaut (laut Bibliothek)“).
 - Quellen für `f`: Projekt-Docs (Neonfaust, Neonnatter), `claude:search`-Beschreibungen und Menütexte der Artifacts (Stand 10.12.2026). Schlängel-Duell ist nur geteilt, Details unbekannt.
 
+## Release 4.1 (fertig): Dark Mode
+
+- Standard ist dunkel. Der Mond-Knopf im Kopf schaltet Dunkel → Hell → Wie das System; die Wahl wird gespeichert (`localStorage` `nygames.lib.theme`).
+- Das Theme wird schon im `<head>` gesetzt (kein Aufblitzen) und gegen das `data-theme` des Viewers gehalten; bei „Wie das System“ gilt wieder die Vorgabe des Viewers bzw. des Geräts.
+- Dunkle Palette etwas tiefer (#15101c), Schatten über `--shadow` je Theme, `theme-color` passend.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
