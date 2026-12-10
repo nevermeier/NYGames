@@ -90,6 +90,13 @@ Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen. Vor
 - **Hintergrund**: dunkelblaue Arena mit feinen Waben (nur im Sichtbereich gezeichnet, blendet beim Herauszoomen aus), Nebelwolken als eine vorgerenderte Textur, dunkler Randsaum, Rand mit Leuchtband und wandernden Lichtern, Sternenfeld mit Parallaxe außerhalb der Arena, Vignette per CSS
 - **Spielgefühl**: Kamera schaut in Fahrtrichtung voraus und zoomt beim Boost leicht heraus; Richtungspfeil vor dem Kopf beim Lenken; 2,5 s Startschutz als Schutzblase (Unverwundbarkeit allgemein als Blase statt Flackern); Panzer-bereit-Ring gestrichelt und rotierend; Krone ohne teures shadowBlur; Namen nur bei ausreichendem Zoom
 
+## Release 1.9 (fertig): Fähigkeiten wachsen mit, mehr Körperdetails, schnelleres Wachstum
+
+- **Grundfähigkeiten je Stufe** (`GROW`, zusätzlich zum Art-Vorteil, zweiter Durchgang nach dem Erben): Tempo +1,2 %, Wendigkeit +2 %, Futter-Sog +5 %, Wachstum (natürliche Lichtpunkte) +8 %, Boost-Kosten −2,5 % je Stufe
+- **Sichtbar**: Karte „Fähigkeiten verbessert“ unten mittig bei jeder Entwicklung (Balken alt grün → neu gelb, Zuwachs in %, 4,2 s); Pause zeigt alle Fähigkeiten der aktuellen Form (`ABIL`, `abilRows`); gestrichelter Ring um den Spielerkopf zeigt die Sog-Reichweite; Hinweis im Schlangenbuch
+- **Schneller größer**: Dicke `rad = 8 + 6,6·ln(1 + m/11)`, je Stufe zusätzlich +3,5 % (`radOf`), Dicke passt sich schneller an (dt·4); Länge `m<600: 50 + 3,8·m`, sonst `2330 + 3,8·(m−600)^0,86`; natürliche Lichtpunkte ×1,25 für alle
+- **Mehr Körperdetails**: Drache mit laufenden Beinen und Krallen (ab 2: ein Paar, ab 4: zwei, ab 7: drei), Mähne am Hals (ab 5, ab 8 golden), Randschuppen (ab 3), helle Bauchwinkel (ab 4), Leuchtkristalle auf dem Rücken (ab 6); Gift: Randschuppen (ab 5), leuchtende Giftdrüsen (ab 3); Sand: Randschuppen (ab 2); Ranke: Moosflecken (ab 4); Techno: leuchtende Kernleitung (ab 5); alle Arten ab Stufe 4: Energiepuls läuft vom Kopf zum Schwanz, schneller je Stufe
+
 ## Release 2 (geplant)
 
 - KI-Charaktere: Jäger, Sammler, Einkreiser, Feigling
