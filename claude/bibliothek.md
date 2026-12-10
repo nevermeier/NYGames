@@ -57,6 +57,15 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Sitzungslink: Die Antwort von `fire_trigger` liefert `cse_…`; die Bibliothek baut daraus `https://claude.ai/code/session_…`.
 - Start-Hinweis nennt den Sitzungstitel „⚡ NYGames: Auftrag aus der Spielebibliothek“ und warnt vor Doppelstarts.
 
+### 5.2 Auftrags-Dashboard
+- Statt der einfachen Auftragsliste: drei Spalten **Läuft gerade / Noch offen / Schon erledigt** mit Zählern.
+- **Läuft:** gestartete Aufträge, Laufzeit, Fortschrittsbalken (Gestartet → In Arbeit → Veröffentlicht → PR & Merge), Link zur Sitzung.
+- **Offen:** gespeicherte Entwürfe (Weiter → Dialog) und Aufträge ohne Abschluss nach 3 Std. oder mit fehlgeschlagenem Lauf.
+- **Erledigt:** Aufträge, deren Spiel in `GAMES` ein `up` nach dem Startzeitpunkt hat (neue Version + log-Text), dazu bis zu 3 weitere Updates der letzten 48 Std.
+- Status kommt aus `localStorage` (Aufträge mit `sid`, `skill`, `known`), dem letzten Lauf der geplanten Aufgabe (`list_triggers`, alle 60 s solange etwas läuft) und der Bibliotheksversion. Fehlt die Sitzungs-ID, wird sie über die Startzeit (±3 Min) dem letzten Lauf zugeordnet.
+- Capability: `mcp` Claude Code Remote mit `fire_trigger` und `list_triggers`.
+- Sitzungen ändern die Live-Bibliothek nur noch zeilenweise (edit_version), weil sich parallele Sitzungen sonst gegenseitig überschreiben.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
