@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NY Games Bibliothek</title>
+<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele. Jedes Spiel erscheint als illustrierte Cover-Kachel, ein Tipp öffnet sofort die neueste Version. Mit Suche, Filtern nach Genre und Spielerzahl, Favoriten und Weiterspielen-Leiste, gestaltet wie der Startbildschirm einer modernen Spielkonsole.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: der Startbildschirm einer eigenen Spielkonsole – ruhig, satt, Lust aufs Spielen
+   IDEA: ein Regal voller Spiel-Cover, das große vorne ist das, was man zuletzt gespielt hat
+   PICTURE: Hero-Cover des zuletzt gespielten Spiels, darunter illustrierte Cover-Kacheln
+   COLOUR and TYPE: tiefes Pflaume #1a1322, Koralle #ff6b4a als Akzent, jedes Cover in eigenen Farben; Unbounded + Manrope
+   LAYOUT: Kopf mit Suche, Hero, Filterchips, Raster aus Covern (4/3/2 Spalten) */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3eee9,#1a1322);--bg2:light-dark(#e8e1da,#241a2f);--card:light-dark(#fff,#2b2037);
+  --ink:light-dark(#1d1424,#f6eff3);--mute:light-dark(#6c6070,#b4a6ba);--line:light-dark(#dcd2ca,#3a2d48);
+  --acc:#ff6b4a;--acc2:light-dark(#d9482a,#ff8a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,.ttl{font-family:Unbounded,Manrope,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+header{display:flex;align-items:center;gap:16px;padding:22px 0 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto}
+.logo svg{width:44px;height:44px;flex:none}
+.logo h1{font-size:22px}
+.logo small{display:block;color:var(--mute);font-size:13px;font-weight:700}
+.search{position:relative;flex:1 1 260px;max-width:380px}
+.search input{width:100%;height:48px;border-radius:24px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  font:600 16px Manrope,system-ui,sans-serif;padding:0 18px 0 46px;outline:none}
+.search input:focus-visible{border-color:var(--acc)}
+.search svg{position:absolute;left:16px;top:14px;width:20px;height:20px;color:var(--mute)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--card);
+  box-shadow:0 20px 50px -24px rgba(0,0,0,.45);text-decoration:none;min-height:340px}
+.hero .art{position:relative;min-height:260px}
+.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.kick{font-size:13px;font-weight:800;color:var(--acc2)}
+.hero h2{font-size:clamp(32px,4.4vw,52px)}
+.hero p{margin:0;color:var(--mute);max-width:46ch}
+.play{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;height:52px;padding:0 26px;border-radius:26px;background:var(--acc);color:#1a1322;
+  font-weight:800;font-size:17px;margin-top:6px;transition:transform .15s}
+.play svg{width:18px;height:18px}
+.hero:hover .play,.hero:active .play{transform:scale(1.04)}
+
+/* Weiterspielen */
+.recent{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 6px;margin-top:18px;scrollbar-width:none}
+.recent::-webkit-scrollbar{display:none}
+.mini{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:30px;background:var(--card);
+  border:1.5px solid var(--line);text-decoration:none;font-weight:800;font-size:15px;min-height:52px}
+.mini svg{width:40px;height:40px;border-radius:50%;flex:none}
+
+/* Filter */
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:34px 0 18px}
+.bar h2{font-size:26px;margin-right:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);
+  font:700 15px Manrope,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select.chip{appearance:none;-webkit-appearance:none;padding-right:34px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center}
+
+/* Raster */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-bottom:20px}
+.card{position:relative;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 10px 28px -18px rgba(0,0,0,.5);
+  transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(0,0,0,.6)}
+.card:active{transform:scale(.98)}
+.card a.cov{display:block;position:relative;aspect-ratio:4/3;text-decoration:none}
+.card a.cov svg{position:absolute;inset:0;width:100%;height:100%}
+.card a.cov::after{content:"";position:absolute;inset:0}
+.card .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .ttl{font-size:17px;font-weight:600;line-height:1.15}
+.card .ttl a{text-decoration:none}
+.card .ttl a::after{content:"";position:absolute;inset:0;z-index:1}
+.card p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--bg2);color:var(--mute);white-space:nowrap}
+.tag.new{background:var(--acc);color:#1a1322}
+.fav{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(20,12,28,.45);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fav svg{width:22px;height:22px}
+.fav[aria-pressed=true]{color:var(--acc)}
+.fav[aria-pressed=true] path{fill:currentColor}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mute);font-weight:700}
+.empty button{margin-top:12px}
+footer{color:var(--mute);font-size:13px;padding:10px 0 40px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero{grid-template-columns:1fr}.hero .art{min-height:220px}}
+@media(max-width:600px){.search{max-width:none;flex-basis:100%}.card p{display:none}.bar h2{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#ff6b4a"/><rect x="8" y="14" width="28" height="18" rx="9" fill="#1a1322"/><circle cx="16" cy="23" r="3" fill="#ff6b4a"/><circle cx="28" cy="21" r="2" fill="#ffd166"/><circle cx="31" cy="25" r="2" fill="#7ce0c3"/></svg>
+      <div><h1>NY Games</h1><small id="count">Spielebibliothek</small></div>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Spiel suchen" autocomplete="off" aria-label="Spiel suchen"></label>
+  </header>
+
+  <a class="hero" id="hero" href="#"></a>
+  <div class="recent" id="recent" aria-label="Zuletzt gespielt"></div>
+
+  <div class="bar">
+    <h2>Alle Spiele</h2>
+    <div class="chips" id="chips"></div>
+    <select class="chip" id="sort" aria-label="Sortierung">
+      <option value="new">Neueste zuerst</option>
+      <option value="played">Zuletzt gespielt</option>
+      <option value="az">A bis Z</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <span>Ein Tipp öffnet immer die aktuelle Version des Spiels.</span>
+    <span>Favoriten und „Zuletzt gespielt“ bleiben auf diesem iPad gespeichert.</span>
+  </footer>
+</div>
+
+<script>
+{
+/* Spiele-Katalog. Neues Spiel = neuer Eintrag. url = Artifact-Link ohne Version → öffnet immer die neueste Fassung.
+   art: Motiv des Covers, c: [Hintergrund oben, unten, Motivfarbe, Akzent] */
+const GAMES=[
+ {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte, wachse endlos und lass die KI-Schlangen gegen dich prallen.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',at:'2026-12-10',art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8']},
+ {id:'neonfaust',t:'Neonfaust',d:'Stickman-Kampfkunst mit 10 Stilen, Kombos, Bossen, Strecken-Modus und Koop zu zweit.',g:'Kampf',p:'1–2 Spieler',u:'AWPQWzmPgSavANSFJay2Gg',at:'2026-12-10',art:'fist',c:['#2a0a2e','#6b1240','#ff4f7b','#ffd166']},
+ {id:'pixelkart',t:'Pixel-Kart Duell',d:'Kart-Rennen in Pixel-Optik mit Drifts, Schanzen und 13 Waffen – auch zu zweit auf zwei iPads.',g:'Rennen',p:'1–2 Spieler',u:'9AYE2rPZiNYA9CgWGptwwA',at:'2026-12-09',art:'kart',c:['#3aa655','#1d6b3a','#ff5a3c','#fff3b0']},
+ {id:'moorvogel',t:'Moorvogel-Jagd',d:'Jagdduell am Küchentisch: zwei Reviere Rücken an Rücken, runde Moorvögel und seltene Leuchttiere.',g:'Duell',p:'2 Spieler',u:'7EArp6cQL365tBtaM8WT7Q',at:'2026-12-09',art:'bird',c:['#7cc8ff','#bfe8ff','#5c3b2e','#ff9f43']},
+ {id:'strichlegion',t:'Strich-Legion',d:'Echtzeit-Strategie mit Strichmännchen-Armeen, Schmiede, Feldzug und Titanen-Bossen.',g:'Strategie',p:'1 Spieler',u:'Pa67ops6bKcgNYgu1jS3RG',at:'2026-12-09',art:'castle',c:['#ffb86b','#ff7e5f','#3b2a4a','#fff1d6']},
+ {id:'bombenkrater',t:'Bombenkrater',d:'Bomben legen, Wände sprengen: Duell gegenüber am selben iPad, jeder an seiner Kante.',g:'Duell',p:'2 Spieler',u:'1fY9fMr2SULeGBBUm8cFcG',at:'2026-12-08',art:'bomb',c:['#d3a76b','#a8743e','#12141c','#ff5a3c']},
+ {id:'blaulicht',t:'Blaulicht City',d:'Verfolgungsjagd in der Stadt aus der Vogelperspektive – zwei Spieler, Orange gegen Cyan.',g:'Duell',p:'2 Spieler',u:'QkYkWthG96mBm2U9MYPk4w',at:'2026-11-29',art:'siren',c:['#2d3340','#4a5263','#2f9bff','#ff3b3b']},
+ {id:'hasenkrater',t:'Hasenkrater',d:'Comic-Artillerie mit Hasen-Teams: Wind beachten, Waffe wählen, Krater sprengen.',g:'Strategie',p:'1–2 Spieler',u:'LbLLoQTRkKpFP4iK8UAHLo',at:'2026-10-16',art:'bunny',c:['#5fb8ff','#a8dcff','#ffffff','#ff7eb6']},
+ {id:'neoninvasion',t:'Neon Invasion',d:'Klassischer Weltraum-Abwehrkampf gegen Wellen von Neon-Eindringlingen.',g:'Arcade',p:'1 Spieler',u:'TZZ3bb5zfXDYdMHqbrghhu',at:'2026-10-16',art:'invader',c:['#06000e','#1c0640','#b45cff','#3cf0ff']},
+ {id:'neonarena',t:'Neon Arena',d:'Schnelle Arena-Action im dunklen Neon-Look.',g:'Arcade',p:'1 Spieler',u:'KdJjTgqcWLzt9PbQKsMJVy',at:'2026-10-16',art:'ring',c:['#0a0020','#2a0a55','#ff3ecf','#ffe14d']},
+ {id:'neonasteroids',t:'Neon Asteroids',d:'Steuere dein Schiff durchs Asteroidenfeld und zerschieße die Brocken.',g:'Arcade',p:'1 Spieler',u:'3yAEj3bt3akmNYqJXSbGn2',at:'2026-10-16',art:'rock',c:['#020814','#0b2346','#5cf2ff','#ff8a3c']},
+ {id:'neonttt',t:'Neon Tic Tac Toe',d:'Drei in einer Reihe, leuchtend – schnell eine Runde zwischendurch.',g:'Denken',p:'1–2 Spieler',u:'Ngwcc35xQ9rXr7cFTBTs74',at:'2026-10-16',art:'ttt',c:['#0d0b26','#2b1460','#ff4fd8','#3cf0ff']},
+ {id:'neonsnake',t:'Neon Snake',d:'Die klassische Schlange in Neon: fressen, wachsen, nicht in sich selbst beißen.',g:'Arcade',p:'1 Spieler',u:'Nh4BavYP2AMk9apm81NYN6',at:'2026-10-16',art:'grid',c:['#03140d','#08321f','#39ff9f','#ffe14d']},
+ {id:'schlaengel',t:'Schlängel-Duell',d:'Schlangen-Duell zu zweit – mit dir geteilt.',g:'Duell',p:'2 Spieler',u:'Y8mpFYfDZHYwaXCYREPBN6',at:'2026-12-09',art:'duo',c:['#0f2a1d','#1f5a3a','#a6ff4d','#ff9f43'],shared:true}
+];
+const BASE='https://claude.ai/artifact/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* lokaler Speicher (Favoriten, zuletzt gespielt, Filter) */
+const KEY='nygames.lib.v1';
+let st={fav:[],played:{},filter:'Alle',sort:'new'};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* Cover-Motive als SVG */
+const MOT={
+ snake:(a,b)=>`<path d="M40 200 C 90 120, 150 250, 200 170 S 300 90, 340 140" fill="none" stroke="${a}" stroke-width="26" stroke-linecap="round"/><circle cx="340" cy="140" r="22" fill="${a}"/><circle cx="348" cy="133" r="5" fill="#111"/>${[60,120,260,300,90].map((x,i)=>`<circle cx="${x}" cy="${60+i*37%120}" r="6" fill="${b}"/>`).join('')}`,
+ fist:(a,b)=>`<circle cx="200" cy="150" r="96" fill="none" stroke="${b}" stroke-width="5" opacity=".5"/><g stroke="${a}" stroke-width="12" stroke-linecap="round" fill="none"><circle cx="170" cy="70" r="18"/><path d="M170 90 L160 170 L120 240 M160 170 L210 230 M165 110 L230 100 L290 80 M165 115 L120 150"/></g><circle cx="300" cy="78" r="20" fill="${b}"/>`,
+ kart:(a,b)=>`<rect x="0" y="210" width="400" height="90" fill="#555"/><g fill="${b}">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*50}" y="248" width="26" height="8"/>`).join('')}</g><rect x="120" y="150" width="160" height="56" rx="16" fill="${a}"/><rect x="170" y="120" width="60" height="40" rx="12" fill="${a}"/><circle cx="150" cy="212" r="22" fill="#1a1322"/><circle cx="250" cy="212" r="22" fill="#1a1322"/><circle cx="200" cy="128" r="14" fill="${b}"/>`,
+ bird:(a,b)=>`<circle cx="320" cy="70" r="30" fill="#fff3b0"/><path d="M0 230 Q 100 170 200 220 T 400 200 V300 H0Z" fill="#5ab55a"/><path d="M290 230 v-70 l12-4 v74z" fill="#fff"/><g transform="translate(160 130)"><ellipse rx="56" ry="48" fill="${a}"/><circle cx="22" cy="-12" r="10" fill="#fff"/><circle cx="25" cy="-12" r="5" fill="#111"/><path d="M48 0 l26 8 l-26 8z" fill="${b}"/><path d="M-20 0 q-30 -30 -10 -50 q20 20 10 50" fill="${b}"/></g>`,
+ castle:(a,b)=>`<path d="M0 240 H400 V300 H0Z" fill="${a}" opacity=".6"/><g fill="${a}"><rect x="40" y="120" width="90" height="130"/><rect x="40" y="100" width="18" height="24"/><rect x="76" y="100" width="18" height="24"/><rect x="112" y="100" width="18" height="24"/><rect x="270" y="120" width="90" height="130"/><rect x="270" y="100" width="18" height="24"/><rect x="306" y="100" width="18" height="24"/><rect x="342" y="100" width="18" height="24"/></g><g stroke="${b}" stroke-width="6" stroke-linecap="round" fill="none">${[170,200,230].map(x=>`<circle cx="${x}" cy="190" r="8"/><path d="M${x} 198 v24 l-10 18 M${x} 222 l10 18 M${x} 206 l14 -16"/>`).join('')}</g>`,
+ bomb:(a,b)=>`<g fill="rgba(0,0,0,.12)">${[0,1,2,3,4].map(i=>`<rect x="${i*90-20}" y="${i%2?40:200}" width="60" height="60" rx="8"/>`).join('')}</g><circle cx="190" cy="170" r="74" fill="${a}"/><circle cx="165" cy="145" r="18" fill="#fff" opacity=".25"/><rect x="180" y="84" width="22" height="20" rx="4" fill="${a}"/><path d="M191 86 q 20 -40 50 -30" stroke="#5a4232" stroke-width="6" fill="none"/><circle cx="244" cy="56" r="14" fill="${b}"/><circle cx="244" cy="56" r="6" fill="#fff3b0"/>`,
+ siren:(a,b)=>`<g fill="rgba(255,255,255,.08)">${[0,1,2,3].map(i=>`<rect x="${20+i*100}" y="20" width="70" height="70" rx="6"/><rect x="${20+i*100}" y="210" width="70" height="70" rx="6"/>`).join('')}</g><rect x="0" y="120" width="400" height="60" fill="rgba(0,0,0,.25)"/><rect x="130" y="110" width="150" height="80" rx="18" fill="#f4f4f4"/><rect x="180" y="96" width="24" height="18" rx="5" fill="${a}"/><rect x="206" y="96" width="24" height="18" rx="5" fill="${b}"/><path d="M192 96 L120 20 L170 20Z" fill="${a}" opacity=".35"/><path d="M218 96 L290 20 L240 20Z" fill="${b}" opacity=".35"/>`,
+ bunny:(a,b)=>`<path d="M0 220 Q 80 160 160 210 Q 240 260 320 200 Q 370 170 400 190 V300 H0Z" fill="#5bd15b"/><circle cx="300" cy="230" r="34" fill="#2a8a3a"/><g transform="translate(150 160)"><ellipse cx="-14" cy="-70" rx="12" ry="38" fill="${a}"/><ellipse cx="14" cy="-74" rx="12" ry="40" fill="${a}"/><ellipse cx="14" cy="-74" rx="5" ry="28" fill="${b}"/><circle r="40" fill="${a}"/><circle cx="14" cy="-6" r="6" fill="#1d2340"/><circle cx="24" cy="8" r="5" fill="${b}"/></g><path d="M200 140 q 60 -60 120 -30" stroke="#1d2340" stroke-width="4" stroke-dasharray="8 8" fill="none"/>`,
+ invader:(a,b)=>{const px='0010000010000010001000001111111000110111011011111111111101111111011010000010100011011000';let r='';for(let i=0;i<px.length;i++)if(px[i]=='1')r+=`<rect x="${110+(i%11)*16}" y="${70+Math.floor(i/11)*16}" width="16" height="16" fill="${a}"/>`;return r+`<rect x="196" y="250" width="8" height="30" fill="${b}"/><path d="M170 290 h60 l-12 -18 h-36z" fill="${b}"/>`},
+ ring:(a,b)=>`<circle cx="200" cy="150" r="110" fill="none" stroke="${a}" stroke-width="8"/><circle cx="200" cy="150" r="70" fill="none" stroke="${a}" stroke-width="3" opacity=".5"/><path d="M200 150 l40 -60 M200 150 l-70 20 M200 150 l20 70" stroke="${b}" stroke-width="5"/><circle cx="200" cy="150" r="16" fill="${b}"/><circle cx="240" cy="90" r="8" fill="${a}"/><circle cx="130" cy="170" r="8" fill="${a}"/><circle cx="220" cy="220" r="8" fill="${a}"/>`,
+ rock:(a,b)=>`${[[90,90,40],[300,80,28],[310,220,46],[120,230,22]].map(([x,y,r])=>`<path d="M${x-r} ${y} l${r*.4} ${-r*.9} l${r*.9} ${-r*.1} l${r*.7} ${r*.6} l${-r*.1} ${r*.9} l${-r*.8} ${r*.4}z" fill="none" stroke="${a}" stroke-width="5"/>`).join('')}<path d="M200 130 l26 60 l-26 -14 l-26 14z" fill="none" stroke="${b}" stroke-width="6" stroke-linejoin="round"/><path d="M200 130 v-70" stroke="${b}" stroke-width="4" stroke-dasharray="10 10"/>`,
+ ttt:(a,b)=>`<g stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-linecap="round"><path d="M160 50 v200 M240 50 v200 M100 110 h200 M100 190 h200"/></g><g stroke="${a}" stroke-width="12" stroke-linecap="round"><path d="M112 62 l36 36 M148 62 l-36 36 M192 142 l36 36 M228 142 l-36 36 M252 222 l36 36 M288 222 l-36 36"/></g><circle cx="270" cy="80" r="22" fill="none" stroke="${b}" stroke-width="10"/><circle cx="130" cy="230" r="22" fill="none" stroke="${b}" stroke-width="10"/><path d="M100 50 L310 270" stroke="#fff" stroke-width="5" opacity=".7"/>`,
+ grid:(a,b)=>`<g fill="rgba(255,255,255,.05)">${Array.from({length:60},(_,i)=>`<rect x="${(i%10)*40+4}" y="${Math.floor(i/10)*40+34}" width="32" height="32" rx="4"/>`).join('')}</g><g fill="${a}">${[[2,5],[3,5],[4,5],[5,5],[5,4],[5,3],[6,3],[7,3]].map(([x,y])=>`<rect x="${x*40+4}" y="${y*40+34}" width="32" height="32" rx="6"/>`).join('')}</g><circle cx="${7*40+20}" cy="${1*40+50}" r="13" fill="${b}"/>`,
+ duo:(a,b)=>`<path d="M30 220 C 100 120, 150 260, 200 150" fill="none" stroke="${a}" stroke-width="24" stroke-linecap="round"/><path d="M370 80 C 300 180, 250 40, 200 150" fill="none" stroke="${b}" stroke-width="24" stroke-linecap="round"/><circle cx="200" cy="150" r="20" fill="#fff"/>`
+};
+const cover=(g,uid)=>{const [c1,c2,m,acc]=g.c;return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="l${uid}" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#g${uid})"/>${MOT[g.art](m,acc)}<rect width="400" height="300" fill="url(#l${uid})"/></svg>`};
+const icon=(g,uid)=>{const [c1,c2,m,acc]=g.c;return `<svg viewBox="100 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" width="400" height="300" fill="${c2}"/>${MOT[g.art](m,acc)}</svg>`};
+
+const href=g=>BASE+g.u;
+const daysAgo=d=>{const t=new Date(d+'T12:00:00');const n=Math.round((Date.now()-t)/864e5);return n<=0?'heute':n==1?'gestern':n<14?`vor ${n} Tagen`:t.toLocaleDateString('de-DE',{day:'numeric',month:'short'})};
+const isNew=g=>(Date.now()-new Date(g.at+'T12:00:00'))/864e5<4;
+
+function hero(){
+  const last=Object.entries(st.played).sort((a,b)=>b[1]-a[1])[0];
+  const g=(last&&GAMES.find(x=>x.id==last[0]))||[...GAMES].sort((a,b)=>b.at.localeCompare(a.at))[0];
+  const h=$('#hero');h.href=href(g);h.dataset.id=g.id;h.setAttribute('aria-label',g.t+' spielen');
+  h.innerHTML=`<div class="art">${cover(g,'h')}</div><div class="txt"><span class="kick">${last?'Weiterspielen':'Neu in der Bibliothek'}</span><h2>${esc(g.t)}</h2><p>${esc(g.d)}</p><div class="tags"><span class="tag">${esc(g.g)}</span><span class="tag">${esc(g.p)}</span></div><span class="play"><svg viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg>Jetzt spielen</span></div>`;
+  const rec=Object.entries(st.played).sort((a,b)=>b[1]-a[1]).slice(1,9).map(([id])=>GAMES.find(x=>x.id==id)).filter(Boolean);
+  $('#recent').innerHTML=rec.map(g=>`<a class="mini" href="${href(g)}" data-id="${g.id}">${icon(g,'r'+g.id)}${esc(g.t)}</a>`).join('');
+  $('#recent').hidden=!rec.length;
+}
+
+const FILTERS=['Alle','Favoriten','Arcade','Kampf','Duell','Rennen','Strategie','2 Spieler'];
+function chips(){
+  $('#chips').innerHTML=FILTERS.map(f=>`<button class="chip" data-f="${f}" aria-pressed="${st.filter==f}">${f}</button>`).join('');
+}
+function list(){
+  const q=$('#q').value.trim().toLowerCase();
+  let L=GAMES.filter(g=>{
+    if(q&&!(g.t+' '+g.d+' '+g.g).toLowerCase().includes(q))return false;
+    const f=st.filter;
+    if(f=='Favoriten')return st.fav.includes(g.id);
+    if(f=='2 Spieler')return /2/.test(g.p);
+    if(f=='Strategie')return g.g=='Strategie'||g.g=='Denken';
+    return f=='Alle'||g.g==f;
+  });
+  if(st.sort=='az')L.sort((a,b)=>a.t.localeCompare(b.t,'de'));
+  else if(st.sort=='played')L.sort((a,b)=>(st.played[b.id]||0)-(st.played[a.id]||0)||b.at.localeCompare(a.at));
+  else L.sort((a,b)=>b.at.localeCompare(a.at));
+  $('#grid').innerHTML=L.length?L.map(g=>{const fv=st.fav.includes(g.id);return `<article class="card">
+    <a class="cov" href="${href(g)}" data-id="${g.id}" tabindex="-1" aria-hidden="true">${cover(g,g.id)}</a>
+    <button class="fav" data-fav="${g.id}" aria-pressed="${fv}" aria-label="${esc(g.t)} als Favorit"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="meta"><div class="ttl"><a href="${href(g)}" data-id="${g.id}">${esc(g.t)}</a></div><p>${esc(g.d)}</p>
+    <div class="tags">${isNew(g)?'<span class="tag new">Neu</span>':''}<span class="tag">${esc(g.g)}</span><span class="tag">${esc(g.p)}</span><span class="tag">${st.played[g.id]?'gespielt '+daysAgo(new Date(st.played[g.id]).toLocaleDateString('sv')):'Stand '+daysAgo(g.at)}</span>${g.shared?'<span class="tag">geteilt</span>':''}</div></div>
+  </article>`}).join(''):`<div class="empty">${st.filter=='Favoriten'&&!q?'Noch keine Favoriten – tippe auf das Herz eines Spiels.':'Kein Spiel gefunden.'}<br><button class="chip" id="reset">Alle zeigen</button></div>`;
+  $('#count').textContent=`${GAMES.length} Spiele · immer die neueste Version`;
+}
+function render(){hero();chips();list();$('#sort').value=st.sort}
+
+document.addEventListener('click',e=>{
+  const fb=e.target.closest('[data-fav]');
+  if(fb){e.preventDefault();e.stopPropagation();const id=fb.dataset.fav;st.fav=st.fav.includes(id)?st.fav.filter(x=>x!=id):[...st.fav,id];save();list();return}
+  const c=e.target.closest('[data-f]');if(c){st.filter=c.dataset.f;save();chips();list();return}
+  if(e.target.id=='reset'){st.filter='Alle';$('#q').value='';save();chips();list();return}
+  const a=e.target.closest('a[data-id]');
+  if(a){st.played[a.dataset.id]=Date.now();save();setTimeout(render,400)}
+});
+$('#q').addEventListener('input',list);
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;save();list()});
+render();
+}
+</script>
+</body>
+</html>
