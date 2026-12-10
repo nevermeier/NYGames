@@ -66,6 +66,12 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Capability: `mcp` Claude Code Remote mit `fire_trigger` und `list_triggers`.
 - Sitzungen ändern die Live-Bibliothek nur noch zeilenweise (edit_version), weil sich parallele Sitzungen sonst gegenseitig überschreiben.
 
+### 5.3 Rückfragen adaptiv
+- Claude entscheidet selbst anhand des Wunsches, wie viele Rückfragen nötig sind (2–10), und nennt den Grund („Claude hält N Rückfragen für nötig: …“).
+- Button „Weitere Rückfragen“: Claude prüft die Antworten und stellt Folgefragen (0–6 je Runde, insgesamt max. 16) oder meldet „Alles geklärt ✓“.
+- Der Auftrag an Claude Code fordert ebenfalls, selbst zu prüfen, was offen ist, und so viele Rückfragen wie nötig zu stellen.
+- Sync: Kampfkreis (neu, Motiv `versus`) und Strich-Legion v2.0 aus der Live-Bibliothek übernommen.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
