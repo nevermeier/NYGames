@@ -86,7 +86,8 @@ Stickman-Kampfspiel (Mixed Martial Arts) im Neon-Look, iPad quer, 1 Spieler gege
   - Nachbilder bei schnellen Dashes und Teleports.
   - Kamera-Zoom-Stoß bei Finishern und Superattacken.
   - Zwei Treffer-Reaktionen (nach hinten geschleudert / nach vorn gekrümmt).
-- Champion-Auswahl jetzt 7 Karten breit, Werte im Infokasten; „Kämpfen“ steht über der Kombo-Liste.
+- Champion-Auswahl jetzt 7 Karten breit (auch auf dem iPad mini), Werte im Infokasten; „Kämpfen“ steht über der Kombo-Liste.
+- iPad-Optimierung (Smoke-Test des Skills `feature`): Ersatzschrift Avenir Next Condensed, falls Teko offline fehlt; Button-Texte verkleinern sich automatisch, bis sie passen. Smoke-Test: 60 fps, keine Fehler, nichts abgeschnitten auf 1024×768 und 1366×1024.
 - Recherche-Quellen: [Kenjutsu](https://en.wikipedia.com/wiki/Kenjutsu), [Iaido](https://fightingarts.com/iaido/), [Melee-Animation](https://www.slynyrd.com/blog/2018/9/8/pixelblog-9-melee-attacks), [Juicy Attacks](https://www.gdquest.com/library/juicy_attack), [12 Animationsprinzipien in Spielen](https://www.gamedeveloper.com/production/the-12-principles-of-animation-in-video-games).
 
 ## Release 4 (geplant)
