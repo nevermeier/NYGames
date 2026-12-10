@@ -24,7 +24,7 @@ Projektaufbau (so liegen alle Spiele):
 ## 2. Features verstehen und einplanen
 
 - Jeden Wunsch in einem Satz zurückspiegeln: was ändert sich für den Spieler sichtbar?
-- Rückfragen nur, wenn ein Wunsch mehrdeutig ist und die Antwort den Bau verändert (max. 3, ein AskUserQuestion-Aufruf). Sonst sinnvollen Standard wählen und in der Zusammenfassung nennen.
+- Rückfragen nur, wenn ein Wunsch mehrdeutig ist und die Antwort den Bau verändert (selbst einschätzen, wie viele Fragen für ein gutes Ergebnis nötig sind; gebündelt, je AskUserQuestion-Aufruf bis zu 4, bei Bedarf eine weitere Runde). Sonst sinnvollen Standard wählen und in der Zusammenfassung nennen.
 - Enthält der Auftrag „Schon geklärt (aus der Spielebibliothek)“, gelten diese Antworten: nicht noch einmal fragen, nur wirklich offene Punkte.
 - Einordnen:
   - kleine Korrektur/Balancing → Zwischenversion (z. B. 3.5 → 3.6)
