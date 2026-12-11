@@ -133,6 +133,13 @@ Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen. Vor
 - Legende (Gegner + Power-ups) in Pause und Schlangenbuch; Overlays scrollen, wenn sie höher als der Bildschirm sind
 - `localStorage`: `puN` (gesammelte Power-ups), `pus` (schon gefundene Arten)
 
+## Release 3.0 und 4.0 (live, Doku unvollständig)
+
+Diese Releases wurden aus der Spielebibliothek gebaut und veröffentlicht, der Code kam aber nicht ins Repo. Am 11.12.2026 aus dem Live-Artifact übernommen; Details laut Bibliothek:
+
+- 3.0: Erfolge, Ruhmeshalle, Kopfschmuck, neue Muster, 15 Power-up-Kombos, Zoom-Kamera
+- 4.0: Wetterzonen mit Nebel, Sturm und Blitzen, Fusionen zu 45 Hybridformen
+
 ## Release 2 (geplant)
 
 - Skins/Muster zum Freischalten

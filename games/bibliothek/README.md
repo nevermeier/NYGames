@@ -3,7 +3,7 @@
 Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öffnet das Spiel-Artifact über seinen festen Link (`https://claude.ai/artifact/<id>` ohne Versionsangabe) – damit startet immer die neueste veröffentlichte Version.
 
 - Artifact: https://claude.ai/artifact/Lzuxjr17RRcYHdE2N22HLu
-- Quelle: `games/bibliothek/index.html`
+- Quelle: `games/bibliothek/index.html`, Doku: diese Datei
 
 ## Funktionen (Release 1)
 
@@ -108,15 +108,20 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - **Direktstart:** „Ausführen“ je Aufgabe und „Nächste Aufgabe starten: Nr. 1“ oben; erster Tipp → „Wirklich starten?“ (5 s), zweiter Tipp startet über `fire_trigger` eine neue Claude-Code-Sitzung mit `/feature` und dem Aufräum- bzw. Optimierungsauftrag. Läuft schon ein Auftrag für das Spiel, steht „läuft“ statt des Knopfs.
 - Katalog korrigiert: Krawallkommando `repo:1` mit neuem Feld `dir:"krawallkommando"` (Ordnername ≠ ID). Kampfkreis, Moorvogel-Jagd, Strich-Legion und Schattenwacht hatten `repo:1`, ihr Quellcode ist aber in keinem Branch – Markierung entfernt, sie stehen jetzt oben in der Aufgabenliste. Sync: Krawallkommando 5.0 und Neonnatter 4.0 aus der Live-Bibliothek.
 
+### 6.3 Alle Spiele im Repo
+- Alle 16 eigenen Spiele liegen jetzt unter `games/<id>/` (Live-Stand vom 11.12.2026, Hülle der Artifact-Ansicht entfernt), je mit `README.md`. Projekt-Docs aus `claude/` sind nach `games/<id>/README.md` umgezogen; `games/krawallkommando` heißt jetzt `games/krawall` (Ordner = Katalog-`id`, Feld `dir` entfällt). Alle Einträge außer Schlängel-Duell haben `repo:1`.
+- `PERF` für alle 16 Spiele gemessen; keines wirft JS-Fehler. Die meisten Spiele startet das Messskript nur per Tipp in die Bildschirmmitte, gemessen wird dann oft das Menü.
+- Aufträge nennen als Doku `games/<id>/README.md`.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
-`repo` (1, wenn die Quelle im Repo liegt), `dir` (nur wenn der Ordner unter `games/` anders heißt als `id`), `f` (schon eingebaut), `i` (Ideen), `id, t (Titel), d (Kurzbeschreibung), g (Genre), p (Spieler), u (Artifact-ID aus dem Link), up, v, n, log (siehe Release 5), art (Cover-Motiv aus MOT oder neues), c ([Verlauf oben, unten, Motiv, Akzent])`
+`repo` (1, wenn die Quelle unter `games/<id>/` liegt), `f` (schon eingebaut), `i` (Ideen), `id, t (Titel), d (Kurzbeschreibung), g (Genre), p (Spieler), u (Artifact-ID aus dem Link), up, v, n, log (siehe Release 5), art (Cover-Motiv aus MOT oder neues), c ([Verlauf oben, unten, Motiv, Akzent])`
 Danach dieselbe Bibliothek neu veröffentlichen (Slug `a1f3aaf5-ce05-4bc9-9ca8-0c2143ab4ada`).
 
 ## Ideen für später
 
 - Messwerte für Spiele, die nur als Artifact existieren (Live-Stand messen)
 - Verlauf als Export (Kopieren-Button) für Release-Notizen
-- Spiele-Liste automatisch aus dem Repo/den Artifacts erzeugen (z. B. Skript, das `claude/*.md` ausliest)
+- Spiele-Liste automatisch aus dem Repo/den Artifacts erzeugen (z. B. Skript, das `games/*/README.md` ausliest)
 - Eigene Cover-Screenshots je Spiel als Thumbnail-Dateien

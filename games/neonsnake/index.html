@@ -1,0 +1,213 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Neon Snake</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: arcade cabinet — marquee, score strip, square playfield, d-pad under it (thumb zone) */
+:root{
+  --bg:#0b0820; --panel:#151033; --line:#2c2463; --fg:#ece8ff; --dim:#8f86c4;
+  --head:#2fe6ff; --tail:#ff3fa4; --food:#ffd23f;
+  --f-display:"Monoton","Chakra Petch",system-ui,sans-serif;
+  --f-body:"Chakra Petch",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;
+  background-image:radial-gradient(ellipse at 50% -10%,#123a5a 0%,transparent 60%),
+  repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 3px 4px);
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:440px;margin:0 auto;padding-block:20px 28px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,10vw,44px);margin:0;text-align:center;line-height:1.1;
+  text-shadow:0 0 8px var(--head),0 0 22px var(--head);letter-spacing:.04em}
+.strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.strip div{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.strip b{font:700 24px var(--f-mono);font-variant-numeric:tabular-nums}
+.strip small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#score{color:var(--head)} #best{color:var(--food)} #lvl{color:var(--tail)}
+.field{position:relative;aspect-ratio:1;max-width:100%;border-radius:16px;border:1px solid var(--line);
+  background:var(--panel);overflow:hidden;touch-action:none;box-shadow:0 0 40px -18px var(--head)}
+canvas{display:block;width:100%;height:100%}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:rgba(11,8,32,.78);text-align:center;padding:20px}
+.overlay h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(24px,8vw,34px);color:var(--fg);text-shadow:0 0 10px var(--tail)}
+.overlay p{margin:0;color:var(--dim);font-size:14px;line-height:1.5;max-width:30ch}
+.btn{border:1px solid var(--line);background:transparent;color:var(--fg);font:600 14px var(--f-body);
+  letter-spacing:.08em;text-transform:uppercase;padding:12px 22px;border-radius:12px;cursor:pointer}
+.btn.primary{background:var(--head);border-color:var(--head);color:#001a20;box-shadow:0 0 18px -4px var(--head)}
+.btn:focus-visible,.pad button:focus-visible,.opt input:focus-visible{outline:2px solid var(--food);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.opt{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);cursor:pointer}
+.opt input{accent-color:var(--head);width:16px;height:16px}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:8px;justify-content:center}
+.pad button{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:14px;font-size:22px;cursor:pointer;touch-action:manipulation}
+.pad button:active{background:var(--line)}
+.pad .up{grid-column:2} .pad .left{grid-column:1;grid-row:2} .pad .down{grid-column:2;grid-row:2} .pad .right{grid-column:3;grid-row:2}
+.help{font-size:12px;color:var(--dim);text-align:center;margin:0}
+@media (hover:hover) and (pointer:fine){.pad{display:none}}
+</style>
+
+<div class="wrap">
+  <h1>Snake</h1>
+
+  <div class="strip">
+    <div><b id="score">0</b><small>Punkte</small></div>
+    <div><b id="lvl">1</b><small>Level</small></div>
+    <div><b id="best">0</b><small>Rekord</small></div>
+  </div>
+
+  <div class="field" id="field">
+    <canvas id="cv"></canvas>
+    <div class="overlay" id="ov">
+      <h2 id="ovTitle">Bereit?</h2>
+      <p id="ovText">Friss die gelben Punkte und wachse. Berühre nicht dich selbst.</p>
+      <button class="btn primary" id="startBtn">Spiel starten</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <label class="opt"><input type="checkbox" id="wrap"> Durch Wände gehen</label>
+    <button class="btn" id="pauseBtn">Pause</button>
+  </div>
+
+  <div class="pad" aria-label="Steuerkreuz">
+    <button class="up" data-d="up" aria-label="Hoch">▲</button>
+    <button class="left" data-d="left" aria-label="Links">◀</button>
+    <button class="down" data-d="down" aria-label="Runter">▼</button>
+    <button class="right" data-d="right" aria-label="Rechts">▶</button>
+  </div>
+  <p class="help">Wischen, Steuerkreuz oder Pfeiltasten/WASD · Leertaste = Pause</p>
+</div>
+
+<script>
+const N=20;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+
+let snake,dir,queue,food,score,best=store.get('snake-best',0),state='ready',last=0,acc=0,particles=[];
+$('wrap').checked=store.get('snake-wrap',false);
+$('best').textContent=best;
+
+function size(){
+  const r=cv.parentElement.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);draw();
+}
+const level=()=>1+Math.floor(score/5);
+const stepMs=()=>Math.max(55,150-(level()-1)*10);
+
+function reset(){
+  snake=[{x:8,y:10},{x:7,y:10},{x:6,y:10}];dir='right';queue=[];score=0;particles=[];placeFood();hud();
+}
+function placeFood(){
+  let p;do{p={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}while(snake.some(s=>s.x===p.x&&s.y===p.y));food=p;
+}
+function hud(){$('score').textContent=score;$('lvl').textContent=level();$('best').textContent=best}
+
+function turn(d){
+  const lastD=queue.length?queue[queue.length-1]:dir;
+  const [ax,ay]=DIRS[lastD],[bx,by]=DIRS[d];
+  if(ax+bx===0&&ay+by===0)return; // keine 180°-Wende
+  if(d===lastD)return;
+  if(queue.length<3)queue.push(d);
+  if(state==='ready'||state==='over')start();
+}
+
+function step(){
+  if(queue.length)dir=queue.shift();
+  const [dx,dy]=DIRS[dir];let h={x:snake[0].x+dx,y:snake[0].y+dy};
+  if($('wrap').checked){h.x=(h.x+N)%N;h.y=(h.y+N)%N}
+  else if(h.x<0||h.y<0||h.x>=N||h.y>=N)return gameOver();
+  const eat=h.x===food.x&&h.y===food.y;
+  const body=eat?snake:snake.slice(0,-1);
+  if(body.some(s=>s.x===h.x&&s.y===h.y))return gameOver();
+  snake.unshift(h);
+  if(eat){score++;burst(food);if(score>best){best=score;store.set('snake-best',best)}placeFood();hud();if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}}
+  else snake.pop();
+}
+function burst(p){for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,s=.04+Math.random()*.08;
+  particles.push({x:p.x+.5,y:p.y+.5,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1})}}
+
+function gameOver(){
+  state='over';
+  $('ovTitle').textContent='Game Over';
+  $('ovText').textContent=`${score} Punkte · Level ${level()}`+(score>0&&score===best?' · Neuer Rekord!':'');
+  $('startBtn').textContent='Nochmal';$('ov').hidden=false;$('pauseBtn').textContent='Pause';
+}
+function start(){reset();state='run';$('ov').hidden=true;last=performance.now();acc=0;lock()}
+function togglePause(){
+  if(state==='run'){state='pause';$('ovTitle').textContent='Pause';$('ovText').textContent=`${score} Punkte`;
+    $('startBtn').textContent='Weiter';$('ov').hidden=false;$('pauseBtn').textContent='Weiter'}
+  else if(state==='pause'){state='run';$('ov').hidden=true;last=performance.now();$('pauseBtn').textContent='Pause'}
+}
+
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+const C={};function colors(){['--line','--head','--tail','--food','--panel'].forEach(k=>C[k]=css(k))}
+function lerp(a,b,t){const pa=a.match(/\w\w/g).map(h=>parseInt(h,16)),pb=b.match(/\w\w/g).map(h=>parseInt(h,16));
+  return `rgb(${pa.map((v,i)=>Math.round(v+(pb[i]-v)*t)).join(',')})`}
+
+function draw(){
+  if(!snake)return;
+  const W=cv.width,c=W/N;ctx.clearRect(0,0,W,W);
+  // Raster
+  ctx.fillStyle=C['--line'];
+  for(let x=0;x<N;x++)for(let y=0;y<N;y++)ctx.fillRect(x*c+c/2-1,y*c+c/2-1,2,2);
+  // Futter
+  const pulse=.75+Math.sin(performance.now()/180)*.12;
+  ctx.shadowColor=C['--food'];ctx.shadowBlur=c*.8;ctx.fillStyle=C['--food'];
+  ctx.beginPath();ctx.arc(food.x*c+c/2,food.y*c+c/2,c*.32*pulse,0,Math.PI*2);ctx.fill();
+  // Schlange
+  const n=snake.length;
+  for(let i=n-1;i>=0;i--){const s=snake[i],t=n>1?i/(n-1):0,col=lerp(C['--head'],C['--tail'],t);
+    ctx.shadowColor=col;ctx.shadowBlur=i===0?c*.7:c*.35;ctx.fillStyle=col;
+    const pad=i===0?c*.06:c*.12+t*c*.06,r=c*.28;
+    rr(s.x*c+pad,s.y*c+pad,c-pad*2,c-pad*2,r);}
+  ctx.shadowBlur=0;
+  // Augen
+  const h=snake[0],[dx,dy]=DIRS[dir];ctx.fillStyle=C['--panel'];
+  for(const k of[-1,1]){const ex=h.x*c+c/2+dx*c*.15+(-dy)*k*c*.18,ey=h.y*c+c/2+dy*c*.15+dx*k*c*.18;
+    ctx.beginPath();ctx.arc(ex,ey,c*.08,0,Math.PI*2);ctx.fill()}
+  // Partikel
+  for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=C['--food'];ctx.fillRect(p.x*c-2,p.y*c-2,4,4)}
+  ctx.globalAlpha=1;
+}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.fill()}
+
+function loop(t){
+  const dt=t-last;last=t;
+  if(state==='run'){acc+=dt;const s=stepMs();while(acc>=s&&state==='run'){acc-=s;step()}}
+  particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life-=.035});particles=particles.filter(p=>p.life>0);
+  draw();requestAnimationFrame(loop);
+}
+
+// Eingabe
+const KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
+addEventListener('keydown',e=>{
+  if(KEYS[e.key]){e.preventDefault();if(state==='pause')togglePause();turn(KEYS[e.key])}
+  else if(e.key===' '){e.preventDefault();if(state==='run'||state==='pause')togglePause();else start()}
+});
+let sx=null,sy=null;const field=$('field');
+field.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+field.addEventListener('touchmove',e=>{if(sx===null)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;
+  if(state==='pause')togglePause();
+  turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));sx=t.clientX;sy=t.clientY},{passive:true});
+field.addEventListener('touchend',()=>{sx=sy=null});
+document.querySelectorAll('.pad button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='pause')togglePause();turn(b.dataset.d)}));
+$('startBtn').onclick=()=>state==='pause'?togglePause():start();
+$('pauseBtn').onclick=()=>{if(state==='run'||state==='pause')togglePause()};
+$('wrap').onchange=e=>store.set('snake-wrap',e.target.checked);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='run')togglePause()});
+
+async function lock(){try{if(navigator.wakeLock)await navigator.wakeLock.request('screen')}catch(e){}}
+
+colors();reset();size();addEventListener('resize',size);requestAnimationFrame(t=>{last=t;loop(t)});
+</script>
+
+</body></html>

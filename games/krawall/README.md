@@ -3,7 +3,7 @@
 Pixel-Art-Run-and-Gun mit zerstörbarem Gelände, iPad quer, 1 Spieler. Idee des Nutzers: „Broforce“. Übernommen sind nur die Mechaniken. Figuren, Namen und Optik sind selbst erfunden. Gewünscht waren auch Marvel-Helden (zuletzt: alle aus Infinity War/Endgame). Die sind urheberrechtlich geschützt und dürfen nicht nachgebaut werden. Stattdessen gibt es einen großen eigenen Superhelden-Kader mit eigenen Namen, Kräften und Optik.
 
 - Artifact: https://claude.ai/artifact/HWq4nzeJ8ymb1sTLSxZbyh (Slug `85bc68c4-2447-4289-a93c-ec6615a75d70`)
-- Quelle: `games/krawallkommando/index.html` (eine eigenständige HTML-Datei, keine externen Assets)
+- Quelle: `games/krawall/index.html` (eine eigenständige HTML-Datei, keine externen Assets)
 
 ## Entscheidungen (Rückfragen)
 
@@ -133,6 +133,10 @@ Pixel-Art-Run-and-Gun mit zerstörbarem Gelände, iPad quer, 1 Spieler. Idee des
 - **Fahrzeuge und Bosse in doppelter Pixeldichte**: Jeep, Kampfroboter, Panzer STAHLKOLOSS, Kampfhubschrauber HORNISSE, Bunker-Kanone und Endboss MAMMUTWERK werden einmal je Zustand (Laufbild, Mündungsfeuer, Warnblinken, Trefferblitz, Fahrer) als 2×-Sprite mit Licht-/Schattenkante und dunklem Umriss vorgerendert (`bake`, Zwischenspeicher `bakeCache`, max. 400 Einträge). Neue Details: Scheinwerfer, Rücklicht, Felgen, Kettenglieder, Nieten, Sehschlitze, Fensterreflexe.
 - Der Fahrer sitzt sichtbar im Fahrzeug: sein Kopf wird aus seinem eigenen Figuren-Sprite (mit Gesicht und Farbvariante) übernommen.
 - Hubschrauber-Rotor mit Bewegungsunschärfe, Kanonenrohr mit Umriss und Bändern.
+
+## Release 5.0 (live, Doku unvollständig)
+
+Aus der Spielebibliothek gebaut und veröffentlicht, der Code kam aber nicht ins Repo. Am 11.12.2026 aus dem Live-Artifact übernommen. Laut Bibliothek: Zielhilfe, bessere Touch-Steuerung (analoger Stick, große Knöpfe), Leuchteffekte, leichterer fester Schwierigkeitsgrad, 3 Herzen mit Regeneration.
 
 ## Geplant / Ideen
 
