@@ -79,9 +79,10 @@ Vor dem Plan im Internet nach ähnlichen Spielen suchen, damit das Ergebnis so g
 ## 7. Veröffentlichen und festhalten
 
 - Mit `publish_files` als Artifact veröffentlichen (Titel = Spielname, Icon z. B. „game“). Spätere Releases: dasselbe Artifact neu veröffentlichen.
-- In die Spielebibliothek eintragen: im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen (`id` = Ordnername, `t`, `d`, `g`, `p`, `u` = ID aus dem Artifact-Link, `up` = jetzt (ISO, UTC), `v` = "1.0", `n` = 1, `log` = [{v:"1.0", at: wie up, t: "Erstes Release: …"}], `art` = passendes oder neues Cover-Motiv in `MOT`, `c` = 4 Farben aus dem Spiel, `repo:1`, `f` = 3–6 kurze Punkte „schon eingebaut“, `i` = 3–5 Ideen für das nächste Release) und die Bibliothek mit `edit_version` neu veröffentlichen (Slug in `claude/bibliothek.md`).
+- In die Spielebibliothek eintragen: im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen (`id` = Ordnername, `t`, `d`, `g`, `p`, `u` = ID aus dem Artifact-Link, `up` = jetzt (ISO, UTC), `v` = "1.0", `n` = 1, `log` = [{v:"1.0", at: wie up, t: "Erstes Release: …"}], `art` = passendes oder neues Cover-Motiv in `MOT`, `c` = 4 Farben aus dem Spiel, `repo:1`, `f` = 3–6 kurze Punkte „schon eingebaut“, `i` = 3–5 Ideen für das nächste Release) und die Bibliothek mit `edit_version` neu veröffentlichen (Slug in `games/bibliothek/README.md`).
 - Live-Bibliothek nur gezielt ändern: Live-Stand lesen und die neue Zeile mit `edit_version` in `GAMES` einfügen – nie die ganze Seite aus dem Repo veröffentlichen.
-- Projekt-Doc `claude/<spielname>.md` schreiben/aktualisieren: Artifact-Link, Entscheidungen aus den Rückfragen, Recherche-Erkenntnisse mit Quellen, Technik, Release 1 (fertig), Release 2/3 (geplant).
+- Quelle im Repo ablegen: das Spiel als `games/<id>/index.html` speichern (`<id>` kurz, klein, ohne Bindestriche, gleich der `id` im Bibliotheks-Katalog) und in `README.md` eine Zeile in der Spieletabelle ergänzen. Danach committen, pushen, Pull Request erstellen und mergen – ohne Push ist das Spiel nicht fertig.
+- Projekt-Doc `games/<id>/README.md` schreiben/aktualisieren: Artifact-Link, Entscheidungen aus den Rückfragen, Recherche-Erkenntnisse mit Quellen, Technik, Release 1 (fertig), Release 2/3 (geplant).
 
 ## 8. Abschluss
 

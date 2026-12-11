@@ -49,7 +49,8 @@ Input: 1–2 Zeilen Spielidee (z. B. „Snake für 2 Spieler gegenüber“). Out
 ## 6. Veröffentlichen und festhalten
 
 - Mit `publish_files` als Artifact veröffentlichen (Titel = Spielname, Icon z. B. „game“). Spätere Releases: dasselbe Artifact neu veröffentlichen.
-- Projekt-Doc `claude/<spielname>.md` schreiben/aktualisieren: Artifact-Link, Entscheidungen aus den Rückfragen, Technik, Release 1 (fertig), Release 2/3 (geplant).
+- Quelle im Repo ablegen: das Spiel als `games/<id>/index.html` speichern (`<id>` kurz, klein, ohne Bindestriche, gleich der `id` im Bibliotheks-Katalog) und in `README.md` eine Zeile in der Spieletabelle ergänzen. Danach committen, pushen, Pull Request erstellen und mergen – ohne Push ist das Spiel nicht fertig.
+- Projekt-Doc `games/<id>/README.md` schreiben/aktualisieren: Artifact-Link, Entscheidungen aus den Rückfragen, Technik, Release 1 (fertig), Release 2/3 (geplant).
 
 ## 7. Abschluss
 

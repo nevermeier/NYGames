@@ -1,0 +1,12 @@
+# System
+.DS_Store
+Thumbs.db
+
+# Node / Playwright
+node_modules/
+test-results/
+playwright-report/
+
+# Test-Ausgaben (Screenshots aus smoke.js)
+smoke/
+*.log

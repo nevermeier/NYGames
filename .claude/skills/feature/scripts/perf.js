@@ -29,14 +29,8 @@ if (!files.length) for (const d of fs.readdirSync(path.join(ROOT, 'games'))) {
   if (d !== 'bibliothek' && fs.existsSync(f)) files.push(f);
 }
 
-// Katalog-ID des Spiels: über den Artifact-Link im Projekt-Doc, sonst der Ordnername.
-const libSrc = fs.readFileSync(LIB, 'utf8');
-function libId(dir) {
-  const doc = path.join(ROOT, 'claude', dir + '.md');
-  const m = fs.existsSync(doc) && fs.readFileSync(doc, 'utf8').match(/claude\.ai\/artifact\/([A-Za-z0-9]{10,})/);
-  if (m) { const g = libSrc.match(new RegExp(`\\{id:['"]([\\w-]+)['"][^\\n]*u:['"]${m[1]}['"]`)); if (g) return g[1]; }
-  return dir;
-}
+// Katalog-ID des Spiels = Ordnername unter games/ (siehe README.md)
+const libId = dir => dir;
 
 // Stand der gemessenen Quelle: letzter Commit der Datei (ungespeicherte Änderungen = jetzt)
 function srcTime(file) {

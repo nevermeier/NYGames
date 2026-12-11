@@ -10,14 +10,14 @@ Output: dasselbe Artifact in einer neuen Version, geprüft auf dem iPad-Viewport
 
 Projektaufbau (so liegen alle Spiele):
 - Quelle: `games/<spiel>/index.html` – eine eigenständige HTML-Datei
-- Projekt-Doc: `claude/<spiel>.md` – Artifact-Link, Entscheidungen, Technik, Releases (fertig/geplant)
+- Projekt-Doc: `games/<spiel>/README.md` – Artifact-Link, Entscheidungen, Technik, Releases (fertig/geplant)
 - Smoke-Test: `.claude/skills/feature/scripts/smoke.js`
 
 ## 1. Spiel finden und Stand abgleichen
 
-- Spiel aus der Anfrage bestimmen (`ls games/`, Titel in `claude/*.md`, Katalog `GAMES` in `games/bibliothek/index.html`). Ist nur ein Spiel da oder der Name eindeutig: nicht nachfragen. Sonst eine Rückfrage per AskUserQuestion.
-- Liegt das Spiel noch nicht im Repo (nur als Artifact, z. B. Auftrag aus der Spielebibliothek mit „Noch nicht im Repo“): Artifact komplett mit `read_artifact` lesen, als `games/<id>/index.html` speichern (id wie im Bibliotheks-Katalog), `claude/<id>.md` mit Artifact-Link, kurzer Beschreibung und „Release 1 (vorhanden)“ anlegen, im Katalog `repo:1` setzen.
-- `claude/<spiel>.md` komplett lesen: Entscheidungen, Technik, bisherige Releases und geplante Punkte gelten weiter.
+- Spiel aus der Anfrage bestimmen (`ls games/`, Titel in `games/*/README.md`, Katalog `GAMES` in `games/bibliothek/index.html`). Ist nur ein Spiel da oder der Name eindeutig: nicht nachfragen. Sonst eine Rückfrage per AskUserQuestion.
+- Liegt das Spiel noch nicht im Repo (nur als Artifact, z. B. Auftrag aus der Spielebibliothek mit „Noch nicht im Repo“): Artifact komplett mit `read_artifact` lesen, als `games/<id>/index.html` speichern (id wie im Bibliotheks-Katalog), `games/<id>/README.md` mit Artifact-Link, kurzer Beschreibung und „Release 1 (vorhanden)“ anlegen, im Katalog `repo:1` setzen.
+- `games/<spiel>/README.md` komplett lesen: Entscheidungen, Technik, bisherige Releases und geplante Punkte gelten weiter.
 - Slug aus dem Artifact-Link im Doc nehmen, `get_artifact` aufrufen → Version und `read`-Modus merken (für `base_version` und `shared_live`).
 - Live-Stand mit der Datei im Repo vergleichen (`read_artifact` → in den Scratchpad schreiben → `diff`). Weicht er ab, wurde das Artifact außerhalb des Repos geändert: Live-Stand übernehmen, wenn er neuer ist; bei Unklarheit nachfragen. Niemals still überschreiben.
 
@@ -83,7 +83,8 @@ Bei jedem Durchlauf die geänderten Bereiche (und offensichtliche Probleme im Re
 ## 6. Veröffentlichen, dokumentieren, sichern
 
 - Dasselbe Artifact neu veröffentlichen: `publish_files` mit `slug`, `base_version` (aus Schritt 1, bei Konflikt neu lesen) und `shared_live`, falls `read` nicht `owner` ist; `files: [{as: "index.html", path: <absoluter Pfad>}]`; `label` = Release-Nummer + Stichwort. Vorher `guide` (topic: pages) lesen, falls in dieser Sitzung noch nicht geschehen. Nie ein neues Artifact anlegen.
-- `claude/<spiel>.md` aktualisieren: neuen Abschnitt „Release X (fertig)“ mit den umgesetzten Features (konkret: Werte, Freischaltbedingungen, Bedienung), erledigte Punkte aus „geplant“ entfernen, neue Ideen/Offenes unter „geplant“ ergänzen, Technik-Abschnitt nachziehen, wenn sich z. B. der Speicher-Key ändert.
+- `games/<spiel>/README.md` aktualisieren: neuen Abschnitt „Release X (fertig)“ mit den umgesetzten Features (konkret: Werte, Freischaltbedingungen, Bedienung), erledigte Punkte aus „geplant“ entfernen, neue Ideen/Offenes unter „geplant“ ergänzen, Technik-Abschnitt nachziehen, wenn sich z. B. der Speicher-Key ändert.
+- Die veröffentlichte Fassung muss mit `games/<spiel>/index.html` übereinstimmen (bei Änderungen per `edit_version` das Ergebnis per `read_file` mit `paths` zurückholen).
 - Commit auf dem Arbeitsbranch: `<Spiel> <Release>: <Features kurz>` und pushen.
 
 ## 7. Abschluss
@@ -105,5 +106,5 @@ Kurz auf Deutsch:
   - `d`/`p` anpassen, falls sich Beschreibung oder Spielerzahl geändert haben
 - `f` (schon eingebaut, 3–6 kurze Punkte für die Info-Blase) um die neuen Features ergänzen bzw. zusammenfassen; umgesetzte Punkte aus `i` (Verbesserungsideen) entfernen und 1–2 neue, darauf aufbauende Ideen ergänzen (z. B. aus „Release N (geplant)“ im Projekt-Doc).
 - Messwerte für die Tagestipps: `node .claude/skills/feature/scripts/perf.js games/<spiel>/index.html --write` (nach dem letzten Commit der Spiel-Datei, ca. 15 s). Das Skript misst fps und Frame-Zeit bei 4× gedrosselter CPU, Ruckler, Touch-Probleme, JS-Fehler und Größe und ersetzt die Zeile des Spiels in `PERF` (Katalog-ID wie in `GAMES`). Diese Zeile ebenfalls in die Live-Bibliothek übernehmen. Startet das Spiel nicht über einen Knopf, das Start-Rezept in `START` im Skript ergänzen. Zeigt die Messung weniger als 50 fps, Fehler oder Touch-Probleme, in der Zusammenfassung erwähnen.
-- Live-Bibliothek nur gezielt ändern: direkt vorher den Live-Stand lesen (`read_artifact`, Slug in `claude/bibliothek.md`) und mit `edit_version` **nur die Zeilen des Spiels** in `GAMES` und `PERF` ersetzen (fehlt die `PERF`-Zeile, nach der letzten Zeile in `PERF` einfügen). Nie die ganze Seite aus dem Repo veröffentlichen, weil andere Sitzungen parallel daran arbeiten. Dieselbe Änderung im Repo committen.
+- Live-Bibliothek nur gezielt ändern: direkt vorher den Live-Stand lesen (`read_artifact`, Slug in `games/bibliothek/README.md`) und mit `edit_version` **nur die Zeilen des Spiels** in `GAMES` und `PERF` ersetzen (fehlt die `PERF`-Zeile, nach der letzten Zeile in `PERF` einfügen). Nie die ganze Seite aus dem Repo veröffentlichen, weil andere Sitzungen parallel daran arbeiten. Dieselbe Änderung im Repo committen.
 - Abschluss: Arbeits-Branch pushen, Pull Request gegen den Standard-Branch erstellen und mergen (squash). Bei Konflikt den Standard-Branch hereinmergen, in `games/bibliothek/index.html` beide Änderungen behalten, erneut pushen und mergen.
