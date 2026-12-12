@@ -1,12 +1,14 @@
 ---
 name: feature
-description: "Baut Features, Änderungen, Balancing oder Fehlerkorrekturen in ein bestehendes NYGames-iPad-Spiel ein (Artifact + games/<id>/) und veröffentlicht dasselbe Artifact als neue Version, mit iPad-Smoke-Test, Messwerten, Projekt-Doc, Bibliothekseintrag, Pull Request und Merge. Nutzen, sobald der Nutzer ein vorhandenes Spiel verbessern, erweitern, umbauen, beschleunigen oder reparieren will, auch ohne das Wort „Skill“, und für Aufträge aus der Spielebibliothek, die mit /feature beginnen. Nicht für ein komplett neues Spiel (dafür gamecreation)."
+description: "Baut Features, Änderungen, Balancing oder Fehlerkorrekturen in ein bestehendes NYGames-iPad-Spiel ein (Artifact + games/<id>/) und veröffentlicht dasselbe Artifact als neue Version, mit iPad-Smoke-Test, Messwerten, Projekt-Doc, Bibliothekseintrag, Pull Request und Merge. Nutzen, sobald der Nutzer ein vorhandenes Spiel verbessern, erweitern, umbauen, beschleunigen oder reparieren will, auch ohne das Wort „Skill“, und für Aufträge aus der Spielebibliothek, die mit /feature beginnen. Mit „schnell“ (/feature schnell <Spiel>) nur den Wunsch ohne Extras und Recherche umsetzen. Nicht für ein komplett neues Spiel (dafür gamecreation)."
 ---
 
 # Bestehendes iPad-Spiel ausbauen
 
 **Input:** Spielname + Wunsch (frei oder als Auftrag aus der Spielebibliothek).
 **Output:** dasselbe Artifact in neuer Version, Repo `games/<id>/` identisch dazu, Projekt-Doc, Bibliothek und `PERF` nachgezogen, PR gemergt.
+
+**Modus:** Standard ist **gründlich**. **Schnell** gilt bei `/feature schnell <Spiel>` oder „schnell“ im Auftrag: nur der Wunsch selbst, keine Extras aus anreichern.md, keine Recherche, höchstens 3 Rückfragen in einer Runde, keine „Offen“-Punkte mitnehmen. iPad-Check, Smoke-Test, Messwerte und Release laufen unverändert.
 
 Referenzen (nur lesen, wenn der Schritt dran ist):
 - [references/anreichern.md](references/anreichern.md): Extras nach Best Practice (Schritt 2)
@@ -37,10 +39,10 @@ Fortschritt mit dieser Checkliste verfolgen (als Tasks oder im Kopf, nichts ausl
 ## 2. Planen
 
 - Jeden Wunsch in einem Satz zurückspiegeln: was sieht der Spieler anders?
-- **Rückfragen:** Antworten unter „Schon geklärt (aus der Spielebibliothek)“ gelten, nicht noch einmal fragen. Sonst nur fragen, wenn die Antwort den Bau ändert: gebündelt, bis 4 je AskUserQuestion, höchstens 2 Runden. Alles andere mit sinnvollem Standard entscheiden und in der Zusammenfassung nennen.
+- **Rückfragen:** Antworten unter „Schon geklärt (aus der Spielebibliothek)“ gelten, nicht noch einmal fragen. Sonst nur fragen, wenn die Antwort den Bau ändert: gebündelt, bis 4 je AskUserQuestion, höchstens 2 Runden (schnell: höchstens 3 Fragen, 1 Runde). Alles andere mit sinnvollem Standard entscheiden und in der Zusammenfassung nennen.
 - **Version:** Korrektur/Balancing → letzte Stelle (3.9 → 3.9.1); Feature-Gruppe → nächstes Release (3.9 → 4.0). Dieselbe Nummer überall (Doc, Bibliothek, Commit, Artifact-Label).
 - Passt ein Wunsch zu einem geplanten Punkt im Doc, diesen umsetzen statt etwas Paralleles. Kleine passende „Offen“-Punkte mitnehmen.
-- Je Feature 2–4 Extras nach [references/anreichern.md](references/anreichern.md) einplanen.
+- Je Feature 2–4 Extras nach [references/anreichern.md](references/anreichern.md) einplanen (schnell: entfällt).
 
 ## 3. Code gezielt ändern
 
@@ -71,7 +73,7 @@ Genau nach [references/release.md](references/release.md): Artifact → Projekt-
 ## 7. Zusammenfassung (Deutsch, kurz)
 
 - Neu: was und wie man es im Spiel auslöst
-- „Zusätzlich eingebaut:“ Extras, je eine Zeile (leicht zurücknehmbar)
+- „Zusätzlich eingebaut:“ Extras, je eine Zeile (leicht zurücknehmbar); schnell: „Schnellmodus, keine Extras“
 - Optimiert: Funde aus Schritt 4
 - Test: fps, Fehler ja/nein, Messwerte unter 50 fps oder mit Touch-Problemen; was nur am echten iPad prüfbar ist
 - Artifact-Link, PR-Link
