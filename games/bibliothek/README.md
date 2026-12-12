@@ -136,6 +136,12 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Fix: Die Schnellmodus-Schalter liegen als `true` in `drafts`; die Entwurfsliste prüft jetzt den Typ (vorher Fehler `v.trim is not a function` im Dashboard).
 - Geplante Aufgabe nimmt jetzt auch `/global` an.
 
+## Release 6.8 (fertig): Logo und Homebildschirm-Icon
+
+- Neues Logo passend zum Repo-Titel „NY Games“ (README): Schriftzug „NY“ in einem dunklen Gamepad auf korallrotem Grund, mit drei Knopf-Punkten. Gleiches Motiv im Kopf der Seite, als Favicon (SVG) und als `apple-touch-icon`.
+- Das Homebildschirm-Icon zeichnet ein kleines Skript im `<head>` beim Laden auf ein Canvas (180 px, randlos, iOS rundet selbst) und hängt es als PNG ein, ohne zusätzliche Datei. Dazu `apple-mobile-web-app-title` „NY Games“.
+- Grenze: Fügt man die Seite über claude.ai zum Homebildschirm hinzu, kann iOS das Icon der umgebenden claude.ai-Seite nehmen statt des Artifacts.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
