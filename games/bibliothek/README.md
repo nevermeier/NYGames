@@ -127,6 +127,15 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Derselbe Schalter im Dialog „<Spiel> verbessern“, eigene Merkung (`_fastEdit`, unabhängig von „Neues Spiel“).
 - An: höchstens 3 Rückfragen (bei klarem Wunsch 0–1), „Weitere Rückfragen“ entfällt, Auftrag `/feature schnell <Spiel>`, Name „<Spiel> verbessern (schnell)“. Skill `feature` setzt dann nur den Wunsch um – ohne Extras, Recherche und „Offen“-Punkte; Test, Messwerte, Release und Merge bleiben.
 
+## Release 6.7: App & globale Änderungen
+
+- Neuer Bereich im Reiter „Cloud & Verlauf“ (unter den Aufträgen): drei Karten **Bibliothek verbessern**, **Alle Spiele ändern**, **Skills & Abläufe**, je mit Kurzbeschreibung, 4 Ideen-Chips und „Auftrag formulieren“. Ein Ideen-Chip öffnet den Dialog mit dem Wunsch vorausgefüllt.
+- Dialog-Modus `global` (`openSheet('global',null,scope)`): Bereich oben umschaltbar (gemerkt in `drafts._gscope`), Ideen je Bereich (`SCOPE[...].ideas`), eigene Standardfragen (`FALLBACK.global`), Spracheingabe im Wunschfeld und bei jeder Rückfrage wie in den anderen Dialogen, Schnellmodus (`_fastGlobal`), Entwurf `_global`. Auftrag beginnt mit `/global [schnell] <app|all|skills>`.
+- Neuer Skill `global` (`.claude/skills/global/`) mit Testskript `scripts/libtest.js` (beide iPad-Größen, beide Reiter, alle Dialoge bis zum Auftrag, JS-Fehler).
+- `LIB` (Version, Zeit, Verlauf der Bibliothek und globaler Aufträge): globale Aufträge gelten im Dashboard als erledigt, sobald `LIB.up` nach dem Start liegt. Der Skill schreibt `LIB` am Ende fort, live nur diese Zeile.
+- Fix: Die Schnellmodus-Schalter liegen als `true` in `drafts`; die Entwurfsliste prüft jetzt den Typ (vorher Fehler `v.trim is not a function` im Dashboard).
+- Geplante Aufgabe nimmt jetzt auch `/global` an.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
