@@ -39,8 +39,7 @@ games/
   feature/        bestehendes Spiel ausbauen
     references/   geteilte Regeln: ipad-technik.md, release.md, anreichern.md
     scripts/      smoke.js (iPad-Smoke-Test), perf.js (Messwerte)
-  gamecreation/   neues Spiel aus einer Idee, mit Recherche
-  ipad-arcade-spiel/  Schnellvariante von gamecreation ohne Recherche
+  gamecreation/   neues Spiel aus einer Idee, mit Recherche (oder Schnellmodus ohne)
 CLAUDE.md         Regeln für Claude Code in diesem Repo
 ```
 
