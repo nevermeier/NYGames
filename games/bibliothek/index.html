@@ -870,9 +870,8 @@ function promptFor(mode,g,wish,done){
     L.push(`/gamecreation ${wish.trim()}`);
   }
   if(done.length)L.push('','Schon geklärt (aus der Spielebibliothek):',...done);
-  L.push('','Prüfe selbst anhand dieses Auftrags und der geklärten Punkte, was für ein wirklich gutes Ergebnis noch offen ist, und stell so viele Rückfragen wie dafür nötig (gebündelt, nichts doppelt).');
-  L.push(mode=='edit'?`Danach in der Spielebibliothek (games/bibliothek/index.html) beim Eintrag ${g.id} die Version erhöhen (aktuell ${g.v}), n um 1 erhöhen, up auf jetzt setzen, einen log-Eintrag vorn anfügen, f und i anpassen und die Messwerte in PERF mit .claude/skills/feature/scripts/perf.js erneuern – im Repo und in der Live-Bibliothek (dort nur diese Zeile per edit_version ändern, nie die ganze Seite neu veröffentlichen).`:'Nach dem Veröffentlichen das Spiel in die Spielebibliothek eintragen (games/bibliothek/index.html, Array GAMES) – im Repo und in der Live-Bibliothek (dort nur die neue Zeile per edit_version einfügen).');
-  L.push('Zum Schluss: alles committen, pushen, einen Pull Request gegen den Standard-Branch erstellen und ihn mergen.');
+  L.push('','Geklärtes nicht erneut fragen. Nur offene, bauentscheidende Punkte gebündelt fragen, sonst sinnvollen Standard nehmen und am Ende nennen.');
+  L.push(mode=='edit'?`Abschluss nach .claude/skills/feature/references/release.md: Version erhöhen (aktuell ${g.v}), Doc, GAMES-Eintrag ${g.id} und PERF (perf.js) im Repo und live (nur diese Zeilen per edit_version), Pull Request erstellen und mergen.`:'Abschluss nach .claude/skills/feature/references/release.md (Variante „Neues Spiel“): Artifact, Doc, GAMES-Eintrag und PERF im Repo und live (nur die neuen Zeilen per edit_version), Pull Request erstellen und mergen.');
   return L.join('\n');
 }
 function step3(){
