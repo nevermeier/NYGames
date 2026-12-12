@@ -142,6 +142,11 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Das Homebildschirm-Icon zeichnet ein kleines Skript im `<head>` beim Laden auf ein Canvas (180 px, randlos, iOS rundet selbst) und hängt es als PNG ein, ohne zusätzliche Datei. Dazu `apple-mobile-web-app-title` „NY Games“.
 - Grenze: Fügt man die Seite über claude.ai zum Homebildschirm hinzu, kann iOS das Icon der umgebenden claude.ai-Seite nehmen statt des Artifacts.
 
+## Release 6.9 (fertig): Icon „Glanz-Gamepad“
+
+- Aus 5 Entwürfen (Neon-Synthwave, Glanz-Gamepad, Pixel-Retro, Spielmodul, Arcade-Joystick) gewählt: weißes Gamepad mit pinkem „NY“, Steuerkreuz und zwei Knöpfen auf einem Verlauf von Koralle zu Pink.
+- Ein SVG (viewBox 180) für Kopf-Logo und Favicon. Das `apple-touch-icon` entsteht beim Laden aus dem Favicon-SVG (Canvas, 180-px-PNG).
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
