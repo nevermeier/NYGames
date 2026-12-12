@@ -123,6 +123,10 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - An: Claude stellt höchstens 3 Rückfragen (bevorzugt Spieler, Optik, Umfang; ohne Claude die 3 passenden Standardfragen), „Weitere Rückfragen“ entfällt. Der Auftrag beginnt mit `/gamecreation schnell <Idee>`, `gamecreation` läuft dann ohne Web-Recherche. Der Auftrag heißt in der Liste „Neues Spiel (schnell): …“.
 - Umschalten setzt bereits geholte Rückfragen zurück.
 
+### 6.6 Schnellmodus auch beim Verbessern
+- Derselbe Schalter im Dialog „<Spiel> verbessern“, eigene Merkung (`_fastEdit`, unabhängig von „Neues Spiel“).
+- An: höchstens 3 Rückfragen (bei klarem Wunsch 0–1), „Weitere Rückfragen“ entfällt, Auftrag `/feature schnell <Spiel>`, Name „<Spiel> verbessern (schnell)“. Skill `feature` setzt dann nur den Wunsch um – ohne Extras, Recherche und „Offen“-Punkte; Test, Messwerte, Release und Merge bleiben.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:

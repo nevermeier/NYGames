@@ -741,8 +741,12 @@ function toggleTip(b){
 const DKEY='nygames.lib.draft.v1';
 let drafts={};try{drafts=JSON.parse(localStorage.getItem(DKEY)||'{}')}catch(e){}
 const saveDraft=()=>{try{localStorage.setItem(DKEY,JSON.stringify(drafts))}catch(e){}};
-/* Schnellmodus für neue Spiele (gamecreation ohne Recherche, max. 3 Rückfragen) – gemerkt in drafts._fast */
-const isFast=()=>sh.mode=='new'&&!!drafts._fast;
+/* Schnellmodus je Dialog-Art, gemerkt in drafts._fast (Neues Spiel) bzw. drafts._fastEdit (Verbessern).
+   Neu: gamecreation ohne Recherche; Verbessern: feature ohne Extras und Recherche. Beides max. 3 Rückfragen. */
+const fastKey=()=>sh.mode=='new'?'_fast':'_fastEdit';
+const isFast=()=>!!drafts[fastKey()];
+const FAST_TXT={new:'Ohne Web-Recherche, höchstens 3 Rückfragen – schneller fertig, dafür weniger durchdacht.',edit:'Nur dein Wunsch, ohne Zusatzfunktionen und Recherche, höchstens 3 Rückfragen – schneller fertig.'};
+const qHint=()=>isFast()?(sh.mode=='new'?'Claude stellt danach höchstens 3 Rückfragen (Spieler, Optik, Umfang), den Rest entscheidet Claude Code selbst.':'Claude stellt danach höchstens 3 Rückfragen, den Rest entscheidet Claude Code selbst.'):'Claude prüft danach, was noch unklar ist, und stellt so viele Rückfragen wie nötig – bei Bedarf in mehreren Runden.';
 let samplerP=null;
 const sampler=()=>samplerP||(samplerP=(window.claude&&claude.use?claude.use('sample'):Promise.resolve(null)).catch(()=>null));
 
@@ -787,8 +791,8 @@ function step1(){
    ${ed&&sh.g.i?`<div class="slrow"><p class="slabel">Vorschläge passend zu ${esc(sh.g.t)}</p><button class="chip dice" id="reroll" title="Andere Vorschläge">${DICE_SVG}Neu würfeln</button></div><div class="sugg" id="ideas">${sh.g.i.map(x=>`<button class="chip idea" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
    <p class="slabel">${ed?'Allgemein':'Schnellwahl'}</p>
    <div class="sugg">${SUGG[sh.mode].map(x=>`<button class="chip" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-   ${ed?'':`<button class="fastsw" id="fastSw" role="switch" aria-checked="${isFast()}"><span class="knob" aria-hidden="true"></span><span><b>Schnellmodus</b><small>Ohne Web-Recherche, höchstens 3 Rückfragen – schneller fertig, dafür weniger durchdacht.</small></span></button>`}
-   <p class="hint" id="qHint">${isFast()?'Claude stellt danach höchstens 3 Rückfragen (Spieler, Optik, Umfang), den Rest entscheidet Claude Code selbst.':'Claude prüft danach, was noch unklar ist, und stellt so viele Rückfragen wie nötig – bei Bedarf in mehreren Runden.'}</p>
+   <button class="fastsw" id="fastSw" role="switch" aria-checked="${isFast()}"><span class="knob" aria-hidden="true"></span><span><b>Schnellmodus</b><small>${FAST_TXT[sh.mode]}</small></span></button>
+   <p class="hint" id="qHint">${qHint()}</p>
    <div class="acts"><button class="btn pri" id="toQ">Weiter zu den Rückfragen</button></div>`;
   const w=$('#wish');w.value=sh.wish;w.focus();
   const upd=()=>{sh.wish=w.value;drafts[sh.g?sh.g.id:'_new']=w.value;saveDraft();$('#toQ').disabled=!w.value.trim()};
@@ -847,13 +851,13 @@ async function step2(){
       const g=sh.g;
       const ask=`Du hilfst, einen Auftrag für ein iPad-Spiel vorzubereiten, das Claude Code danach baut.
 ${sh.mode=='edit'?`Bestehendes Spiel: "${g.t}" (${g.g}, ${g.p}). Beschreibung: ${g.d}\nSchon eingebaut: ${(g.f||[]).join('; ')}\nGewünschte Änderung: ${sh.wish}`:`Neue Spielidee: ${sh.wish}`}
-${isFast()?'Schnellmodus: Stelle höchstens 3 Rückfragen, nur zu dem, was die Idee offen lässt, bevorzugt Spieler, Optik und Umfang des ersten Release.':sh.mode=='new'?NEWQ:`Prüfe zuerst selbst anhand dieses Inputs, was für ein wirklich gutes Ergebnis noch unklar ist (z. B. Umfang, Spielablauf, Steuerung, Optik, Schwierigkeit, Belohnungen, Zielgruppe). Lege danach selbst fest, wie viele Rückfragen nötig sind: ein sehr konkreter Wunsch braucht wenige, ein vager oder großer Wunsch mehr (2 bis 10).`} Frage nichts, was schon klar ist, und nur, was den Bau wirklich verändert. Kurze Fragen auf Deutsch, je 2 bis 4 knappe Antwortmöglichkeiten.
+${isFast()?(sh.mode=='new'?'Schnellmodus: Stelle höchstens 3 Rückfragen, nur zu dem, was die Idee offen lässt, bevorzugt Spieler, Optik und Umfang des ersten Release.':'Schnellmodus: Stelle höchstens 3 Rückfragen, nur zu dem, was den Wunsch wirklich mehrdeutig macht. Ist er klar, stelle 0 bis 1.'):sh.mode=='new'?NEWQ:`Prüfe zuerst selbst anhand dieses Inputs, was für ein wirklich gutes Ergebnis noch unklar ist (z. B. Umfang, Spielablauf, Steuerung, Optik, Schwierigkeit, Belohnungen, Zielgruppe). Lege danach selbst fest, wie viele Rückfragen nötig sind: ein sehr konkreter Wunsch braucht wenige, ein vager oder großer Wunsch mehr (2 bis 10).`} Frage nichts, was schon klar ist, und nur, was den Bau wirklich verändert. Kurze Fragen auf Deutsch, je 2 bis 4 knappe Antwortmöglichkeiten.
 Antworte nur mit JSON: {"reason":"Ein Satz, warum so viele Fragen nötig sind","questions":[{"q":"Frage?","options":["A","B","C"]}]}`;
       const r=await s.json(ask);
       qs=cleanQs(r);if(qs.length)sh.why=String(r.reason||'');else qs=null;
     }catch(e){qs=null}}
     if(qs&&isFast())qs=qs.slice(0,3);
-    sh.qs=qs||(isFast()?[0,2,7].map(i=>FALLBACK.new[i]):FALLBACK[sh.mode].slice());sh.ai=!!qs;
+    sh.qs=qs||(isFast()&&sh.mode=='new'?[0,2,7].map(i=>FALLBACK.new[i]):FALLBACK[sh.mode].slice());sh.ai=!!qs;
   }
   if(sh.step!=2)return;
   $('#shBody').innerHTML=`<p class="hint">${sh.ai?`Claude hält ${sh.qs.length} Rückfragen für nötig${sh.round>1?' (Runde '+sh.round+')':''}${sh.why?': '+esc(sh.why.replace(/([^.!?])$/,'$1.')):'.'}`:'Standard-Rückfragen.'} Du kannst je Frage <b>mehrere Antworten</b> antippen und eine eigene ergänzen. Alles ist freiwillig – offene Punkte klärt Claude Code selbst.</p>
@@ -871,7 +875,7 @@ function buildPrompt(){
 function promptFor(mode,g,wish,done,fast){
   const L=[];
   if(mode=='edit'){
-    L.push(`/feature ${g.t}`,'',`Spiel: ${g.t} – Artifact ${href(g)}`);
+    L.push(`/feature ${fast?'schnell ':''}${g.t}`,'',`Spiel: ${g.t} – Artifact ${href(g)}`);
     L.push(g.repo?`Quelle: games/${g.id}/index.html, Doc: games/${g.id}/README.md`:`Noch nicht im Repo: zuerst den Live-Stand des Artifacts nach games/${g.id}/index.html übernehmen und games/${g.id}/README.md anlegen.`);
     if(g.f)L.push(`Schon eingebaut (laut Bibliothek): ${g.f.join('; ')}`);
     L.push('',`Wunsch: ${wish.trim()}`);
@@ -886,7 +890,7 @@ function promptFor(mode,g,wish,done,fast){
 function step3(){
   stopMic();sh.step=3;steps(3);const txt=buildPrompt();
   $('#shBody').innerHTML=`<label class="l">Dein Auftrag für Claude Code</label><pre class="out" id="out"></pre>
-   <p class="hint">Jeder Auftrag öffnet eine eigene, neue Claude-Code-Sitzung mit dem Repo NYGames. Dort arbeitet der Skill ${sh.mode=='edit'?'<b>feature</b>':isFast()?'<b>gamecreation</b> im Schnellmodus (ohne Recherche)':'<b>gamecreation</b>'}, stellt bei Bedarf Rückfragen, veröffentlicht das Spiel mit neuer Version, erstellt einen Pull Request und mergt ihn. Du bekommst eine Mitteilung, wenn es fertig ist.</p>
+   <p class="hint">Jeder Auftrag öffnet eine eigene, neue Claude-Code-Sitzung mit dem Repo NYGames. Dort arbeitet der Skill ${sh.mode=='edit'?'<b>feature</b>':'<b>gamecreation</b>'}${isFast()?(sh.mode=='edit'?' im Schnellmodus (ohne Extras)':' im Schnellmodus (ohne Recherche)'):''}, stellt bei Bedarf Rückfragen, veröffentlicht das Spiel mit neuer Version, erstellt einen Pull Request und mergt ihn. Du bekommst eine Mitteilung, wenn es fertig ist.</p>
    <div id="res"></div>
    <div class="acts"><button class="btn" id="back2">Zurück</button><button class="btn" id="copy">Kopieren</button><button class="btn pri" id="fire">Claude-Code-Sitzung starten</button></div>`;
   $('#out').textContent=txt;
@@ -901,7 +905,7 @@ $('#sheet').addEventListener('click',async e=>{
     qb.setAttribute('aria-pressed',String(k<0));const m=qb.closest('.qq').querySelector('.multi');if(m)m.textContent=L.length>1?L.length+' gewählt':'Mehrfachauswahl';return}
   const id=e.target.id;
   if(e.target.closest('#reroll')){rerollIdeas(e.target.closest('#reroll'));return}
-  if(e.target.closest('#fastSw')){drafts._fast=!drafts._fast;saveDraft();sh.qs=null;sh.sel={};sh.own={};const b=$('#fastSw');b.setAttribute('aria-checked',String(isFast()));$('#qHint').textContent=isFast()?'Claude stellt danach höchstens 3 Rückfragen (Spieler, Optik, Umfang), den Rest entscheidet Claude Code selbst.':'Claude prüft danach, was noch unklar ist, und stellt so viele Rückfragen wie nötig – bei Bedarf in mehreren Runden.';return}
+  if(e.target.closest('#fastSw')){drafts[fastKey()]=!isFast();saveDraft();sh.qs=null;sh.sel={};sh.own={};$('#fastSw').setAttribute('aria-checked',String(isFast()));$('#qHint').textContent=qHint();return}
   if(id=='toQ'){if(sh.wishSent!==sh.wish){sh.qs=null;sh.sel={};sh.own={};sh.wishSent=sh.wish}step2()}
   else if(id=='back1')step1();
   else if(id=='toP')step3();
@@ -938,7 +942,7 @@ async function fire(btn){
   const res=$('#res'),txt=$('#out').textContent;
   btn.disabled=true;btn.textContent='Wird gestartet …';
   const show=(ok,html)=>{res.innerHTML=`<div class="sent${ok?'':' err'}">${html}</div>`};
-  const r=await fireText(txt,{id:sh.g?sh.g.id:'',t:sh.g?sh.g.t+' verbessern':(isFast()?'Neues Spiel (schnell): ':'Neues Spiel: ')+sh.wish.trim().slice(0,60),skill:sh.g?'/feature':'/gamecreation',known:sh.g?undefined:GAMES.map(g=>g.id)});
+  const r=await fireText(txt,{id:sh.g?sh.g.id:'',t:sh.g?sh.g.t+(isFast()?' verbessern (schnell)':' verbessern'):(isFast()?'Neues Spiel (schnell): ':'Neues Spiel: ')+sh.wish.trim().slice(0,60),skill:sh.g?'/feature':'/gamecreation',known:sh.g?undefined:GAMES.map(g=>g.id)});
   if(r.none){show(false,'<b>Direktstart hier nicht verfügbar.</b><span>Öffne die Bibliothek in der Claude-App oder auf claude.ai, oder kopiere den Auftrag und füge ihn in eine Claude-Code-Sitzung mit dem Repo NYGames ein.</span>');btn.disabled=false;btn.textContent='Claude-Code-Sitzung starten';return}
   if(r.ok){const link=r.link;
     delete drafts[sh.g?sh.g.id:'_new'];saveDraft();

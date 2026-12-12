@@ -3,6 +3,7 @@
 iPad-Spiele als Claude-Artifacts. Je Spiel ein Ordner `games/<id>/` mit `index.html` (Quelle) und `README.md` (Projekt-Doc). `<id>` = `id` im Bibliotheks-Katalog. Überblick: `README.md`.
 
 - Neue Features, Änderungen, Balancing oder Fehler für ein **bestehendes** Spiel → immer den Skill `feature` nutzen.
+- Beide Skills haben einen Schnellmodus (`/feature schnell <Spiel>`, `/gamecreation schnell <Idee>`, in der Bibliothek per Schalter): ohne Recherche bzw. Extras, höchstens 3 Rückfragen.
 - Ein **neues** Spiel aus einer Idee → Skill `gamecreation` (`/gamecreation`, mit Web-Recherche zu ähnlichen Spielen). Mit „schnell“ bzw. „ohne Recherche“ läuft derselbe Skill im Schnellmodus (max. 3 Rückfragen).
 - Antworten und Doku auf Deutsch.
 - Spielebibliothek (Startseite aller Spiele): `games/bibliothek/index.html`, Doc `games/bibliothek/README.md`. Nach einem **neuen** Spiel dort einen Eintrag ergänzen (und eine Zeile in der Spieletabelle von `README.md`), nach jedem Update Version `v`, Anzahl `n`, Zeit `up` und `log` fortschreiben und die Bibliothek neu veröffentlichen. Aufträge aus der Bibliothek (Buttons „Verbessern“ / „Neues Spiel“) beginnen mit `/feature` bzw. `/gamecreation` und enthalten schon geklärte Rückfragen. Sie kommen per „Claude-Code-Sitzung starten“ über die geplante Aufgabe „NYGames: Auftrag aus der Spielebibliothek“ (je Auftrag eine neue Sitzung): Skill ausführen, Spiel und Bibliothek veröffentlichen, committen, Pull Request erstellen **und mergen**.
