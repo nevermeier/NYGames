@@ -118,6 +118,11 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Skills umgebaut: kurze `SKILL.md` mit Checkliste, Details in `references/` (iPad-Technik, Release/Bibliothek/Git, Anreichern), von `feature` und `gamecreation` gemeinsam genutzt. `ipad-arcade-spiel` ist als Schnellmodus in `gamecreation` aufgegangen („schnell“ bzw. „ohne Recherche“ im Auftrag) und als eigener Skill entfernt. `gamecreation` testet jetzt auch mit `smoke.js` und misst mit `perf.js`.
 - Prompt der geplanten Aufgabe gekürzt: nur noch Payload-Regeln, Repo/Branch, Sitzungs-Ausweichwege und Abschlussmeldung; alles andere regelt der Skill.
 
+### 6.5 Schalter „Schnellmodus“ für neue Spiele
+- Im Dialog „Neues Spiel anlegen“ (Schritt 1) ein Schalter **Schnellmodus** (`role="switch"`, 56 px hoch). Die Wahl wird gemerkt (`nygames.lib.draft.v1`, Feld `_fast`).
+- An: Claude stellt höchstens 3 Rückfragen (bevorzugt Spieler, Optik, Umfang; ohne Claude die 3 passenden Standardfragen), „Weitere Rückfragen“ entfällt. Der Auftrag beginnt mit `/gamecreation schnell <Idee>`, `gamecreation` läuft dann ohne Web-Recherche. Der Auftrag heißt in der Liste „Neues Spiel (schnell): …“.
+- Umschalten setzt bereits geholte Rückfragen zurück.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
