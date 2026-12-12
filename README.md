@@ -36,9 +36,11 @@ games/
     README.md     Projekt-Doku: Artifact-Link, Entscheidungen, Technik, Releases, Ideen
   bibliothek/     Startseite aller Spiele (selbst ein Artifact)
 .claude/skills/   Arbeitsabläufe für Claude Code
-  feature/        bestehendes Spiel ausbauen (+ scripts/smoke.js, scripts/perf.js)
+  feature/        bestehendes Spiel ausbauen
+    references/   geteilte Regeln: ipad-technik.md, release.md, anreichern.md
+    scripts/      smoke.js (iPad-Smoke-Test), perf.js (Messwerte)
   gamecreation/   neues Spiel aus einer Idee, mit Recherche
-  ipad-arcade-spiel/  ältere Variante ohne Recherche
+  ipad-arcade-spiel/  Schnellvariante von gamecreation ohne Recherche
 CLAUDE.md         Regeln für Claude Code in diesem Repo
 ```
 

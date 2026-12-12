@@ -113,6 +113,11 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - `PERF` für alle 16 Spiele gemessen; keines wirft JS-Fehler. Die meisten Spiele startet das Messskript nur per Tipp in die Bildschirmmitte, gemessen wird dann oft das Menü.
 - Aufträge nennen als Doku `games/<id>/README.md`.
 
+### 6.4 Schlankere Aufträge, Skills nach Best Practice
+- Der Auftragstext („Verbessern“, „Neues Spiel“, Direktstart) wiederholt keine Einzelschritte mehr, sondern verweist für den Abschluss auf `.claude/skills/feature/references/release.md`. Version, Spiel-ID, Wunsch und geklärte Antworten stehen weiter drin.
+- Skills umgebaut: kurze `SKILL.md` mit Checkliste, Details in `references/` (iPad-Technik, Release/Bibliothek/Git, Anreichern), von `feature` und `gamecreation` gemeinsam genutzt. `ipad-arcade-spiel` ist nur noch eine Schnellvariante von `gamecreation`. `gamecreation` testet jetzt auch mit `smoke.js` und misst mit `perf.js`.
+- Prompt der geplanten Aufgabe gekürzt: nur noch Payload-Regeln, Repo/Branch, Sitzungs-Ausweichwege und Abschlussmeldung; alles andere regelt der Skill.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
