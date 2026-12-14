@@ -41,6 +41,7 @@ games/
     scripts/      smoke.js (iPad-Smoke-Test), perf.js (Messwerte)
   gamecreation/   neues Spiel aus einer Idee, mit Recherche (oder Schnellmodus ohne)
   global/         Bibliothek, alle Spiele oder Skills auf einmal (+ scripts/libtest.js)
+  release/        größeres Release mit Rückfragen, Plan, Freigabe, Optimierung (+ references/)
 CLAUDE.md         Regeln für Claude Code in diesem Repo
 ```
 
@@ -49,6 +50,7 @@ CLAUDE.md         Regeln für Claude Code in diesem Repo
 ## Arbeitsweise
 
 - **Spiel verbessern:** in der Bibliothek ✎ „Verbessern“ oder in Claude Code `/feature <Spiel> <Wunsch>`.
+- **Großes Release / Optimierung:** `/release <Spiel|bibliothek> <Wünsche>` – fragt nach, bis alles klar ist, legt einen Plan zur Freigabe vor, misst vorher/nachher.
 - **Neues Spiel:** in der Bibliothek „Neues Spiel“ oder `/gamecreation <Idee>`.
 - **Bibliothek, alle Spiele, Skills:** in der Bibliothek „Cloud & Verlauf“ → „App & globale Änderungen“ oder `/global <app|all|skills> <Wunsch>`.
 - Jede Änderung: Artifact neu veröffentlichen → `games/<id>/` und Bibliothek im Repo nachziehen → Pull Request → Merge. Der Code im Repo ist die Quelle; die Artifacts sind die veröffentlichte Fassung.
