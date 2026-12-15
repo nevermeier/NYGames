@@ -24,6 +24,7 @@ Selbstgebaute Spiele fürs iPad, jedes als eigenständige HTML-Datei, veröffent
 | [Neon Asteroids](games/neonasteroids/) | Arcade | 1 Spieler | [spielen](https://claude.ai/artifact/3yAEj3bt3akmNYqJXSbGn2) |
 | [Neon Tic Tac Toe](games/neonttt/) | Denken | 1–2 Spieler | [spielen](https://claude.ai/artifact/Ngwcc35xQ9rXr7cFTBTs74) |
 | [Neon Snake](games/neonsnake/) | Arcade | 1 Spieler | [spielen](https://claude.ai/artifact/Nh4BavYP2AMk9apm81NYN6) |
+| [Strichsturm](games/strichsturm/) | Kampf | 1 Spieler | [spielen](https://claude.ai/artifact/HpSRSPpgg2icFngMpAJyhR) |
 
 Aktuelle Versionen und der Update-Verlauf stehen in der Spielebibliothek (Katalog `GAMES` in `games/bibliothek/index.html`).
 

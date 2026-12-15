@@ -15,7 +15,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const ROOT = path.resolve(__dirname, '../../../..');
 const LIB = path.join(ROOT, 'games/bibliothek/index.html');
 // Wie ein Spiel aus dem Menü ins eigentliche Spiel kommt (Selektoren nacheinander antippen).
-const START = { neonfaust: ['#go'], neonnatter: ['#play'] };
+const START = { neonfaust: ['#go'], neonnatter: ['#play'], strichsturm: ['#go'] };
 
 const args = process.argv.slice(2);
 let seconds = 5, write = false; const files = [];
