@@ -1,11 +1,11 @@
 # Strichsturm
 
-Strichfiguren-Brawler fürs iPad: allein gegen 1–3 KI-Gegner auf schwebenden Plattformen. Waffenkisten fallen vom Himmel, wer zuletzt steht, holt die Runde, der Führende trägt die Krone und wird von der KI bevorzugt gejagt.
+MMA-Kampfspiel mit Strichfiguren fürs iPad: allein gegen 1–3 KI-Gegner mit eigenen Kampfstilen auf schwebenden Plattformen. Du steigst vom Weißgurt zum Schwarzgurt auf und lernst dabei Boxen, Kickboxen, Muay Thai, Ringen, Judo und BJJ. Wer zuletzt steht, holt die Runde, der Führende trägt die Krone. Waffenkisten gibt es optional als Chaos-Modus.
 
 - Artifact: https://claude.ai/artifact/HpSRSPpgg2icFngMpAJyhR
 - Quelle: `games/strichsturm/index.html`
 - Genre: Kampf · 1 Spieler (gegen KI)
-- Version: 1.0
+- Version: 2.0
 
 ## Spielkonzept (aus den Rückfragen)
 
@@ -39,17 +39,36 @@ Strichfiguren-Brawler fürs iPad: allein gegen 1–3 KI-Gegner auf schwebenden P
 - Eine HTML-Datei, Canvas 2D, Welt 1600×900 skaliert mit Letterbox, Hintergrund vorgerendert, DPR ≤ 2.
 - Physik mit 2 Teilschritten pro Frame, Pools für Projektile (160), Partikel (500), Gegenstände, Strahlen, Blöcke, Explosionen; Ragdolls max. 6.
 - Sound per WebAudio (synthetisiert), pausiert bei `visibilitychange`.
-- Speicher: `localStorage` `nygames.strichsturm.v1` (`v`, Einstellungen, Matches, Kronen, Runden, Hilfe gesehen).
-- Test-Hooks: `window.__G`, `__step`, `__startRound`.
+- Speicher: `localStorage` `nygames.strichsturm.v1` (`v`, Einstellungen, Matches, Kronen, Runden, Hilfe gesehen; 1.1: `coins`, `ko`, `fko`, `rw`, `hardWin`, `flaw`, `own`, `hat`, `scarf`, `newU`, `fx`, `ctl`; 2.0: `xp`, `chaos`, `helped2`). Alte Stände laden weiter.
+- Test-Hooks: `window.__G`, `__step`, `__startRound`, `__save`, `__ctrl`, `__btnPos`, `__kill`, `__endMatch`, `__TECH`, `__startTech`, `__pick`.
 
-## Release 2 (geplant)
+## Release 2.0 (fertig): MMA-Karriere
+
+Wunsch: „Der Stickman ist ein MMA-Kämpfer, der immer mehr Sportarten lernt und stärker wird, saubere Kampfabläufe, kinetische Energie, Techniken so real wie in den Sportarten.“
+
+Rückfragen: Fortschritt **dauerhaft + im Match**, Waffen **Schalter, Standard aus**, Steuerung **Schlag + Tritt + Griff** (Stick-Richtung wählt die Technik), Gegner **eigene Stile + Rang**.
+
+- **Karriere (dauerhaft):** EP pro Match (Siege ×25, KOs ×8, Treffer bis 60, Matchsieg 80 / sonst 20; ×0,8/1/1,3 je KI-Stärke, ×1,1 ab 2 Gegnern). 8 Gürtel: Weiß (Grundlagen, 0) → Gelb Boxen (120) → Orange Kickboxen (320) → Grün Muay Thai (600) → Blau Ringen (950) → Lila Judo (1400) → Braun BJJ (1950) → Schwarz MMA-Meister (2600). Jeder Rang: +Kraft, +Tempo, +Ausdauer, mehr Nehmerqualität. Neuer Gürtel wird auf dem Endbildschirm gezeigt.
+- **Im Match:** „Siegeswille“ nach jedem Rundensieg (bis ×3, je +8 % Wucht).
+- **24 Techniken:** Jab, Cross, Front-Kick, Sprungtritt, Stoß, Ground & Pound · Haken, Uppercut, Körperhaken · Low/Body/Head Kick, Drehtritt, Superman Punch · Teep, Knie, Ellbogen, Clinch, fliegendes Knie · Double-Leg-Takedown, Slam (Sprawl per Deckung) · Hüftwurf, Fußfeger · Aufgabegriff am Boden. Übersicht im Menü unter „Techniken“.
+- **Kampfablauf:** jede Technik mit Ausholen / Treffer / Erholen, Eingabepuffer 0,2 s, Combos im Takt, Konter ins Ausholen (+30 %), Deckung (Stick ↓ halten, kostet Ausdauer, Deckungsbruch), Ausdauer, Gleichgewicht → Wanken, Knockdown, Aufstehen.
+- **Wucht (kinetische Energie):** Wucht = Technikstärke × Kraft × Siegeswille × Körpertempo (Anlauf auf den Gegner bis +70 %, Sprungtritte mehr). Der Gegner erhält Δv = Wucht / Masse: schwere Ringer fliegen weniger weit, Ringe und Bildschirmwackeln zeigen die Wucht.
+- **Griffe:** Clinch (Knie +30 %), Takedown, Würfe mit Landeschaden, Aufgabegriff; Befreien durch schnelles Tippen (Balken „TIPPEN!“).
+- **KI-Stile:** Boxer, Kickboxer, Thai-Kämpfer, Ringer (schwerer), Judoka, Grappler mit Wunschdistanz und Lieblingstechniken; können, was dein Rang erlaubt; Deckung und Angriffstakt je KI-Stärke.
+- **Steuerung:** 4 Tasten (Springen, Schlag, Tritt, Griff), Tastatur J/K/L/Leertaste.
+- **Waffen:** Menü „Waffen: Aus / Chaos-Kisten“ (Standard Aus); Sturmzeichen „Waffenregen“ nur im Chaos-Modus, neues Sturmzeichen „Eiserne Lunge“.
+- **Live-Version 1.1 übernommen:** Eine andere Sitzung hatte 1.1 (Neon-Look, Garderobe mit 6 Hüten und 6 Schals samt Boni, Münzen und Herausforderungen, Steuerungs-Seite mit Tastengröße, festem Stick, Zielhilfe, Linkshänder, Leuchten und Tasten-Editor) nur live veröffentlicht. 2.0 enthält alles davon; der Tasten-Editor verschiebt jetzt alle 4 Tasten und den Stick, ein altes 2-Tasten-Layout wird zurückgesetzt. „Faust +2“ gilt jetzt für alle Techniken, die Herausforderung zählt KOs ohne Waffe.
+
+## Release 3 (geplant)
 
 - 2–4 Spieler an einem iPad (je Ecke eigene Steuerung), freie Plätze per KI
 - Weitere Arenen (Förderband, Teleporter, zerstörbare Wände)
 - Weitere Waffen (Bumerang, Schlangenwerfer, Bärenfalle)
 
-## Release 3 (geplant)
+- Trainings-Dojo mit Kombo-Aufgaben
+- Oktagon-Arena mit Käfigwand, Dojo-Arena
 
-- Freischaltbare Schals/Hüte und Farben
-- Statistik pro Waffe, Turniermodus mit Siegerehrung
-- Arena-Auswahl und eigene Waffen-Mischung
+## Release 4 (geplant)
+
+- Turniermodus mit Siegerehrung, Statistik pro Technik
+- Arena-Auswahl, eigene Figurenfarben und Siegerposen
