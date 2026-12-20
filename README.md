@@ -8,13 +8,14 @@ Selbstgebaute Spiele fürs iPad, jedes als eigenständige HTML-Datei, veröffent
 
 | Spiel | Genre | Spieler | Live |
 |---|---|---|---|
+| [Synthfunke](games/synthfunke/) | Arcade | 1 Spieler | [spielen](https://claude.ai/artifact/HGENmx7eBSKCFNrGU3ffaZ) |
 | [Schattenwacht](games/schattenwacht/) | Strategie | 1 Spieler | [spielen](https://claude.ai/artifact/W6ahJmnZJSy7zH1uRJkjaK) |
 | [Kampfkreis](games/kampfkreis/) | Kampf | 1–2 Spieler | [spielen](https://claude.ai/artifact/EXZKCeRA7D3GU3WhycA2wN) |
 | [Krawallkommando](games/krawall/) | Kampf | 1–2 Spieler | [spielen](https://claude.ai/artifact/HWq4nzeJ8ymb1sTLSxZbyh) |
 | [Neonnatter](games/neonnatter/) | Arcade | 1 Spieler | [spielen](https://claude.ai/artifact/JQtpVA2trXoYo38tJjAQDt) |
 | [Neonfaust](games/neonfaust/) | Kampf | 1–2 Spieler | [spielen](https://claude.ai/artifact/AWPQWzmPgSavANSFJay2Gg) |
 | [Pixel-Kart Duell](games/pixelkart/) | Rennen | 1–2 Spieler | [spielen](https://claude.ai/artifact/9AYE2rPZiNYA9CgWGptwwA) |
-| [Moorvogel-Jagd](games/moorvogel/) | Duell | 1–2 Spieler | [spielen](https://claude.ai/artifact/7EArp6cQL365tBtaM8WT7Q) |
+| [Moorvogel-Jagd](games/moorvogel/) | Duell | 1–4 Spieler | [spielen](https://claude.ai/artifact/7EArp6cQL365tBtaM8WT7Q) |
 | [Strich-Legion](games/strichlegion/) | Strategie | 1 Spieler | [spielen](https://claude.ai/artifact/Pa67ops6bKcgNYgu1jS3RG) |
 | [Bombenkrater](games/bombenkrater/) | Duell | 2 Spieler | [spielen](https://claude.ai/artifact/1fY9fMr2SULeGBBUm8cFcG) |
 | [Blaulicht City](games/blaulicht/) | Duell | 2 Spieler | [spielen](https://claude.ai/artifact/QkYkWthG96mBm2U9MYPk4w) |

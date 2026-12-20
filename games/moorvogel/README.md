@@ -1,22 +1,28 @@
 # Moorvogel-Jagd
 
-Jagdduell am Küchentisch oder allein gegen den KI-Jäger: runde Moorvögel, seltene Leuchttiere, Power-ups und Erfolge.
+Jagdduell am iPad: allein gegen KI-Jäger, zu zweit, als Party mit bis zu vier oder gemeinsam gegen den Boss – dazu Boss-Rush und Fotomodus.
 
 - Artifact: https://claude.ai/artifact/7EArp6cQL365tBtaM8WT7Q
 - Quelle: `games/moorvogel/index.html`
-- Genre: Duell · 1–2 Spieler
-- Version: 2.0 (Stand der Spielebibliothek)
+- Genre: Duell · 1–4 Spieler
+- Version: 4.1 (Stand der Spielebibliothek, 5 Updates)
+
+Übernommen am 20.12.2026 aus der Live-Fassung des Artifacts; die Releases ab 3.0 lagen nur live und kamen ohne eigene Release-Doku ins Repo. Angaben laut Spielebibliothek.
 
 ## Schon eingebaut
 
-- Jagdduell zu zweit oder allein gegen KI-Jäger (3 Stufen)
-- 5 Karten mit Stimmungen Sommer, Herbst, Winter, Nacht
-- 19 Tierarten, u. a. Sturzfalke, Wendeschwalbe, Spukfink
-- Power-ups: Zeitlupe, Streuschuss, Doppelpunkte
-- 15 Erfolge, Sammelalbum mit Sternen, Musik
+- Duell, Party bis 4 (Viertel) und Koop gegen den Boss an einem iPad
+- 8 KI-Jäger, u. a. Bruno Blitz, Greta Genau, Moorkönig Magnus
+- Boss-Rush: 5 goldene Bosse nacheinander, Boss-Tier je Karte
+- Fotomodus: Tiere im Lichtstrahl knipsen, Fotos im Album
+- 19 Tierarten neu gezeichnet: eigene Formen, Flügelschlag, Sturz mit Landung
+- Rausgucker hinter Hügeln, Büschen, Steinen und Heuballen
 
 ## Verlauf
 
+- 4.1 (2026-12-20): Neue Tiergrafik, Rausgucker hinter Hügeln und Verstecken, Treffer-Sturz mit Landung
+- 4.0 (2026-12-19): Party zu viert, Koop-Bossjagd, Boss-Rush, Fotomodus, Zeitlupen-Replay, 5 KI-Jäger
+- 3.0 (2026-12-12): Boss-Tier je Karte, neue Licht- und Nebeleffekte, vier Boss-Erfolge
 - 2.0 (2026-12-10): Erfolge, KI-Jäger, Power-ups, drei neue Tiere und Musik
 - 1.0 (2026-12-09): Letzter veröffentlichter Stand
 
@@ -24,7 +30,6 @@ Jagdduell am Küchentisch oder allein gegen den KI-Jäger: runde Moorvögel, sel
 
 - Turnier über alle Karten
 - Tägliche Jagd-Herausforderung
-- Boss-Tier zum Rundenende
-- Mehr KI-Jäger mit eigenen Namen und Stärken
-
-> Ins Repo übernommen am 11.12.2026 aus dem Live-Artifact. Frühere Entscheidungen und Technik-Details sind nicht dokumentiert; beim nächsten Release ergänzen (Abschnitte „Technik“ und „Release N (fertig)“).
+- Boss-Rush zu zweit gegeneinander
+- Foto-Aufträge: bestimmte Art in bestimmter Pose
+- Rausgucker ducken sich bei Fehlschüssen oder fliegen auf
