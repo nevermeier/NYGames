@@ -4,6 +4,7 @@ Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen. Vor
 
 - Artifact: https://claude.ai/artifact/JQtpVA2trXoYo38tJjAQDt
 - Quelle: `games/neonnatter/index.html` (eine eigenständige HTML-Datei)
+- Version: 8.0 (Stand der Spielebibliothek, 13 Updates)
 
 ## Entscheidungen
 
@@ -139,6 +140,15 @@ Diese Releases wurden aus der Spielebibliothek gebaut und veröffentlicht, der C
 
 - 3.0: Erfolge, Ruhmeshalle, Kopfschmuck, neue Muster, 15 Power-up-Kombos, Zoom-Kamera
 - 4.0: Wetterzonen mit Nebel, Sturm und Blitzen, Fusionen zu 45 Hybridformen
+
+## Release 5.0 bis 8.0 (live, Doku unvollständig)
+
+Übernommen am 20.12.2026 aus der Live-Fassung des Artifacts; die Releases ab 5.0 lagen nur live und kamen ohne eigene Release-Doku ins Repo. Angaben laut Spielebibliothek.
+
+- 5.0 (2026-12-11): 24 Megaformen, Farb-Werkstatt für eigene Muster, Leuchtspur verwirrt Gegner
+- 6.0 (2026-12-12): Körpertreffer halbiert Schlangen, Fressen nur Kopf an Kopf, Sippen-Beute
+- 7.0 (2026-12-12): Riesensturz: Kleinere besiegen Größere am Körper, Zufallsmodus für Startwurm und Fusion
+- 8.0 (2026-12-20): Attacken je Art mit Lebensleiste, Fressen nur Kleinere, KI-Schwierigkeit
 
 ## Release 2 (geplant)
 
