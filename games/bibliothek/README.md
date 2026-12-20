@@ -147,6 +147,16 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 - Aus 5 Entwürfen (Neon-Synthwave, Glanz-Gamepad, Pixel-Retro, Spielmodul, Arcade-Joystick) gewählt: weißes Gamepad mit pinkem „NY“, Steuerkreuz und zwei Knöpfen auf einem Verlauf von Koralle zu Pink.
 - Ein SVG (viewBox 180) für Kopf-Logo und Favicon. Das `apple-touch-icon` entsteht beim Laden aus dem Favicon-SVG (Canvas, 180-px-PNG).
 
+## Release 7.0 (fertig): Release-Notizen, Spielzeit, Messverlauf, Warteschlange
+
+- Laut Verlauf (`LIB.log`): Release-Notizen je Spiel als Markdown kopieren, Spielzeit & Daumen-Bewertung je iPad, Messverlauf je Version (Ladezeit, fps, Speicher; Feld `h` in `PERF`), Auftrags-Warteschlange im Reiter „Cloud & Verlauf“.
+
+## Release 7.1 (fertig): Spracheingabe, Sortierung, Sterne
+
+- Laut Verlauf: Spracheingabe (Mikrofon) in der Suche, Sortierung nach Spielzeit, Sterne-Bewertung; dazu Darstellung dunkel, hell oder wie das System (`nygames.lib.theme`).
+
+Hinweis: 7.0 und 7.1 wurden zuerst nur live veröffentlicht und am 20.12.2026 aus der Live-Fassung (Version `1797786255-2929`) ins Repo übernommen. Die Beschreibungen oben stammen aus dem Verlauf der Seite, nicht aus einem eigenen Release-Plan.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:

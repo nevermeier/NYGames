@@ -61,6 +61,14 @@ header{display:flex;align-items:center;gap:16px;padding:22px 0 18px;flex-wrap:wr
   font:600 16px Manrope,system-ui,sans-serif;padding:0 18px 0 46px;outline:none}
 .search input:focus-visible{border-color:var(--acc)}
 .search svg{position:absolute;left:16px;top:14px;width:20px;height:20px;color:var(--mute)}
+.search .mic{position:absolute;right:2px;top:2px;width:44px;height:44px;padding:0;justify-content:center;border:0;background:transparent}
+.search .mic svg{position:static;color:inherit}.search .mic span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.search .mic.on{background:#ff5d5d;color:#fff}
+body.dict .search input{padding-right:52px}
+.sortsel{height:48px;border-radius:24px;flex:none}
+.tag.nr{border:1.5px dashed var(--line);background:transparent}
+.stars{display:inline-flex;gap:2px}.stars button{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--line);padding:0}
+.stars button.on{color:#ffc531}.stars button:active{transform:scale(.9)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
@@ -246,7 +254,41 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
 .tipc b{font:600 17px/1.2 Unbounded,system-ui,sans-serif}
 .tipc p{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
 .tipc .btn{align-self:flex-start;height:44px;font-size:14px;padding:0 16px;margin-top:auto}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Spielzeit & Daumen */
+.rate{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:24px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);max-width:calc(100vw - 32px);animation:rise .25s ease-out}
+.rate[hidden]{display:none}
+.badge[hidden],.peek[hidden]{display:none}
+.wq li>svg{width:40px;height:30px;border-radius:8px;flex:none}
+.rate>svg{width:44px;height:33px;border-radius:9px;flex:none}
+.rate div{min-width:0}.rate b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rate small{color:var(--mute);font-size:12.5px}
+.rate .th{width:52px;height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg2);font-size:24px;cursor:pointer;flex:none}
+.rate .th:active{transform:scale(.94)}.rate .stars button{width:44px;height:52px}.rate .rx{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer;flex:none}
+@keyframes rise{from{transform:translate(-50%,20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rate{animation:none}}
+.tip .pstat{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}.tip .pstat span{font-size:13px;font-weight:800;padding:4px 10px;border-radius:12px;background:var(--bg2)}
+.tip .tacts{display:flex;gap:8px;flex-wrap:wrap}
+/* Release-Notizen */
+.relout{width:100%;min-height:180px;margin-top:10px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:13px/1.45 ui-monospace,Menlo,monospace;padding:10px}
+/* Trend und Messverlauf */
+.tr{font-weight:800;font-size:12.5px;padding:3px 9px;border-radius:10px;background:var(--bg2)}
+.tr.up{color:#3ecf8e}.tr.down{color:#ff5d5d}.tr.same{color:var(--mute)}
+.pvhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pvhead b{flex:1;min-width:220px;font-size:15px}
+.ptab td small{color:var(--mute);font-size:12px;margin-left:5px}
+.ptab td small.up{color:#3ecf8e}.ptab td small.down{color:#ff5d5d}
+/* Warteschlange */
+.wq{background:var(--bg2);border:1.5px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.wq>b{display:flex;align-items:center;gap:8px;font:800 14px Manrope,system-ui,sans-serif;padding:2px 4px;flex-wrap:wrap}
+.wq>b .btn{margin-left:auto}
+.wq ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.wq li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.wq li.skip{border-color:#ff5d5d66}
+.wq li .qn{flex:none}
+.wq li div{flex:1;min-width:0}.wq li strong{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wq li small{color:var(--mute);font-size:12.5px}
+.wq li button{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font-size:17px;cursor:pointer;flex:none}
+.wq .i-wait{background:#a98bff}
 .kpi{padding:14px 16px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .kpi small{color:var(--mute);font-weight:700;font-size:12.5px}
 .kpi b{font:800 26px/1.15 Unbounded,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -336,7 +378,7 @@ body.dict .mic{display:inline-flex}
 @media(max-width:760px){.panels,.tips{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{padding:0 16px}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero{grid-template-columns:1fr}.hero .art{min-height:220px}}
-@media(max-width:600px){.search{max-width:none;flex-basis:100%}.card p{display:none}.bar h2{width:100%}}
+@media(max-width:600px){.search{max-width:none;flex:1 1 200px}.card p{display:none}.bar h2{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -348,7 +390,14 @@ body.dict .mic{display:inline-flex}
       <div><h1>NY Games</h1><small id="count">Spielebibliothek</small></div>
     </div>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Spiel suchen" autocomplete="off" aria-label="Spiel suchen"></label>
+      <input id="q" type="search" placeholder="Spiel suchen" autocomplete="off" aria-label="Spiel suchen"><button type="button" class="mic" data-mic="q" aria-label="Suche einsprechen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>Sprechen</span></button></label>
+    <select class="chip sortsel" id="sort" aria-label="Sortierung">
+      <option value="new">Neueste zuerst</option>
+      <option value="played">Zuletzt gespielt</option>
+      <option value="time">Meiste Spielzeit</option>
+      <option value="rate">Beste Bewertung</option>
+      <option value="az">A bis Z</option>
+    </select>
     <button class="themebtn" id="themeBtn" aria-label="Darstellung wechseln"></button>
     <button class="newbtn" id="newGame"><svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Neues Spiel</button>
   </header>
@@ -366,11 +415,6 @@ body.dict .mic{display:inline-flex}
   <div class="bar">
     <h2>Alle Spiele</h2>
     <div class="chips" id="chips"></div>
-    <select class="chip" id="sort" aria-label="Sortierung">
-      <option value="new">Neueste zuerst</option>
-      <option value="played">Zuletzt gespielt</option>
-      <option value="az">A bis Z</option>
-    </select>
   </div>
   <div class="grid" id="grid"></div>
   </section>
@@ -389,16 +433,21 @@ body.dict .mic{display:inline-flex}
       <section class="panel"><h3>Updates pro Tag <small>letzte 14 Tage</small></h3><div id="chart"></div></section>
       <section class="panel"><h3>Pflegebedarf <small>Tage seit dem letzten Update</small></h3><div id="care"></div></section>
       <section class="panel wide"><h3>Messwerte <small>Smoke-Test auf iPad mini und iPad Pro, CPU 4× gedrosselt</small></h3><div id="perf"></div></section>
+      <section class="panel wide"><h3>Messverlauf je Version <small>Ladezeit, fps und Speicher: wurde es schneller?</small></h3><div id="pverl"></div></section>
+      <section class="panel wide"><h3>Spielzeit &amp; Bewertung <small>auf diesem iPad, automatisch erfasst</small></h3><div id="playt"></div></section>
     </div>
-    <div class="bar"><h2>Verlauf</h2><select class="chip" id="hGame" aria-label="Verlauf nach Spiel filtern"></select></div>
+    <div class="bar"><h2>Verlauf</h2><select class="chip" id="hGame" aria-label="Verlauf nach Spiel filtern"></select><button class="chip" id="relCopy" title="Gesamten Verlauf des gewählten Spiels als Markdown kopieren">Release-Notizen kopieren</button></div>
+    <div id="relRes"></div>
     <div class="hist" id="hist"></div>
   </section>
 
   <footer>
     <span>Ein Tipp öffnet immer die aktuelle Version des Spiels.</span>
-    <span>Favoriten und „Zuletzt gespielt“ bleiben auf diesem iPad gespeichert.</span>
+    <span>Favoriten, „Zuletzt gespielt“, Spielzeit und Sterne bleiben auf diesem iPad gespeichert.</span>
   </footer>
 </div>
+
+<div class="rate" id="rate" hidden role="dialog" aria-label="Spiel bewerten"></div>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="box">
@@ -415,13 +464,14 @@ body.dict .mic{display:inline-flex}
    f: schon eingebaute Features (Info-Bubble), i: passende Verbesserungsideen (Vorschläge im Dialog)
    art: Motiv des Covers, c: [Hintergrund oben, unten, Motivfarbe, Akzent], repo:1 = Quelle liegt in games/<id>/ (Doku: games/<id>/README.md) */
 const GAMES=[
+ {id:'synthfunke',t:'Synthfunke',d:'Neon-Synthwave-Arcade: per Wischen durch Gegner dashen, Kristalle sammeln, Kombos bis ×10 und Bosse knacken.',g:'Arcade',p:'1 Spieler',u:'HGENmx7eBSKCFNrGU3ffaZ',up:'2026-12-12T00:45:57Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-12T00:45:57Z", "t": "Erstes Release: Dash, Kombos, Wellen mit Bossen, Bestenliste"}],art:'ring',c:['#4a0b5e','#0b0220','#29f0ff','#ffe14d'],repo:1,f:["Tippen zum Fliegen, Wischen für den Dash durch Gegner", "Kristalle sammeln: Kombo und Multiplikator bis ×10", "4 Gegnertypen, alle 5 Wellen ein Boss mit Schildlücken", "Nova-Schockwelle per Doppeltipp oder Knopf", "Schwierigkeit passt sich an, Synthwave-Musik und Effekte", "Lokale Bestenliste (Top 5)"],i:["Skins und Figuren für den Funken", "Power-ups: Magnet, Schild, Zeitlupe", "Upgrades zwischen den Runden", "Tages-Herausforderung", "Neue Gegner und Boss-Muster"]},
  {id:'schattenwacht',t:'Schattenwacht',d:'Düster-Fantasy-Tower-Defense: Türme auf Bauplätzen setzen, verbessern und die Heere der Finsternis samt Bossen aufhalten.',g:'Strategie',p:'1 Spieler',u:'W6ahJmnZJSy7zH1uRJkjaK',up:'2026-12-10T23:10:52Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-10T23:10:52Z", "t": "Erstes Release: Kampagne, 4 Bosse, Endlosmodus, Talentbaum, Musik"}],art:'castle',c:['#5a2440','#140c1c','#0c0810','#ff8a3a'],repo:1,f:["4 Türme mit 3 Stufen und je 2 Spezialisierungen", "Bauen per Tippen (Radialmenü) oder Ziehen von der Turmleiste", "Kampagne: 8 Gebiete, 13 Gegnertypen, 4 Bosse, Sterne", "Endlosmodus mit Rekord je Karte, Boss alle 10 Wellen", "Talentbaum mit 20 dauerhaften Upgrades, Zauber Feuerregen und Verstärkung", "Schwierigkeit passt sich an, Speichern vor jeder Welle, Musik und Effekte"],i:["Helden mit eigenen Fähigkeiten", "Herausforderungs-Modi je Gebiet (z. B. nur Magie)", "Weitere Gebiete und Bosse", "Bestiarium mit Gegnerwerten", "Erfolge und Ruhmeshalle"]},
- {id:'kampfkreis',t:'Kampfkreis',d:'3D-Kampfspiel im Comic-Look mit freien Kombos, Jonglagen und Ringen zum Durchbrechen: zu zweit an einem iPad oder online.',g:'Kampf',p:'1–2 Spieler',u:'EXZKCeRA7D3GU3WhycA2wN',up:'2026-12-10T20:47:13Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T20:47:13Z", "t": "Tasten-Fix zu zweit, Kostüme, Prüfungen, Bruch-Ringe, Comic-Look"}, {"v": "1.0", "at": "2026-12-10T18:34:23Z", "t": "Erstes Release: 3D-Duell mit freien Kombos, auch online"}],art:'versus',c:['#2a1630','#0f1016','#ff6a1f','#ffd23f'],repo:1,f:["4 Kämpfer mit je 3 Kostümen und 3 Siegerposen", "Freie Kombo-Ketten, Jonglagen, Würfe, Seitschritt", "5 Ringe, Lagerhalle und Eispalast mit Wänden und Böden zum Durchbrechen", "Zorn-Leiste, Wandtreffer laden sie schneller", "Zu zweit an einem iPad oder online, CPU in 3 Stufen", "Training mit 20 Kombo-Prüfungen, Comic-Look"],i:["Mehr Kämpfer mit eigenen Stilen", "Story- und Arcade-Modus mit Endgegner", "Prüfungen mit Wandbruch und Zornkunst", "Kostüm-Editor mit freien Farben"]},
+ {id:'kampfkreis',t:'Kampfkreis',d:'3D-Kampfspiel im Comic-Look: vier Schwertkämpfer, Waffen zum Freischalten und Verbessern, freie Kombos und Ringe zum Durchbrechen, zu zweit oder online.',g:'Kampf',p:'1–2 Spieler',u:'EXZKCeRA7D3GU3WhycA2wN',up:'2026-12-12T03:20:24Z',v:'4.0',n:4,log:[{"v": "4.0", "at": "2026-12-12T03:20:24Z", "t": "Stick-Steuerung mit Tastengröße, dezente Comic-Effekte, Klingen-Material"}, {"v": "3.0", "at": "2026-12-12T02:22:08Z", "t": "Schwertkämpfer, 5 Waffen mit Stufen, Schmiede, Klassik-Modus"}, {"v": "2.0", "at": "2026-12-10T20:47:13Z", "t": "Tasten-Fix zu zweit, Kostüme, Prüfungen, Bruch-Ringe, Comic-Look"}, {"v": "1.0", "at": "2026-12-10T18:34:23Z", "t": "Erstes Release: 3D-Duell mit freien Kombos, auch online"}],art:'versus',c:['#2a1630','#0f1016','#ff6a1f','#ffd23f'],repo:1,f:["4 Schwertkämpfer mit eigenem Stil, Kostümen und Siegerposen", "5 Waffen mit eigenen Kombos: durch Siege frei, Stufe steigt mit Erfahrung", "Schmiede: Schärfe, Wucht, Länge und Aussehen mit Münzen verbessern", "Freie Kombo-Ketten, Jonglagen, Würfe; Ringe mit Wänden zum Durchbrechen", "Zu zweit an einem iPad oder online, CPU in 3 Stufen, Training mit Prüfungen", "Stick mit einstellbarer Tastengröße, Comic-Effekte; Klassik-Modus ohne Waffen"],i:["Waffen-Spezialfähigkeiten wie Frost und Glut", "Parieren mit perfektem Timing", "Story- und Arcade-Modus mit Endgegner", "Mehr Kämpfer mit eigenen Stilen", "Bühnen mit Vordergrund-Ebene und Lichtstimmung"]},
  {id:"krawall",t:"Krawallkommando",d:"Pixel-Run-and-Gun: zerstörbares Gelände, Fahrzeuge, Bosse und befreite Helden für deinen Trupp.",g:"Kampf",p:"1–2 Spieler",u:"HWq4nzeJ8ymb1sTLSxZbyh",up:"2026-12-10T23:29:00Z",v:"5.0",n:6,log:[{"v": "5.0", "at": "2026-12-10T23:29:00Z", "t": "Zielhilfe, bessere Touch-Steuerung, Leuchteffekte, leichterer fester Schwierigkeitsgrad"}, {"v": "4.1", "at": "2026-12-10T18:18:12Z", "t": "Fahrzeuge und Bosse in doppelter Pixeldichte mit Umriss"}, {"v": "4.0", "at": "2026-12-10T02:54:58Z", "t": "Doppelte Pixeldichte mit Gesichtern, feinere Kacheln, 4 neue Helden"}, {"v": "3.0", "at": "2026-12-10T02:38:36Z", "t": "Koop zu zweit, Kampagnen-Karte mit Endboss, Tagesmission, Erfolge"}, {"v": "2.0", "at": "2026-12-10T02:15:28Z", "t": "Bosse, Fahrzeuge, neue Gegner, 14 Helden, flüssiger und größer"}, {"v": "1.0", "at": "2026-12-10T01:43:29Z", "t": "Erstes Release: Run-and-Gun mit zerstörbarem Gelände"}],art:"boom",c:["#ff9a3c", "#7a2e1c", "#2b1a12", "#ffe14d"],repo:1,f:["Zielhilfe zielt automatisch, analoger Stick, große Knöpfe", "Leuchteffekte, Schockwellen, Funken, Pixel-Art mit Gesichtern", "Zerstörbares Gelände, Gebäude stürzen ein", "18 eigene Helden, 3 Herzen mit Regeneration", "Koop zu zweit, Kampagne mit Endboss, Tagesmission", "Jeep, Kampfroboter und Bosse wie Panzer und Hubschrauber"],i:["Ausweichrolle mit kurzer Unverwundbarkeit", "Weitere Fahrzeuge: Boot und steuerbarer Heli", "Koop-Kombos zweier Helden", "Neue Bosse mit eigenen Phasen"]},
- {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte, wachse endlos und lass die KI-Schlangen gegen dich prallen.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',up:'2026-12-10T23:29:44Z',v:'4.0',n:9,log:[{"v": "4.0", "at": "2026-12-10T23:29:44Z", "t": "Wetterzonen mit Nebel, Sturm und Blitzen, Fusionen zu 45 Hybridformen"}, {"v": "3.0", "at": "2026-12-10T23:07:42Z", "t": "Erfolge, Ruhmeshalle, Kopfschmuck, neue Muster, 15 Power-up-Kombos, Zoom-Kamera"}, {"v": "2.0", "at": "2026-12-10T21:21:00Z", "t": "Kleinere Schlangen fressen, Geist-Power-up, Skins und Muster freischalten"}, {"v": "1.8", "at": "2026-12-10T02:19:58Z", "t": "Neue Schlangen-Grafik je Art, Hintergrund, Kamera und Startschutz"}, {"v": "1.7", "at": "2026-12-10T01:48:39Z", "t": "Sechs Schlangenarten mit je 10 Entwicklungsstufen"}, {"v": "1.6", "at": "2026-12-10T01:33:23Z", "t": "10 Drachenformen, Finale nach der Endstufe, Drachenbuch"}, {"v": "1.5", "at": "2026-12-10T01:14:19Z", "t": "Unbegrenztes Wachstum und Entwicklungsstufen"}, {"v": "1.0.1", "at": "2026-12-10T01:04:41Z", "t": "Schlange auf hochauflösenden Displays mittig"}, {"v": "1.0", "at": "2026-12-10T01:02:21Z", "t": "Erstes Release: Neon-Schlangen-Arena"}],art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8'],repo:1,f:["Arena mit 14 KI-Schlangen, Würmchen und KI-Charakteren", "10 Schlangenarten mit je 10 Stufen, Spezialfähigkeit, Finale", "Wetterzonen: Nebel, Sturm und lähmende Blitze", "Fusion mit Gefährten zu 45 Hybridformen", "6 Power-ups, 15 Kombos, 69 Erfolgsstufen, Ruhmeshalle", "16 Farben, 15 Muster und 8 Kopfschmuck-Teile freischalten"],i:["Modi: Zeitrennen, Überleben, 2 Spieler gegenüber", "Weitere Wetterarten wie Polarlicht mit Doppelfutter", "Tägliche Herausforderung mit Erfolgs-Bonus"]},
+ {id:'neonnatter',t:'Neonnatter',d:'Schlangen-Arena: friss Lichtpunkte und Kleinere, wachse endlos und besiege Gegner mit der Attacke deiner Art.',g:'Arcade',p:'1 Spieler',u:'JQtpVA2trXoYo38tJjAQDt',up:'2026-12-20T17:00:47Z',v:'8.0',n:13,log:[{"v": "8.0", "at": "2026-12-20T17:00:47Z", "t": "Attacken je Art mit Lebensleiste, Fressen nur Kleinere, KI-Schwierigkeit"}, {"v": "7.0", "at": "2026-12-12T01:37:30Z", "t": "Riesensturz: Kleinere besiegen Größere am Körper, Zufallsmodus für Startwurm und Fusion"}, {"v": "6.0", "at": "2026-12-12T00:42:37Z", "t": "Körpertreffer halbiert Schlangen, Fressen nur Kopf an Kopf, Sippen-Beute"}, {"v": "5.0", "at": "2026-12-11T23:57:08Z", "t": "24 Megaformen, Farb-Werkstatt für eigene Muster, Leuchtspur verwirrt Gegner"}, {"v": "4.0", "at": "2026-12-10T23:29:44Z", "t": "Wetterzonen mit Nebel, Sturm und Blitzen, Fusionen zu 45 Hybridformen"}, {"v": "3.0", "at": "2026-12-10T23:07:42Z", "t": "Erfolge, Ruhmeshalle, Kopfschmuck, neue Muster, 15 Power-up-Kombos, Zoom-Kamera"}, {"v": "2.0", "at": "2026-12-10T21:21:00Z", "t": "Kleinere Schlangen fressen, Geist-Power-up, Skins und Muster freischalten"}, {"v": "1.8", "at": "2026-12-10T02:19:58Z", "t": "Neue Schlangen-Grafik je Art, Hintergrund, Kamera und Startschutz"}, {"v": "1.7", "at": "2026-12-10T01:48:39Z", "t": "Sechs Schlangenarten mit je 10 Entwicklungsstufen"}, {"v": "1.6", "at": "2026-12-10T01:33:23Z", "t": "10 Drachenformen, Finale nach der Endstufe, Drachenbuch"}],art:'snake',c:['#16093a','#3a0f5e','#39ff9f','#ff4fd8'],repo:1,f:["Arena mit 14 KI-Schlangen, Würmchen und KI-Charakteren, Zufallsmodus für Startwurm und Gefährte", "Kampf: Attacke je Art mit Lebensleiste, Fressen nur Kleinere, KI-Schwierigkeit", "10 Schlangenarten mit je 10 Stufen, Spezialfähigkeit, Finale", "Wetterzonen, Fusion zu 45 Hybrid- und 24 Megaformen", "7 Power-ups, 15 Kombos, 90 Erfolgsstufen", "Werkstatt: Lichtfarben mischen, eigene Muster entwerfen"],i:["Modi: Zeitrennen, Überleben, 2 Spieler gegenüber", "Attacken-Upgrades je Stufe, z. B. Doppelpeitsche", "Ausweichen oder Blocken mit Zeitfenster", "Tägliche Herausforderung mit Erfolgs-Bonus", "Weitere Wetterarten wie Polarlicht mit Doppelfutter", "Eigene Kopfschmuck-Teile in der Werkstatt bauen"]},
  {id:'neonfaust',t:'Neonfaust',d:'Stickman-Kampfkunst mit 10 Stilen, Kombos, Bossen, Strecken-Modus und Koop zu zweit.',g:'Kampf',p:'1–2 Spieler',u:'AWPQWzmPgSavANSFJay2Gg',up:'2026-12-10T02:12:13Z',v:'3.9',n:9,log:[{"v": "3.9", "at": "2026-12-10T02:12:13Z", "t": "Kombos aller Champions mit Posen-Folgen und neuen Techniken"}, {"v": "3.8", "at": "2026-12-10T01:58:51Z", "t": "Natürlichere Kampfbewegungen, Trefferzonen, Bōjutsu, Kali, Krav Maga"}, {"v": "3.7", "at": "2026-12-10T01:45:27Z", "t": "iPad-Feinschliff, Auswahl mit 7 Spalten auf dem iPad mini"}, {"v": "3.6.1", "at": "2026-12-10T01:41:13Z", "t": "Klingen-Champions, flüssigere Kampfanimationen"}, {"v": "3.6", "at": "2026-12-10T01:11:52Z", "t": "Strecken-Modus, Startschwert, größere Oberfläche"}, {"v": "3.5", "at": "2026-12-09T21:14:56Z", "t": "Drei neue Champions, mehr Kombos, Schwierigkeitsstufen"}, {"v": "3.0", "at": "2026-12-09T20:45:16Z", "t": "Upgrades, Herausforderungen, 2-Spieler-Koop"}, {"v": "2.0", "at": "2026-12-09T20:03:33Z", "t": "Gegnertypen, Bosse, Waffen, Würfe, Arenen"}, {"v": "1.0", "at": "2026-12-09T00:15:46Z", "t": "Erstes Release: Neon-Stickman-Brawler"}],art:'fist',c:['#2a0a2e','#6b1240','#ff4f7b','#ffd166'],repo:1,f:["Über 10 Kampfstile inkl. Bōjutsu, Kali, Krav Maga, mit Kombos und Konter", "Wellen- und Strecken-Modus mit Bossen und 3 Arenen", "Waffen (Schwert, Bo-Stab, Nunchaku) und Items", "Upgrade-Karten, Herausforderungen, freischaltbare Champions", "2-Spieler-Koop an einem iPad, 3 Schwierigkeitsstufen"],i:["Story-Modus „Weg der Neonfaust“ mit 12 Stationen", "Trainings-Dojo mit Kombo-Aufgaben", "Tägliche Herausforderung mit Tagesrekord", "Kämpfer-Garderobe: Farben, Gürtel, Siegerposen", "Gegenüber-Modus für zwei Spieler"]},
  {id:'pixelkart',t:'Pixel-Kart Duell',d:'Kart-Rennen in Pixel-Optik mit Drifts, Schanzen und 13 Waffen – auch zu zweit auf zwei iPads.',g:'Rennen',p:'1–2 Spieler',u:'9AYE2rPZiNYA9CgWGptwwA',up:'2026-12-09T22:44:51Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-09T22:44:51Z", "t": "Letzter veröffentlichter Stand"}],art:'kart',c:['#3aa655','#1d6b3a','#ff5a3c','#fff3b0'],repo:1,f:["Kart-Rennen in Draufsicht mit 4 KI-Gegnern", "4 Strecken: Wiese, Wüste, Eis, Burg", "Drift mit Mini-Turbo, Schanzen", "13 Waffen wie Zielrakete, Mine, Schockwelle, Blitz", "Duell auf zwei iPads per Raum-Code, Touch-Joystick"],i:["Grand Prix über alle 4 Strecken mit Punktewertung", "Zeitfahren mit Geisterfahrer", "Neue Strecken (z. B. Vulkan, Nachtstadt)", "Fahrer und Karts freischalten", "Splitscreen für 2 Spieler an einem iPad"]},
- {id:'moorvogel',t:'Moorvogel-Jagd',d:'Jagdduell am Küchentisch oder allein gegen den KI-Jäger: runde Moorvögel, seltene Leuchttiere, Power-ups und Erfolge.',g:'Duell',p:'1–2 Spieler',u:'7EArp6cQL365tBtaM8WT7Q',up:'2026-12-10T02:54:43Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T02:54:43Z", "t": "Erfolge, KI-Jäger, Power-ups, drei neue Tiere und Musik"}, {"v": "1.0", "at": "2026-12-09T22:42:50Z", "t": "Letzter veröffentlichter Stand"}],art:'bird',c:['#7cc8ff','#bfe8ff','#5c3b2e','#ff9f43'],repo:1,f:["Jagdduell zu zweit oder allein gegen KI-Jäger (3 Stufen)", "5 Karten mit Stimmungen Sommer, Herbst, Winter, Nacht", "19 Tierarten, u. a. Sturzfalke, Wendeschwalbe, Spukfink", "Power-ups: Zeitlupe, Streuschuss, Doppelpunkte", "15 Erfolge, Sammelalbum mit Sternen, Musik"],i:["Turnier über alle Karten", "Tägliche Jagd-Herausforderung", "Boss-Tier zum Rundenende", "Mehr KI-Jäger mit eigenen Namen und Stärken"]},
+ {id:'moorvogel',t:'Moorvogel-Jagd',d:'Jagdduell am iPad: allein gegen KI-Jäger, zu zweit, als Party mit bis zu vier oder gemeinsam gegen den Boss – dazu Boss-Rush und Fotomodus.',g:'Duell',p:'1–4 Spieler',u:'7EArp6cQL365tBtaM8WT7Q',up:'2026-12-20T16:58:11Z',v:'4.1',n:5,log:[{"v": "4.1", "at": "2026-12-20T16:58:11Z", "t": "Neue Tiergrafik, Rausgucker hinter Hügeln und Verstecken, Treffer-Sturz mit Landung"}, {"v": "4.0", "at": "2026-12-19T23:01:54Z", "t": "Party zu viert, Koop-Bossjagd, Boss-Rush, Fotomodus, Zeitlupen-Replay, 5 KI-Jäger"}, {"v": "3.0", "at": "2026-12-12T00:52:22Z", "t": "Boss-Tier je Karte, neue Licht- und Nebeleffekte, vier Boss-Erfolge"}, {"v": "2.0", "at": "2026-12-10T02:54:43Z", "t": "Erfolge, KI-Jäger, Power-ups, drei neue Tiere und Musik"}, {"v": "1.0", "at": "2026-12-09T22:42:50Z", "t": "Letzter veröffentlichter Stand"}],art:'bird',c:['#7cc8ff','#bfe8ff','#5c3b2e','#ff9f43'],repo:1,f:["Duell, Party bis 4 (Viertel) und Koop gegen den Boss an einem iPad", "8 KI-Jäger, u. a. Bruno Blitz, Greta Genau, Moorkönig Magnus", "Boss-Rush: 5 goldene Bosse nacheinander, Boss-Tier je Karte", "Fotomodus: Tiere im Lichtstrahl knipsen, Fotos im Album", "19 Tierarten neu gezeichnet: eigene Formen, Flügelschlag, Sturz mit Landung", "Rausgucker hinter Hügeln, Büschen, Steinen und Heuballen"],i:["Turnier über alle Karten", "Tägliche Jagd-Herausforderung", "Boss-Rush zu zweit gegeneinander", "Foto-Aufträge: bestimmte Art in bestimmter Pose", "Rausgucker ducken sich bei Fehlschüssen oder fliegen auf"]},
  {id:'strichlegion',t:'Strich-Legion',d:'Echtzeit-Strategie mit Strichmännchen-Armeen: Feldzug in zwei Akten, Duell gegen KI-Rivalen, Zauber und Helden.',g:'Strategie',p:'1 Spieler',u:'Pa67ops6bKcgNYgu1jS3RG',up:'2026-12-10T17:47:52Z',v:'2.0',n:2,log:[{"v": "2.0", "at": "2026-12-10T17:47:52Z", "t": "Duell-Modus, Zauber und Held, Schmiede-Vorschau, Wellenbonus, Akt II"}, {"v": "1.0", "at": "2026-12-09T00:14:10Z", "t": "Letzter veröffentlichter Stand"}],art:'castle',c:['#ffb86b','#ff7e5f','#3b2a4a','#fff1d6'],repo:1,f:["Echtzeit-Strategie mit 7 Einheiten, Schmiede mit Diagramm-Vorschau", "Duell gegen 3 KI-Rivalen (Best of 3)", "Zauber und aufsteigender Held im Feldzug, Endlos und Duell", "Feldzug mit 15 Leveln in 2 Akten, Berserker und Schamanen", "7 Arenen mit Ereignissen wie Gewitter und Sumpfgas", "Endlos-Wellen mit Wellenbonus und Stern-Multiplikator"],i:["2-Spieler-Duell an einem iPad", "Neue Fraktion mit eigenen Einheiten", "Mehrere Helden zur Auswahl", "Täglicher Feldzug-Level"]},
  {id:'strichsturm',t:'Strichsturm',d:'MMA mit Strichfiguren: vom Weißgurt zum Meister aufsteigen, Boxen bis BJJ lernen, wer zuletzt steht, holt Runde und Krone.',g:'Kampf',p:'1 Spieler',u:'HpSRSPpgg2icFngMpAJyhR',up:'2026-12-16T00:07:16Z',v:'2.0',n:3,log:[{"v": "2.0", "at": "2026-12-16T00:07:16Z", "t": "MMA-Karriere: 8 Gürtel, 6 Kampfsportarten, 24 Techniken mit Wucht, Clinch, Würfen und Aufgabegriffen"}, {"v": "1.1", "at": "2026-12-15T23:45:46Z", "t": "Neon-Look, Garderobe mit Hüten und Schals, anpassbare Steuerung, Fehlerkorrekturen"}, {"v": "1.0", "at": "2026-12-15T00:35:01Z", "t": "Erstes Release: 8 Arenen, 8 Waffen, KI-Gegner, Krone"}],art:'fist',c:['#0b1230','#1a1338','#2fe6d6','#ff5a6e'],repo:1,f:["MMA-Karriere: 8 Gürtel, Boxen, Kickboxen, Muay Thai, Ringen, Judo, BJJ", "24 echte Techniken: Jab bis Head Kick, Clinch-Knie, Takedown, Hüftwurf, Aufgabegriff", "Wucht aus Körpermasse und Tempo, Deckung, Ausdauer, Konter, Knockdowns", "KI-Gegner mit Kampfstilen (Boxer, Ringer, Thai-Kämpfer …), wachsen mit deinem Rang", "Garderobe mit Hüten und Schals, Münzen und Herausforderungen", "4 Tasten (Springen, Schlag, Tritt, Griff), verschiebbar; Waffenkisten als Chaos-Modus"],i:["2–4 Spieler an einem iPad", "Trainings-Dojo mit Kombo-Aufgaben", "Turniermodus mit Siegerehrung", "Neue Arenen: Oktagon mit Käfigwand, Dojo, Förderband"]},
  {id:'bombenkrater',t:'Bombenkrater',d:'Bomben legen, Wände sprengen: Duell gegenüber am selben iPad, jeder an seiner Kante.',g:'Duell',p:'2 Spieler',u:'1fY9fMr2SULeGBBUm8cFcG',up:'2026-12-08T20:22:17Z',v:'1.0',n:1,log:[{"v": "1.0", "at": "2026-12-08T20:22:17Z", "t": "Letzter veröffentlichter Stand"}],art:'bomb',c:['#d3a76b','#a8743e','#12141c','#ff5a3c'],repo:1,f:["Bomben-Duell gegenüber an einem iPad oder gegen CPU", "6 Arenen: Krater, Friedhof, Eissee, Fabrik, Portale, Festung", "Zombies aus Gräbern (einstellbar 0–3)", "Power-ups: mehr Bomben, Reichweite, Tempo", "Sudden Death nach 2 Minuten, 3 Siege gewinnen"],i:["Neue Power-ups: Bomben kicken, Fernzünder", "Mehr Arenen (z. B. Vulkan, Dschungel)", "Turnier mit Rundenwertung", "Spielfiguren und Farben wählen", "4 Spieler auf einem iPad"]},
@@ -438,36 +488,36 @@ const GAMES=[
    fps/p95: Bilder/s und 95. Perzentil der Frame-Zeit (ms) bei 4x gedrosselter CPU, schlechtester iPad-Viewport;
    long: lange Aufgaben (>50 ms) in 5 s; small/overlap/clip: zu kleine, überlappende, abgeschnittene Knöpfe; err: JS-Fehler; kb: Dateigröße */
 const PERF={
- "krawall":{"at":"2026-12-11T08:45:17Z","fps":25,"p95":67,"load":32,"long":20,"err":0,"small":0,"overlap":0,"clip":0,"kb":162,"via":"Mitte angetippt","src":"2026-12-11T08:45:17Z"},
- "neonfaust":{"at":"2026-12-11T08:46:13Z","fps":56,"p95":33,"load":59,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":127,"via":"Spiel","src":"2026-12-10T02:12:26Z"},
- "neonnatter":{"at":"2026-12-11T08:46:41Z","fps":13,"p95":100,"load":82,"long":63,"err":0,"small":0,"overlap":0,"clip":0,"kb":197,"via":"Spiel","src":"2026-12-11T08:46:41Z"},
- "blaulicht":{"at":"2026-12-11T08:44:21Z","fps":26,"p95":83,"load":77,"long":14,"err":0,"small":0,"overlap":0,"clip":0,"kb":156,"via":"Mitte angetippt","src":"2026-12-11T08:44:21Z"},
- "bombenkrater":{"at":"2026-12-11T08:44:35Z","fps":20,"p95":67,"load":10,"long":0,"err":0,"small":16,"overlap":0,"clip":0,"kb":70,"via":"Mitte angetippt","src":"2026-12-11T08:44:35Z"},
- "hasenkrater":{"at":"2026-12-11T08:44:49Z","fps":11,"p95":100,"load":15,"long":86,"err":0,"small":33,"overlap":43,"clip":2,"kb":257,"via":"Mitte angetippt","src":"2026-12-11T08:44:49Z"},
- "kampfkreis":{"at":"2026-12-11T08:45:03Z","fps":24,"p95":67,"load":29,"long":18,"err":0,"small":0,"overlap":0,"clip":0,"kb":100,"via":"Mitte angetippt","src":"2026-12-11T08:45:03Z"},
- "moorvogel":{"at":"2026-12-11T08:45:31Z","fps":6,"p95":250,"load":42,"long":40,"err":0,"small":0,"overlap":0,"clip":0,"kb":263,"via":"Mitte angetippt","src":"2026-12-11T08:45:31Z"},
- "neonarena":{"at":"2026-12-11T08:45:45Z","fps":17,"p95":67,"load":57,"long":80,"err":0,"small":25,"overlap":0,"clip":0,"kb":121,"via":"Mitte angetippt","src":"2026-12-11T08:45:45Z"},
- "neonasteroids":{"at":"2026-12-11T08:45:59Z","fps":43,"p95":33,"load":64,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":108,"via":"Mitte angetippt","src":"2026-12-11T08:45:59Z"},
- "neoninvasion":{"at":"2026-12-11T08:46:26Z","fps":21,"p95":67,"load":27,"long":33,"err":0,"small":0,"overlap":0,"clip":0,"kb":91,"via":"Mitte angetippt","src":"2026-12-11T08:46:26Z"},
- "neonsnake":{"at":"2026-12-11T08:46:54Z","fps":60,"p95":17,"load":10,"long":0,"err":0,"small":2,"overlap":0,"clip":0,"kb":12,"via":"Mitte angetippt","src":"2026-12-11T08:46:54Z"},
- "neonttt":{"at":"2026-12-11T08:47:08Z","fps":60,"p95":17,"load":10,"long":0,"err":0,"small":2,"overlap":0,"clip":0,"kb":14,"via":"Mitte angetippt","src":"2026-12-11T08:47:08Z"},
- "pixelkart":{"at":"2026-12-11T08:47:22Z","fps":39,"p95":33,"load":305,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":62,"via":"Mitte angetippt","src":"2026-12-11T08:47:22Z"},
- "schattenwacht":{"at":"2026-12-11T08:47:36Z","fps":17,"p95":67,"load":49,"long":74,"err":0,"small":0,"overlap":0,"clip":0,"kb":99,"via":"Mitte angetippt","src":"2026-12-11T08:47:36Z"},
- "strichlegion":{"at":"2026-12-11T08:47:50Z","fps":21,"p95":50,"load":46,"long":16,"err":0,"small":0,"overlap":0,"clip":8,"kb":134,"via":"Mitte angetippt","src":"2026-12-11T08:47:50Z"},
+ "krawall":{"at":"2026-12-15T00:18:10Z","fps":35,"p95":33,"load":28,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":162,"mem":2.5,"v":"5.0","via":"Standard","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:45:17Z","load":32,"fps":25}]},
+ "neonfaust":{"at":"2026-12-15T00:18:52Z","fps":60,"p95":17,"load":66,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":127,"mem":3.4,"v":"3.9","via":"Spiel","src":"2026-12-10T02:12:26Z","h":[{"at":"2026-12-11T08:46:13Z","load":59,"fps":56}]},
+ "neonnatter":{"at":"2026-12-20T17:01:02Z","fps":10,"p95":133,"load":86,"long":56,"err":0,"small":0,"overlap":0,"clip":0,"kb":257,"via":"Spiel","src":"2026-12-20T17:00:47Z","v":"8.0","h":[{"at":"2026-12-12T01:38:20Z","load":77,"fps":14,"v":"7.0"}]},
+ "blaulicht":{"at":"2026-12-15T00:17:28Z","fps":28,"p95":50,"load":38,"long":8,"err":0,"small":0,"overlap":0,"clip":0,"kb":156,"mem":2.7,"v":"1.0","via":"Standard","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:44:21Z","load":77,"fps":26}]},
+ "bombenkrater":{"at":"2026-12-15T00:17:42Z","fps":18,"p95":67,"load":13,"long":0,"err":0,"small":16,"overlap":0,"clip":0,"kb":70,"mem":1.7,"v":"1.0","via":"Standard","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:44:35Z","load":10,"fps":20}]},
+ "hasenkrater":{"at":"2026-12-15T00:17:56Z","fps":10,"p95":100,"load":214,"long":85,"err":0,"small":33,"overlap":43,"clip":2,"kb":257,"mem":2.2,"v":"1.0","via":"Standard","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:44:49Z","load":15,"fps":11}]},
+ "kampfkreis":{"at":"2026-12-12T03:20:39Z","fps":29,"p95":50,"load":27,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":129,"via":"Mitte angetippt","src":"2026-12-12T03:20:24Z"},
+ "moorvogel":{"at":"2026-12-20T16:59:36Z","fps":7,"p95":167,"load":35,"long":44,"err":0,"small":0,"overlap":0,"clip":0,"kb":424,"via":"Mitte angetippt","src":"2026-12-20T16:59:21Z","v":"4.1","h":[{"at":"2026-12-19T23:02:46Z","load":51,"fps":7,"v":"4.0"},{"at":"2026-12-12T00:52:15Z","load":42,"fps":5,"v":"3.0"}]},
+ "neonarena":{"at":"2026-12-15T00:18:24Z","fps":23,"p95":67,"load":54,"long":25,"err":0,"small":0,"overlap":0,"clip":0,"kb":121,"mem":3.3,"v":"1.0","via":"Spiel","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:45:45Z","load":57,"fps":17}]},
+ "neonasteroids":{"at":"2026-12-15T00:18:38Z","fps":44,"p95":33,"load":69,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":108,"mem":3.2,"v":"1.0","via":"Spiel","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:45:59Z","load":64,"fps":43}]},
+ "neoninvasion":{"at":"2026-12-15T00:19:06Z","fps":20,"p95":67,"load":27,"long":25,"err":0,"small":0,"overlap":0,"clip":0,"kb":91,"mem":2.1,"v":"1.0","via":"Standard","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:46:26Z","load":27,"fps":21}]},
+ "neonsnake":{"at":"2026-12-15T00:19:20Z","fps":60,"p95":17,"load":34,"long":0,"err":0,"small":2,"overlap":0,"clip":0,"kb":12,"mem":2.5,"v":"1.0","via":"Spiel","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:46:54Z","load":10,"fps":60}]},
+ "neonttt":{"at":"2026-12-15T00:19:33Z","fps":60,"p95":17,"load":13,"long":0,"err":0,"small":2,"overlap":0,"clip":0,"kb":14,"mem":3,"v":"1.0","via":"Spiel","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:47:08Z","load":10,"fps":60}]},
+ "pixelkart":{"at":"2026-12-15T00:19:48Z","fps":41,"p95":33,"load":293,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":62,"mem":1.9,"v":"1.0","via":"Standard","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:47:22Z","load":305,"fps":39}]},
+ "schattenwacht":{"at":"2026-12-15T00:20:02Z","fps":16,"p95":83,"load":60,"long":78,"err":0,"small":0,"overlap":0,"clip":0,"kb":99,"mem":2,"v":"1.0","via":"Standard","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:47:36Z","load":49,"fps":17}]},
+ "strichlegion":{"at":"2026-12-15T00:20:16Z","fps":18,"p95":67,"load":52,"long":70,"err":0,"small":0,"overlap":0,"clip":8,"kb":134,"mem":2.5,"v":"2.0","via":"Standard","src":"2026-12-11T09:30:23Z","h":[{"at":"2026-12-11T08:47:50Z","load":46,"fps":21}]},
  "strichsturm":{"at":"2026-12-17T00:49:06Z","fps":55,"p95":33,"load":51,"long":0,"err":0,"small":0,"overlap":0,"clip":0,"kb":139,"via":"Spiel","src":"2026-12-17T00:47:59Z","v":"2.0","h":[{"at":"2026-12-15T23:46:03Z","load":53,"fps":60,"v":"1.1"},{"at":"2026-12-15T00:35:48Z","load":65,"fps":59,"v":"1.0"}]},
 };
 const BASE='https://claude.ai/artifact/';
 /* Stand der Bibliothek selbst und Verlauf globaler Aufträge (Skill global schreibt hier fort, live nur diese Zeile) */
-const LIB={v:'6.9',up:'2026-12-14T00:06:00Z',log:[{v:'6.9',at:'2026-12-14T00:06:00Z',k:'skills',t:'Neuer Skill release: Rückfragen, Plan mit Freigabe, Optimierung, Auslieferung'},{v:'6.9',at:'2026-12-12T13:31:00Z',k:'app',t:'Icon „Glanz-Gamepad“ für Logo, Tab und Homebildschirm'},{v:'6.8',at:'2026-12-12T13:28:00Z',k:'app',t:'Neues Logo und Homebildschirm-Icon: NY im Gamepad'},{v:'6.7',at:'2026-12-12T01:05:00Z',k:'app',t:'Globale Aufträge: Bibliothek, alle Spiele, Skills – mit Ideen'}]};
+const LIB={v:'7.1',up:'2026-12-20T16:55:00Z',log:[{v:'7.1',at:'2026-12-20T16:55:00Z',k:'app',t:'Spracheingabe in der Suche, Sortierung nach Spielzeit und Sterne-Bewertung'},{v:'7.0',at:'2026-12-15T00:06:00Z',k:'app',t:'Release-Notizen, Spielzeit & Daumen, Messverlauf je Version, Auftrags-Warteschlange'},{v:'6.9',at:'2026-12-14T00:06:00Z',k:'skills',t:'Neuer Skill release: Rückfragen, Plan mit Freigabe, Optimierung, Auslieferung'},{v:'6.9',at:'2026-12-12T13:31:00Z',k:'app',t:'Icon „Glanz-Gamepad“ für Logo, Tab und Homebildschirm'},{v:'6.8',at:'2026-12-12T13:28:00Z',k:'app',t:'Neues Logo und Homebildschirm-Icon: NY im Gamepad'},{v:'6.7',at:'2026-12-12T01:05:00Z',k:'app',t:'Globale Aufträge: Bibliothek, alle Spiele, Skills – mit Ideen'}]};
 const LIBG={id:'bibliothek',t:'Bibliothek',u:'Lzuxjr17RRcYHdE2N22HLu',v:LIB.v,up:LIB.up,log:LIB.log,art:'grid',c:['#0a1222','#142039','#ff6b4a','#4aa8ff']};
 /* Bereiche für globale Aufträge (/global) mit passenden Ideen */
 const SCOPE={
- app:{t:'Bibliothek verbessern',s:'Diese App: Startseite, Dialoge, Aufträge, Tagestipps, Dashboard.',where:'games/bibliothek/index.html, Doc games/bibliothek/README.md, Artifact '+BASE+'Lzuxjr17RRcYHdE2N22HLu',ph:'z. B. Spielzeit je Spiel anzeigen und nach Spielzeit sortieren',
-  ideas:['Spielzeit und Bewertung (Daumen) je Spiel, fließt in die Tagestipps','Messwerte je Version als Verlauf: wurde es schneller?','Verlauf als Release-Notizen kopieren','Aufträge als Warteschlange nacheinander abarbeiten','Wunsch-Vorlagen speichern und wiederverwenden','Spracheingabe auch in der Suche']},
+ app:{t:'Bibliothek verbessern',s:'Diese App: Startseite, Dialoge, Aufträge, Tagestipps, Dashboard.',where:'games/bibliothek/index.html, Doc games/bibliothek/README.md, Artifact '+BASE+'Lzuxjr17RRcYHdE2N22HLu',ph:'z. B. Sortierung „Meistgespielt“ und Filter nach Bewertung',
+  ideas:['Wunsch-Vorlagen speichern und wiederverwenden','Spielzeit und Sterne geräteübergreifend speichern','Filter „Nur nicht bewertete“ zum Nachholen','Warteschlange auch ohne offene Bibliothek abarbeiten']},
  all:{t:'Alle Spiele ändern',s:'Eine Änderung für alle oder ausgewählte Spiele, je Spiel neue Version.',where:'games/<id>/index.html aller Spiele mit repo:1 (Katalog GAMES)',ph:'z. B. In allen Spielen ein einheitliches Pausenmenü mit Ton-Schalter',
   ideas:['Alle Spiele unter 50 fps optimieren','Einheitliches Pausenmenü mit Ton- und Musik-Schalter','Start-Knopf #go überall, damit Tests und Messungen das Spiel erreichen','Touch-Probleme beheben: zu kleine und überlappende Knöpfe','Gemeinsamer Spielername und Bestenliste über alle Spiele','Farbenblind-Modus und größere Texte als Option']},
  skills:{t:'Skills & Abläufe',s:'feature, gamecreation, global, Tests, Messwerte, Auftragsweg.',where:'.claude/skills/, CLAUDE.md, README.md, geplante Aufgabe „NYGames: Auftrag aus der Spielebibliothek“',ph:'z. B. Vorher/Nachher-Screenshots in jeden Pull Request',
-  ideas:['Vorher/Nachher-Screenshots im Pull Request','Messwerte vor und nach jeder Änderung vergleichen','Katalog GAMES automatisch aus games/*/README.md prüfen','Testfälle (Evals) für die Skills','Start-Rezepte in perf.js für alle Spiele ergänzen']}
+  ideas:['Vorher/Nachher-Screenshots im Pull Request','Messverlauf: alle Spiele einmal neu messen (Speicher, Version)','Katalog GAMES automatisch aus games/*/README.md prüfen','Testfälle (Evals) für die Skills','Start-Rezepte in perf.js für alle Spiele ergänzen']}
 };
 /* Geplante Aufgabe in Claude Code, die pro Auftrag eine neue Sitzung mit dem Repo NYGames startet (siehe games/bibliothek/README.md) */
 const TRIGGER='trig_0118cWGpvnJREXDMi9aPpNs3',CCR='Claude Code Remote';
@@ -479,6 +529,37 @@ const KEY='nygames.lib.v1';
 let st={fav:[],played:{},filter:'Alle',sort:'new',tab:'games'};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* Spielzeit und Daumen je Spiel (nur dieses Gerät): Sitzung = Tipp auf ein Spiel bis zur Rückkehr in die Bibliothek.
+   play.g[id] = {ms, n, up, down}, play.cur = {id, t, hid} (gerade geöffnet), play.ask = {id, ms, at} (Bewertung offen) */
+const PKEY='nygames.lib.play.v1',PMIN=15e3,PMAX=3*36e5;
+let play={g:{},cur:null,ask:null};
+try{const o=JSON.parse(localStorage.getItem(PKEY)||'{}');if(o&&typeof o=='object'){if(o.g&&typeof o.g=='object')play.g=o.g;
+  if(o.cur&&typeof o.cur.id=='string'&&typeof o.cur.t=='number')play.cur=o.cur;if(o.ask&&typeof o.ask.id=='string'&&typeof o.ask.at=='number')play.ask=o.ask}}catch(e){}
+const savePlay=()=>{try{localStorage.setItem(PKEY,JSON.stringify(play))}catch(e){}};
+const pg=id=>{let p=play.g[id];if(!p||typeof p!='object')p=play.g[id]={};['ms','n','up','down'].forEach(k=>{if(typeof p[k]!='number'||!isFinite(p[k])||p[k]<0)p[k]=0});if('st' in p&&!(typeof p.st=='number'&&p.st>=1&&p.st<=5))delete p.st;return p};
+const dur=ms=>{const m=Math.round(ms/6e4);return m<1?'< 1 Min':m<60?m+' Min':Math.floor(m/60)+' Std'+(m%60?' '+m%60+' Min':'')};
+const score=p=>p&&p.up+p.down?Math.round(p.up/(p.up+p.down)*100):null;
+const thumbs=p=>{const r=score(p);return r==null?'':`👍 ${r} %`};
+/* Eigene Sterne (1–5) in play.g[id].st; ohne Sterne zählen alte Daumen (Anteil hoch → 1–5 Sterne) */
+const stars=id=>{const p=play.g[id];if(!p)return null;if(typeof p.st=='number'&&p.st>=1&&p.st<=5)return Math.round(p.st);const r=score(p);return r==null?null:Math.max(1,Math.round(r/20))};
+const starTxt=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const starBtns=(id,cur,attr)=>`<span class="stars" role="group" aria-label="Sterne vergeben">${[1,2,3,4,5].map(n=>`<button type="button" ${attr}="${id}:${n}" class="${cur&&n<=cur?'on':''}" aria-label="${n} ${n==1?'Stern':'Sterne'}" aria-pressed="${cur==n}">★</button>`).join('')}</span>`;
+function setStars(id,n){const p=pg(id),old=typeof p.st=='number'?p.st:0;if(old>=4)p.up=Math.max(0,p.up-1);else if(old&&old<=2)p.down=Math.max(0,p.down-1);
+  p.st=n;if(n>=4)p.up++;else if(n<=2)p.down++;savePlay()}
+function playStart(id){playEnd(true);play.cur={id,t:Date.now(),hid:0};savePlay()}
+function playEnd(fresh){ /* fresh: neue Bibliotheksseite oder neues Spiel → zählt auch ohne erkanntes Ausblenden */
+  const c=play.cur;if(!c)return;if(!fresh&&!c.hid)return;
+  play.cur=null;const ms=Date.now()-c.t;
+  if(ms>=PMIN&&ms<=PMAX&&GAMES.some(g=>g.id==c.id)){const p=pg(c.id),add=ms;p.ms+=add;p.n++;p.last=Date.now();play.ask={id:c.id,ms:add,at:Date.now()}}
+  savePlay();showRate();
+}
+function showRate(){
+  const a=play.ask,el=$('#rate');if(!el)return;
+  if(!a||Date.now()-a.at>12*36e5){if(a){play.ask=null;savePlay()}el.hidden=true;return}
+  const g=GAMES.find(x=>x.id==a.id);if(!g){el.hidden=true;return}
+  el.innerHTML=`${icon(g,'rt')}<div><b>Wie war ${esc(g.t)}?</b><small>${dur(a.ms)} gespielt · ${pg(g.id).n}. Sitzung</small></div>${starBtns(g.id,0,'data-rate')}<button class="rx" data-rate="x" aria-label="Nicht bewerten">×</button>`;
+  el.hidden=false;
+}
 
 /* Cover-Motive als SVG */
 const MOT={
@@ -538,6 +619,13 @@ function list(){
   });
   if(st.sort=='az')L.sort((a,b)=>a.t.localeCompare(b.t,'de'));
   else if(st.sort=='played')L.sort((a,b)=>(st.played[b.id]||0)-(st.played[a.id]||0)||b.up.localeCompare(a.up));
+  else if(st.sort=='time'||st.sort=='rate'){
+    /* Spiele ohne Wert stehen als Block „nicht bewertet“ in der Mitte der Liste */
+    const val=g=>st.sort=='time'?(((play.g[g.id]||{}).ms)||0):(stars(g.id)||0);
+    const has=L.filter(g=>val(g)>0).sort((a,b)=>val(b)-val(a)||(((play.g[b.id]||{}).ms)||0)-(((play.g[a.id]||{}).ms)||0)||a.t.localeCompare(b.t,'de'));
+    const no=L.filter(g=>!(val(g)>0)).sort((a,b)=>a.t.localeCompare(b.t,'de'));
+    const mid=Math.ceil(has.length/2);L=[...has.slice(0,mid),...no,...has.slice(mid)];
+  }
   else L.sort((a,b)=>b.up.localeCompare(a.up));
   openTip=null;
   $('#grid').innerHTML=L.length?L.map(g=>{const fv=st.fav.includes(g.id);return `<article class="card">
@@ -546,7 +634,7 @@ function list(){
     <button class="fav info" data-info="${g.id}" aria-expanded="false" aria-label="Was ${esc(g.t)} schon kann"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
     <button class="fav edit" data-edit="${g.id}" aria-label="${esc(g.t)} verbessern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
     <div class="meta"><div class="ttl"><a href="${href(g)}" data-id="${g.id}">${esc(g.t)}</a></div><p>${esc(g.d)}</p>
-    <div class="tags">${isNew(g)?'<span class="tag new">Neu</span>':''}<span class="tag">${esc(g.g)}</span><span class="tag">${esc(g.p)}</span><span class="tag" title="Letztes Update: ${fullTime(g.up)}">${vlab(g)?vlab(g)+' · ':''}${when(g.up)}</span>${g.shared?'<span class="tag">geteilt</span>':''}</div></div>
+    <div class="tags">${isNew(g)?'<span class="tag new">Neu</span>':''}<span class="tag">${esc(g.g)}</span><span class="tag">${esc(g.p)}</span><span class="tag" title="Letztes Update: ${fullTime(g.up)}">${vlab(g)?vlab(g)+' · ':''}${when(g.up)}</span>${g.shared?'<span class="tag">geteilt</span>':''}${(play.g[g.id]||{}).ms?`<span class="tag" title="Spielzeit auf diesem iPad">⏱ ${dur(play.g[g.id].ms)}</span>`:''}${stars(g.id)?`<span class="tag" title="Deine Bewertung" aria-label="${stars(g.id)} von 5 Sternen">★ ${stars(g.id)}</span>`:''}${st.sort=='rate'&&!stars(g.id)?'<span class="tag nr">nicht bewertet</span>':''}${st.sort=='time'&&!((play.g[g.id]||{}).ms)?'<span class="tag nr">noch nicht gespielt</span>':''}</div></div>
   </article>`}).join('')+(st.filter=='Alle'&&!q?`<button class="add" data-new><span><span class="plus">+</span><b>Neues Spiel</b>Idee eingeben, Rückfragen klären, Auftrag an Claude Code</span></button>`:''):`<div class="empty">${st.filter=='Favoriten'&&!q?'Noch keine Favoriten – tippe auf das Herz eines Spiels.':'Kein Spiel gefunden.'}<br><button class="chip" id="reset">Alle zeigen</button></div>`;
   $('#count').textContent=`${GAMES.length} Spiele · immer die neueste Version`;
 }
@@ -592,6 +680,8 @@ function findings(){
     if(p.fps<50)F.push({sev:(60+50-p.fps)*f,k:'Leistung',g,old,p,m,t:`${g.t} ruckelt auf älteren iPads`,d:`Nur ${p.fps} fps bei 4× gedrosselter CPU, die langsamsten 5 % der Bilder brauchen ${p.p95} ms (Ziel: 17 ms)${p.long?`, dazu ${p.long} lange Aufgaben über 50 ms in 5 Sekunden`:''}. Typische Hebel: Hintergründe vorrendern, shadowBlur ersetzen, Partikel deckeln, keine Objekte pro Frame erzeugen.`,w:`Leistung: von ${p.fps} auf 60 fps bei 4× gedrosselter CPU (Smoke-Test-Messung, p95 ${p.p95} ms${p.long?`, ${p.long} lange Aufgaben`:''}) – Hintergründe vorrendern, shadowBlur ersetzen, Partikel deckeln, Allokationen pro Frame vermeiden`});
     const tp=p.small+p.overlap+p.clip;
     if(tp)F.push({sev:(30+tp)*f,k:'Touch',g,old,p,m:[`${p.small} zu klein`,`${p.overlap} überlappend`,`${p.clip} abgeschnitten`],t:`${g.t}: ${tp} Touch-${tp==1?'Problem':'Probleme'}`,d:`${p.small} Knöpfe unter 44 px, ${p.overlap} überlappen, ${p.clip} Beschriftungen passen ohne Webfont nicht. Auf dem iPad führt das zu Fehltipps.`,w:'iPad-Bedienung: zu kleine, überlappende und abgeschnittene Knöpfe aus dem Smoke-Test beheben'});
+    const tr=trend(p);
+    if(tr&&tr.s=='down')F.push({sev:(55+Math.min(30,-tr.v*100))*f,k:'Leistung',g,old,p,m:trChips(tr),t:`${g.t} ist seit ${p.v?'v'+p.v:'dem letzten Update'} langsamer`,d:`Gegenüber ${tr.o.v?'v'+tr.o.v:'der vorigen Messung'}: ${trText(tr)}. Die letzte Änderung prüfen und die teuren Stellen zurückbauen.`,w:`Leistung: Rückschritt seit ${p.v?'v'+p.v:'dem letzten Update'} beheben (${trText(tr)}) – Ladezeit, fps und Speicher mindestens wieder auf den Stand von ${tr.o.v?'v'+tr.o.v:'vorher'}`});
     if(p.kb>400)F.push({sev:20*f,k:'Größe',g,old,p,m:[`${p.kb} KB`],t:`${g.t} ist ${p.kb} KB groß`,d:'Große Seiten laden unterwegs spürbar langsamer. Wiederholte Daten in Tabellen auslagern, Grafiken prozedural erzeugen.',w:'Dateigröße verkleinern: Daten in Tabellen, Grafiken prozedural'});
   });
   return F.sort((a,b)=>b.sev-a.sev);
@@ -599,7 +689,7 @@ function findings(){
 function dailyTips(){
   const now=new Date(),doy=Math.floor((dayStart(now)-new Date(now.getFullYear(),0,0))/DAY);
   const O=own(),repo=O.filter(g=>g.repo).sort((a,b)=>a.up.localeCompare(b.up));
-  const L=findings().slice(0,2);
+  const pt=playTip(doy),L=findings().slice(0,pt?1:2);if(pt)L.push(pt);
   const base=TIPS[doy%TIPS.length],tg=base.w?repo[doy%Math.max(1,repo.length)]:null;
   L.push({k:base.k,t:base.t,d:base.d+(tg?` Heute passt es gut zu ${tg.t}.`:''),g:tg,w:base.w});
   L[0].main=1;
@@ -610,9 +700,34 @@ function dailyTips(){
   else{const b=TIPS[(doy+5)%TIPS.length];L.push({k:b.k,t:b.t,d:b.d,g:b.w?repo[(doy+3)%Math.max(1,repo.length)]:null,w:b.w})}
   return L.slice(0,3);
 }
+/* Tipp aus Spielzeit oder Bewertung: an geraden Tagen Spielzeit, an ungeraden Daumen (fehlt eins, das andere) */
+function playTips(){
+  const R=own().map(g=>({g,p:play.g[g.id]})).filter(x=>x.p&&x.p.n),T=[];
+  const byT=[...R].sort((a,b)=>b.p.ms-a.p.ms);
+  if(byT.length){const {g,p}=byT[0],idea=(g.i||[])[0];
+    T.push({k:'Spielzeit',t:`${g.t}: dein meistgespieltes Spiel`,m:[`⏱ ${dur(p.ms)}`,`${p.n} Sitzungen`,...(thumbs(p)?[thumbs(p)]:[])],d:`Hier steckt die meiste Spielzeit (Ø ${dur(p.ms/p.n)} je Sitzung). Ein Update lohnt sich hier am meisten${idea?`, zum Beispiel: ${idea}`:''}.`,g,w:idea?`${idea} (meistgespieltes Spiel, ${dur(p.ms)} in ${p.n} Sitzungen)`:'Mehr Langzeitmotivation: Freischaltbares und Herausforderungen für das meistgespielte Spiel'});
+    const rare=own().filter(g=>g.repo&&!(play.g[g.id]||{}).n);
+    if(rare.length&&byT.length>1)T.push({k:'Spielzeit',t:`${rare.length} Spiele noch nie gespielt`,d:`Seit die Spielzeit erfasst wird, wurden zum Beispiel ${rare.slice(0,3).map(g=>g.t).join(', ')} nicht geöffnet. Ein besserer Einstieg oder ein Tagesziel kann sie wieder interessant machen.`,g:rare[0],w:'Einstieg verbessern: Startbildschirm, kurzes Tutorial und Tagesziel, damit das Spiel wieder gespielt wird'});}
+  const rated=R.filter(x=>x.p.up+x.p.down>=2).sort((a,b)=>score(a.p)-score(b.p));
+  if(rated.length){const lo=rated[0];
+    if(score(lo.p)<70)T.push({k:'Bewertung',t:`${lo.g.t}: nur ${score(lo.p)} % Daumen hoch`,m:[thumbs(lo.p),`${lo.p.up+lo.p.down} Daumen`,`⏱ ${dur(lo.p.ms)}`],d:`Nach ${lo.p.up+lo.p.down} bewerteten Sitzungen gab es ${lo.p.down}× Daumen runter. Meist hilft es, Einstieg, Schwierigkeit und Steuerung anzusehen.`,g:lo.g,w:`Spielspaß verbessern: Bewertung nur ${score(lo.p)} % Daumen hoch (${lo.p.up+lo.p.down} Sitzungen) – Einstieg, Schwierigkeit und Steuerung prüfen und verbessern`});
+    const hi=rated[rated.length-1];
+    if(score(hi.p)>=70)T.push({k:'Bewertung',t:`${hi.g.t} kommt gut an: ${score(hi.p)} % 👍`,m:[thumbs(hi.p),`${hi.p.up+hi.p.down} Daumen`],d:`Das bestbewertete Spiel auf diesem iPad. Mehr davon: ${(hi.g.i||[])[0]||'ein neuer Modus'} baut auf dem auf, was schon gefällt.`,g:hi.g,w:(hi.g.i||[])[0]||'Neuer Spielmodus, der auf dem Beliebtesten aufbaut'});}
+  return T;
+}
+function playTip(doy){const T=playTips(),a=T.filter(x=>x.k==(doy%2?'Bewertung':'Spielzeit')),b=T.filter(x=>x.k!=(doy%2?'Bewertung':'Spielzeit'));return (a.length?a:b)[0]||null}
+/* Messverlauf: Vergleich mit der vorigen Version (h[0]). v > 0 heißt besser; Headless-Werte schwanken, daher erst ab ±10 % */
+function trend(p){const o=p&&p.h&&p.h[0];if(!o||o.fps==null)return null;
+  const df=p.fps-o.fps,dl=(o.load||0)-(p.load||0),dm=o.mem!=null&&p.mem!=null?Math.round((o.mem-p.mem)*10)/10:null;
+  const v=df/Math.max(o.fps,1)+(o.load&&p.load?dl/Math.max(o.load,30)*.5:0)+(dm!=null&&o.mem?dm/o.mem*.25:0);
+  return {o,df,dl,dm,v,s:v>.1?'up':v<-.1?'down':'same'}}
+const sg=(n,u)=>(n>0?'+':n<0?'−':'±')+String(Math.abs(n)).replace('.',',')+u;
+const trChips=t=>[`${sg(t.df,' fps')}`,`Laden ${sg(-t.dl,' ms')}`,...(t.dm!=null?[`Speicher ${sg(-t.dm,' MB')}`]:[])];
+const trText=t=>`${sg(t.df,' fps')}, Ladezeit ${sg(-t.dl,' ms')}${t.dm!=null?`, Speicher ${sg(-t.dm,' MB')}`:''}`;
+const TRL={up:'↑ schneller',down:'↓ langsamer',same:'≈ gleich'};
 /* Alle geladenen Tipps und Vorschläge: Messbefunde, Best-Practice-Tipps, Pflege und Ideen der Spiele */
 function tipPool(){
-  const O=own(),repo=O.filter(g=>g.repo),P=[...findings()];
+  const O=own(),repo=O.filter(g=>g.repo),P=[...findings(),...playTips()];
   TIPS.forEach(b=>{const g=b.w&&repo.length?repo[Math.floor(Math.random()*repo.length)]:null;P.push({k:b.k,t:b.t,d:b.d+(g?` Passt gut zu ${g.t}.`:''),g,w:b.w})});
   O.forEach(g=>(g.i||[]).forEach(x=>P.push({k:'Idee',t:`${g.t}: ${x}`,d:`Vorschlag aus der Bibliothek für ${g.t} (${vlab(g)||'geteilt'}, letztes Update ${when(g.up)}). Baut auf dem auf, was schon drin ist: ${(g.f||[]).slice(0,2).join(', ')}.`,g,w:x})));
   return P;
@@ -635,7 +750,8 @@ function renderKpis(){
   const top=Object.entries(per).sort((a,b)=>b[1]-a[1])[0],tg=top&&GAMES.find(g=>g.id==top[0]);
   const avg=Math.round(O.reduce((s,g)=>s+daysSince(g.up),0)/Math.max(1,O.length));
   const jb=jobs.filter(j=>Date.now()-j.at<14*DAY).length;
-  const K=[['Spiele',GAMES.length,`${O.filter(g=>g.repo).length} im Repo`],['Updates gesamt',O.reduce((s,g)=>s+(g.n||0),0),'über alle Versionen'],['Letzte 7 Tage',wk.length,'Updates'],['Am aktivsten',tg?tg.t:'–',tg?`${top[1]} Updates in 7 Tagen`:'keine Updates',1],['Ø Alter',avg+' T',`seit letztem Update · ${jb} Aufträge (14 T)`]];
+  const PT=Object.entries(play.g).filter(([id,p])=>p&&p.ms&&GAMES.some(g=>g.id==id)),tot=PT.reduce((s,[,p])=>s+p.ms,0),fav=PT.sort((a,b)=>b[1].ms-a[1].ms)[0],fg=fav&&GAMES.find(g=>g.id==fav[0]);
+  const K=[['Spiele',GAMES.length,`${O.filter(g=>g.repo).length} im Repo`],['Gespielt',tot?dur(tot):'–',fg?`am meisten: ${fg.t}`:'wird ab jetzt erfasst',1],['Updates gesamt',O.reduce((s,g)=>s+(g.n||0),0),'über alle Versionen'],['Letzte 7 Tage',wk.length,'Updates'],['Am aktivsten',tg?tg.t:'–',tg?`${top[1]} Updates in 7 Tagen`:'keine Updates',1],['Ø Alter',avg+' T',`seit letztem Update · ${jb} Aufträge (14 T)`]];
   $('#kpis').innerHTML=K.map(([a,b,c,s])=>`<div class="kpi"><small>${a}</small><b class="${s?'s':''}" title="${esc(b)}">${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
 }
 function renderChart(){
@@ -651,21 +767,57 @@ function renderCare(){
   $('#care').className='care';$('#care').innerHTML=O.map(({g,d})=>`<a class="crow" href="#" data-edit="${g.id}" title="${esc(g.t)} verbessern"><span>${esc(g.t)}</span><span class="trk"><i style="width:${Math.max(3,d/max*100)}%;background:${d<=7?'#3ecf8e':d<=30?'#ffb84a':'#ff5d5d'}"></i></span><small>${d==0?'heute':d==1?'1 Tag':d+' Tage'}</small></a>`).join('');
 }
 let histN=25;
+/* Release-Notizen: gesamter Verlauf eines Spiels als Markdown, je Version eine Überschrift mit Datum */
+function relNotes(g){
+  const L=(g.log||[]).filter(x=>x&&x.at),by=[],d=iso=>new Date(iso).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+  L.forEach(x=>{let b=by.find(y=>y.v==x.v);if(!b)by.push(b={v:x.v,L:[]});b.L.push(x)});
+  let md=`# ${g.t} – Release-Notizen\n\n`+(g.d?g.d+'\n\n':'')+`Aktuelle Version: ${vlab(g)||'–'} · ${g.n||L.length} ${(g.n||L.length)==1?'Update':'Updates'} · Stand ${d(g.up)}\n`;
+  by.forEach(b=>{const t=b.L.map(x=>x.at).sort(),a=d(t[0]),z=d(t[t.length-1]);md+=`\n## ${b.v&&b.v!='–'?'v'+b.v:'Update'} – ${a==z?z:a+' bis '+z}\n\n`+b.L.map(x=>`- ${x.k?'**'+x.k+':** ':''}${x.t}`).join('\n')+'\n'});
+  if((g.n||0)>L.length)md+=`\n_Die Bibliothek speichert die letzten ${L.length} Updates; ${g.n-L.length} ältere stehen im Projekt-Doc im Repo._\n`;
+  return md;
+}
+async function copyNotes(md,btn,box){
+  const lbl=btn.dataset.lbl||(btn.dataset.lbl=btn.textContent);
+  try{await navigator.clipboard.writeText(md);btn.textContent='Kopiert ✓';if(box)box.innerHTML=''}
+  catch(e){if(box){box.innerHTML='<textarea class="relout" readonly aria-label="Release-Notizen"></textarea><p class="hint">Kopieren nicht erlaubt – Text ist markiert, jetzt kopieren.</p>';const t=box.querySelector('textarea');t.value=md;t.focus();t.select()}btn.textContent='Markiert'}
+  setTimeout(()=>{btn.textContent=lbl},2500);
+}
 function renderHist(){
   const sel=$('#hGame'),cur=sel.value||'';
-  if(!sel.options.length)sel.innerHTML='<option value="">Alle Spiele</option>'+[...own()].sort((a,b)=>a.t.localeCompare(b.t,'de')).map(g=>`<option value="${g.id}">${esc(g.t)}</option>`).join('');
+  if(!sel.options.length)sel.innerHTML='<option value="">Alle Spiele</option><option value="bibliothek">Bibliothek (App)</option>'+[...own()].sort((a,b)=>a.t.localeCompare(b.t,'de')).map(g=>`<option value="${g.id}">${esc(g.t)}</option>`).join('');
   sel.value=cur;
-  const A=allLog().filter(x=>!cur||x.g.id==cur),S=A.slice(0,histN),days=[];
+  const A=cur=='bibliothek'?LIB.log.map(x=>({g:LIBG,...x})):allLog().filter(x=>!cur||x.g.id==cur),S=A.slice(0,histN),days=[];
+  const rc=$('#relCopy');rc.disabled=!cur;rc.title=cur?'Gesamten Verlauf als Markdown kopieren':'Erst ein Spiel wählen';
   S.forEach(x=>{const k=dayStart(new Date(x.at)).getTime();let d=days.find(y=>y.k==k);if(!d)days.push(d={k,L:[]});d.L.push(x)});
   const dl=k=>{const n=Math.round((dayStart(new Date())-k)/DAY);return n==0?'Heute':n==1?'Gestern':new Date(k).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
   $('#hist').innerHTML=days.map(d=>`<div class="hday"><h3>${dl(d.k)} · ${d.L.length} ${d.L.length==1?'Update':'Updates'}</h3><ol>${d.L.map((x,i)=>`<li><a class="hitem" href="${href(x.g)}" data-id="${x.g.id}">${icon(x.g,'h'+d.k+i)}<div><b>${esc(x.g.t)}${x.v!='–'?`<em>v${esc(x.v)}</em>`:''}</b><p>${esc(x.t)}</p></div><time datetime="${x.at}">${hm(new Date(x.at))}</time></a></li>`).join('')}</ol></div>`).join('')
     +(A.length>histN?`<button class="btn hmore" id="hMore">Ältere Updates zeigen (${A.length-histN})</button>`:'')||'<div class="empty">Noch keine Updates.</div>';
 }
+/* Messverlauf je Version: aktuelle Messung + h (frühere Versionen) */
+function renderPVerl(){
+  const R=own().filter(g=>PERF[g.id]),el=$('#pverl');if(!el)return;
+  if(!R.length){el.innerHTML='<p class="hint">Noch keine Messwerte.</p>';return}
+  const withH=R.filter(g=>(PERF[g.id].h||[]).length).sort((a,b)=>PERF[b.id].h.length-PERF[a.id].h.length);
+  let id=st.pv;if(!R.some(g=>g.id==id))id=(withH[0]||[...R].sort((a,b)=>Date.parse(PERF[b.id].at)-Date.parse(PERF[a.id].at))[0]).id;
+  const g=GAMES.find(x=>x.id==id),p=PERF[id],rows=[{v:p.v,at:p.at,load:p.load,fps:p.fps,mem:p.mem},...(p.h||[])],tr=trend(p);
+  const d=(a,b,inv,u)=>a==null||b==null?'':(()=>{const x=Math.round((a-b)*10)/10;if(!x)return '';const good=inv?x<0:x>0;return `<small class="${good?'up':'down'}">${sg(x,u)}</small>`})();
+  el.innerHTML=`<div class="pvhead"><b>${tr?`${esc(g.t)} ${p.v?'v'+esc(p.v):''} gegenüber ${tr.o.v?'v'+esc(tr.o.v):'vorher'}: <span class="tr ${tr.s}">${TRL[tr.s]}</span>`:`${esc(g.t)}: erst eine Messung – der Vergleich kommt mit dem nächsten Update`}</b>
+    <select class="chip" id="pvGame" aria-label="Spiel für den Messverlauf">${[...R].sort((a,b)=>a.t.localeCompare(b.t,'de')).map(x=>`<option value="${x.id}"${x.id==id?' selected':''}>${esc(x.t)} (${1+(PERF[x.id].h||[]).length})</option>`).join('')}</select></div>
+   <div class="scroll"><table class="ptab"><thead><tr><th>Version</th><th>Ladezeit</th><th>fps</th><th>Speicher</th><th>Gemessen</th></tr></thead><tbody>${rows.map((r,i)=>{const o=rows[i+1]||{};return `<tr><td><b>${r.v?'v'+esc(r.v):'vor dem Messverlauf'}</b>${i==0?' <small>aktuell</small>':''}</td><td>${r.load!=null?r.load+' ms':'–'}${d(r.load,o.load,1,' ms')}</td><td>${r.fps}${d(r.fps,o.fps,0,'')}</td><td>${r.mem!=null?String(r.mem).replace('.',',')+' MB':'–'}${d(r.mem,o.mem,1,' MB')}</td><td>${r.at?fullTime(r.at):'–'}</td></tr>`}).join('')}</tbody></table></div>
+   <p class="hint pnote">Jede neue Messung (perf.js nach einem Update) schiebt die vorige Version in den Verlauf, je Version die neueste Messung, bis zu 9 Versionen. „schneller“ ab etwa 10 % Unterschied, weil Headless-Messungen um bis zu ±20 % schwanken. ${withH.length?`${withH.length} ${withH.length==1?'Spiel hat':'Spiele haben'} schon Vergleichswerte.`:'Noch hat kein Spiel zwei Versionen gemessen; Speicher wird seit Bibliothek 7.0 erfasst.'}</p>`;
+}
+/* Spielzeit und Bewertung je Spiel */
+function renderPlay(){
+  const el=$('#playt');if(!el)return;
+  const R=own().map(g=>({g,p:play.g[g.id]})).filter(x=>x.p&&x.p.n).sort((a,b)=>b.p.ms-a.p.ms),max=Math.max(1,...R.map(x=>x.p.ms));
+  el.innerHTML=R.length?`<div class="care">${R.map(({g,p})=>`<a class="crow" href="${href(g)}" data-id="${g.id}" title="${esc(g.t)} spielen"><span>${esc(g.t)}</span><span class="trk"><i style="width:${Math.max(3,p.ms/max*100)}%;background:#4aa8ff"></i></span><small>${dur(p.ms)} · ${p.n}×${stars(g.id)?' · ★ '+stars(g.id):''}</small></a>`).join('')}</div><p class="hint pnote">Gezählt wird vom Tipp auf ein Spiel bis zur Rückkehr in die Bibliothek (mind. 15 s; länger als 3 Std. zählt nicht, dann war die Bibliothek wohl nur liegen geblieben). Danach fragt die Bibliothek nach 1 bis 5 Sternen (ändern jederzeit in der Info-Blase ⓘ); ältere Daumen zählen als Sterne, bis du neu bewertest. Fließt abwechselnd in die Tagestipps ein.</p>`
+    :'<p class="hint">Noch keine Spielzeit erfasst. Öffne ein Spiel aus der Bibliothek – beim Zurückkommen zählt die Zeit und du kannst es mit 1 bis 5 Sternen bewerten.</p>';
+}
 function renderPerf(){
   const R=own().filter(g=>PERF[g.id]).map(g=>({g,p:PERF[g.id]})).sort((a,b)=>a.p.fps-b.p.fps);
   const col=(v,good,ok,inv)=>(inv?v<=good:v>=good)?'#3ecf8e':(inv?v<=ok:v>=ok)?'#ffb84a':'#ff5d5d';
   const miss=own().filter(g=>!PERF[g.id]).length;
-  $('#perf').innerHTML=R.length?`<div class="scroll"><table class="ptab"><thead><tr><th>Spiel</th><th>fps</th><th>p95</th><th>Ruckler</th><th>Touch</th><th>Fehler</th><th>Größe</th><th>Gemessen</th></tr></thead><tbody>${R.map(({g,p})=>{const tp=p.small+p.overlap+p.clip;return `<tr data-edit="${g.id}" title="${esc(g.t)} verbessern"><td>${icon(g,'pf'+g.id)}<b>${esc(g.t)}</b></td><td><i style="background:${col(p.fps,55,40)}"></i>${p.fps}</td><td>${p.p95} ms</td><td>${p.long}</td><td>${tp?`<i style="background:#ffb84a"></i>${tp}`:'ok'}</td><td>${p.err?`<i style="background:#ff5d5d"></i>${p.err}`:'0'}</td><td>${p.kb} KB</td><td title="Quellstand ${fullTime(p.src||p.at)}">${when(p.at)}${perfOld(g,p)?' <em>alt</em>':''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="hint">Noch keine Messwerte.</p>';
+  $('#perf').innerHTML=R.length?`<div class="scroll"><table class="ptab"><thead><tr><th>Spiel</th><th>fps</th><th>p95</th><th>Laden</th><th>Speicher</th><th>Trend</th><th>Ruckler</th><th>Touch</th><th>Fehler</th><th>Größe</th><th>Gemessen</th></tr></thead><tbody>${R.map(({g,p})=>{const tp=p.small+p.overlap+p.clip,tr=trend(p);return `<tr data-edit="${g.id}" title="${esc(g.t)} verbessern"><td>${icon(g,'pf'+g.id)}<b>${esc(g.t)}</b></td><td><i style="background:${col(p.fps,55,40)}"></i>${p.fps}</td><td>${p.p95} ms</td><td>${p.load!=null?p.load+' ms':'–'}</td><td>${p.mem!=null?String(p.mem).replace('.',',')+' MB':'–'}</td><td>${tr?`<span class="tr ${tr.s}" title="gegenüber ${tr.o.v?'v'+esc(tr.o.v):'vorher'}: ${esc(trText(tr))}">${TRL[tr.s]}</span>`:'–'}</td><td>${p.long}</td><td>${tp?`<i style="background:#ffb84a"></i>${tp}`:'ok'}</td><td>${p.err?`<i style="background:#ff5d5d"></i>${p.err}`:'0'}</td><td>${p.kb} KB</td><td title="Quellstand ${fullTime(p.src||p.at)}">${when(p.at)}${perfOld(g,p)?' <em>alt</em>':''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="hint">Noch keine Messwerte.</p>';
   $('#perf').insertAdjacentHTML('beforeend',`<p class="hint pnote">Gemessen: ${R.length} von ${own().length} Spielen (nur Spiele mit Quelle im Repo${miss?`, ${miss} fehlen noch`:''}). fps und p95 bei 4× gedrosselter CPU als Näherung an ein älteres iPad; Ziel 60 fps und p95 ≤ 17 ms. „alt“: gemessen wurde ein Quellstand von vor dem letzten Live-Update. Neue Werte liefert jeder „Verbessern“-Auftrag.</p>`);
 }
 /* ---------- Aufgabenliste: alle Befunde nach Kritikalität ---------- */
@@ -690,19 +842,25 @@ function tasks(){
 function renderQueue(){
   const T=tasks(),cnt=LVL.map(l=>[l,T.filter(x=>lvl(x.sev)==l).length]),S=qAll?T:T.slice(0,8),nx=T.find(x=>x.w&&!x.run);
   $('#queue').innerHTML=`<div class="qhead"><div class="dstat">${cnt.map(([l,n])=>`<span><i style="background:${l[2]}"></i>${n} ${l[1]}</span>`).join('')}</div>
-   ${nx?`<button class="btn pri" data-qrun="${nx.n}">Nächste Aufgabe starten: Nr. ${nx.n}</button>`:''}</div>
+   ${nx?`<button class="btn pri" data-qrun="${nx.n}">Nächste Aufgabe ${blocking()||waiting().length?'einreihen':'starten'}: Nr. ${nx.n}</button><button class="btn" data-qrun="top3" title="Die 3 wichtigsten Aufgaben nacheinander abarbeiten">Top 3 einreihen</button>`:''}</div>
    <ol class="qlist">${S.map(x=>{const l=lvl(x.sev);return `<li class="qi" style="--lv:${l[2]}"><span class="qn">${x.n}</span>${x.g?icon(x.g,'q'+x.n):plusSvg}<div><span class="ql"><b style="background:${l[2]}">${l[1]}</b><em>${esc(x.k)}</em></span><strong>${esc(x.t)}</strong><small>${esc(x.why)}</small></div>
-     ${x.link?`<a class="btn" href="${x.link}">Prüfen</a>`:x.run?'<span class="qrun"><i class="i-run"></i>läuft</span>':x.w?`<button class="btn" data-qrun="${x.n}">Ausführen</button>`:''}</li>`}).join('')}</ol>
+     ${x.link?`<a class="btn" href="${x.link}">Prüfen</a>`:x.run?'<span class="qrun"><i class="i-run"></i>läuft</span>':x.g&&waiting().some(q=>q.job.t==`${x.g.t}: ${x.k}`)?'<span class="qrun">wartet</span>':x.w?`<button class="btn" data-qrun="${x.n}">Ausführen</button>`:''}</li>`}).join('')}</ol>
    ${T.length>8?`<button class="btn hmore" id="qAll">${qAll?'Weniger zeigen':`Alle ${T.length} Aufgaben zeigen`}</button>`:''}
-   <p class="hint pnote">„Ausführen“ startet sofort eine neue Claude-Code-Sitzung mit dem Skill feature (zweimal tippen zum Bestätigen). Die Reihenfolge ergibt sich aus Fehlern, Messwerten, Repo-Stand und Alter der Spiele.</p>`;
+   <p class="hint pnote">„Ausführen“ startet eine neue Claude-Code-Sitzung mit dem Skill feature (zweimal tippen zum Bestätigen); läuft schon ein Auftrag, kommt er in die Warteschlange. Die Reihenfolge ergibt sich aus Fehlern, Messwerten, Repo-Stand und Alter der Spiele.</p>`;
 }
 async function runTask(btn){
-  const n=+btn.dataset.qrun,x=tasks().find(t=>t.n==n);if(!x||!x.g||!x.w)return;
+  const top=btn.dataset.qrun=='top3',n=+btn.dataset.qrun,x=top?null:tasks().find(t=>t.n==n);if(!top&&(!x||!x.g||!x.w))return;
   if(qArm!==btn){if(qArm)renderQueue();qArm=btn;btn.dataset.lbl=btn.textContent;btn.textContent='Wirklich starten?';btn.classList.add('pri','arm');
     setTimeout(()=>{if(qArm===btn){qArm=null;renderQueue()}},5000);return}
   qArm=null;btn.disabled=true;btn.textContent='Wird gestartet …';
-  const r=await fireText(promptFor('edit',x.g,x.w,[]),{id:x.g.id,t:`${x.g.t}: ${x.k}`,skill:'/feature'});
+  if(top){ /* die 3 wichtigsten startbaren Aufgaben nacheinander einreihen */
+    const T=tasks().filter(t=>t.g&&t.w&&!t.run&&!waiting().some(q=>q.job.t==`${t.g.t}: ${t.k}`)).slice(0,3);let last=null;
+    for(const t of T){last=await startOrQueue(promptFor('edit',t.g,t.w,[]),{id:t.g.id,t:`${t.g.t}: ${t.k}`,skill:'/feature'});if(last.none||last.ok===false)break}
+    btn.disabled=false;renderJobs();renderQueue();
+    if(last&&last.ok===false){btn.textContent='Erneut versuchen';btn.title=last.msg}return}
+  const r=await startOrQueue(promptFor('edit',x.g,x.w,[]),{id:x.g.id,t:`${x.g.t}: ${x.k}`,skill:'/feature'});
   btn.disabled=false;
+  if(r.queued){btn.outerHTML=`<span class="qrun"><i class="i-wait" style="width:9px;height:9px;border-radius:50%;display:inline-block"></i>Platz ${r.queued}</span>`;renderJobs();return}
   if(r.ok){btn.outerHTML=`<a class="btn pri" href="${r.link}">Läuft – ansehen</a>`;renderJobs()}
   else{btn.textContent='Erneut versuchen';btn.title=r.msg;const li=btn.closest('li,.qhead');if(li&&!li.querySelector('.qerr'))li.insertAdjacentHTML('beforeend',`<small class="qerr">${esc(r.msg)}</small>`)}
 }
@@ -715,16 +873,18 @@ function renderGlobal(){
 }
 $('#gopt').addEventListener('click',e=>{const b=e.target.closest('[data-gscope]');if(!b)return;openSheet('global',null,b.dataset.gscope);drafts._gscope=b.dataset.gscope;saveDraft();
   const i=b.dataset.gidea,w=$('#wish');if(i&&w&&!w.value.includes(i)){w.value=(w.value.trim()?w.value.trim()+(/[.!?]$/.test(w.value.trim())?' ':', '):'')+i;w.dispatchEvent(new Event('input'))}});
-function renderCloud(){if($('#pCloud').hidden)return;renderGlobal();renderTips();renderQueue();renderKpis();renderChart();renderCare();renderPerf();renderHist()}
+function renderCloud(){if($('#pCloud').hidden)return;renderGlobal();renderTips();renderQueue();renderKpis();renderChart();renderCare();renderPerf();renderPVerl();renderPlay();renderHist()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const t=st.tab=='cloud'?'games':'cloud';setTab(t);$(t=='cloud'?'#tCloud':'#tGames').focus()}});
 $('#peek').addEventListener('click',e=>{e.preventDefault();setTab('cloud',1)});
-$('#hGame').addEventListener('change',()=>{histN=25;renderHist()});
+$('#hGame').addEventListener('change',()=>{histN=25;$('#relRes').innerHTML='';renderHist()});
+$('#pCloud').addEventListener('change',e=>{if(e.target.id=='pvGame'){st.pv=e.target.value;save();renderPVerl()}});
 $('#pCloud').addEventListener('click',e=>{
   if(e.target.closest('#tipRoll')){const b=e.target.closest('#tipRoll');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');rollTips();return}
   const qr=e.target.closest('[data-qrun]');if(qr){runTask(qr);return}
   if(e.target.id=='qAll'){qAll=!qAll;renderQueue();return}
   if(e.target.id=='hMore'){histN+=25;renderHist();return}
+  if(e.target.id=='relCopy'){const v=$('#hGame').value,g=v=='bibliothek'?LIBG:GAMES.find(x=>x.id==v);if(g)copyNotes(relNotes(g),e.target,$('#relRes'));return}
   const tb=e.target.closest('[data-tipgame]');
   if(tb){const g=GAMES.find(x=>x.id==tb.dataset.tipgame);if(!g)return;openSheet('edit',g);const w=$('#wish');if(!w.value.includes(tb.dataset.tipwish)){w.value=(w.value.trim()?w.value.trim()+' ':'')+tb.dataset.tipwish;w.dispatchEvent(new Event('input'))}}
 });
@@ -734,7 +894,10 @@ document.addEventListener('click',e=>{
   if(fb){e.preventDefault();e.stopPropagation();const id=fb.dataset.fav;st.fav=st.fav.includes(id)?st.fav.filter(x=>x!=id):[...st.fav,id];save();list();return}
   const ib=e.target.closest('[data-info]');
   if(ib){e.preventDefault();e.stopPropagation();toggleTip(ib);return}
-  if(e.target.closest('.tip')){const tb=e.target.closest('[data-tipedit]');if(tb){closeTip();openSheet('edit',GAMES.find(x=>x.id==tb.dataset.tipedit))}return}
+  const sb=e.target.closest('.tip [data-star]');
+  if(sb){const [id,n]=sb.dataset.star.split(':');setStars(id,+n);list();const nb=document.querySelector(`[data-info="${id}"]`);if(nb)toggleTip(nb);if(st.tab=='cloud')renderCloud();return}
+  if(e.target.closest('.tip')){const tb=e.target.closest('[data-tipedit]');if(tb){closeTip();openSheet('edit',GAMES.find(x=>x.id==tb.dataset.tipedit))}
+    const rn=e.target.closest('[data-relnotes]');if(rn){const g=GAMES.find(x=>x.id==rn.dataset.relnotes);if(g)copyNotes(relNotes(g),rn,rn.closest('.tip').querySelector('.relres'))}return}
   if(openTip){closeTip()}
   const ed=e.target.closest('[data-edit]');
   if(ed){e.preventDefault();e.stopPropagation();openSheet('edit',GAMES.find(x=>x.id==ed.dataset.edit));return}
@@ -742,7 +905,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-f]');if(c){st.filter=c.dataset.f;save();chips();list();return}
   if(e.target.id=='reset'){st.filter='Alle';$('#q').value='';save();chips();list();return}
   const a=e.target.closest('a[data-id]');
-  if(a){st.played[a.dataset.id]=Date.now();save();setTimeout(render,400)}
+  if(a){st.played[a.dataset.id]=Date.now();save();playStart(a.dataset.id);setTimeout(render,400)}
 });
 $('#q').addEventListener('input',()=>{if(st.tab=='cloud')setTab('games');list()});
 $('#sort').addEventListener('change',e=>{st.sort=e.target.value;save();list()});
@@ -775,7 +938,9 @@ function toggleTip(b){
   const lg=(g.log||[]).slice(0,3);
   d.innerHTML=`<div class="ver"><span class="vbig">${vlab(g)||'Geteilt'}</span><span>${g.n} ${g.n==1?'Update':'Updates'}<br><small>zuletzt ${fullTime(g.up)}</small></span></div>
    <b>Letzte Updates</b><ol class="log">${lg.map(x=>`<li><span class="lv">${x.v!='–'?'v'+esc(x.v):''}</span><span>${esc(x.t)}<small>${fullTime(x.at)}</small></span></li>`).join('')}</ol>
-   <b>Schon eingebaut</b><ul>${(g.f||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn pri" data-tipedit="${g.id}">Verbessern</button>`;
+   ${(play.g[g.id]||{}).n?`<b>Deine Spielzeit</b><div class="pstat"><span>⏱ ${dur(pg(g.id).ms)}</span><span>${pg(g.id).n} ${pg(g.id).n==1?'Sitzung':'Sitzungen'}</span>${stars(g.id)?`<span>${starTxt(stars(g.id))}</span>`:''}</div>`:''}
+   <b>Deine Bewertung</b><div class="pstat">${starBtns(g.id,stars(g.id),'data-star')}</div>
+   <b>Schon eingebaut</b><ul>${(g.f||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tacts"><button class="btn pri" data-tipedit="${g.id}">Verbessern</button>${(g.log||[]).length?`<button class="btn" data-relnotes="${g.id}">Release-Notizen kopieren</button>`:''}</div><div class="relres"></div>`;
   b.closest('.card').appendChild(d);b.closest('.card').classList.add('tipon');b.setAttribute('aria-expanded','true');openTip=d;
 }
 const DKEY='nygames.lib.draft.v1';
@@ -812,10 +977,11 @@ function toggleMic(b){
   if(micOn){const same=micT&&micT.id==b.dataset.mic;stopMic();if(same)return}
   const el=document.getElementById(b.dataset.mic);if(!el)return;
   micT=el;micBase=el.value;micOn=true;micUI();
-  DICT.start().catch(err=>{micOn=false;micUI();const c=err&&(err.code||err.message);
+  DICT.start({language:'de'}).catch(err=>{micOn=false;micUI();const c=err&&(err.code||err.message);
     if(/not_granted/.test(String(c))){document.body.classList.remove('dict');DICT=null}
     const h=$('.dicthint');if(h)h.textContent=/not_granted/.test(String(c))?'Mikrofon nicht erlaubt – du kannst weiter tippen.':'Spracheingabe gerade nicht verfügbar – bitte tippen.'});
 }
+$('.search').addEventListener('click',e=>{const mb=e.target.closest('[data-mic]');if(mb){e.preventDefault();toggleMic(mb)}}); // Suche einsprechen, direkt im Tipp
 function stopMic(){if(DICT&&micOn){try{DICT.stop().catch(()=>{})}catch(e){}}micOn=false;micUI()}
 function micSet(t){if(!micT||!document.body.contains(micT))return;micT.value=t;micT.dispatchEvent(new Event('input'))}
 (window.claude&&claude.use?claude.use('dictation'):Promise.resolve(null)).then(d=>{if(!d)return;DICT=d;document.body.classList.add('dict');
@@ -942,7 +1108,7 @@ function step3(){
   $('#shBody').innerHTML=`<label class="l">Dein Auftrag für Claude Code</label><pre class="out" id="out"></pre>
    <p class="hint">Jeder Auftrag öffnet eine eigene, neue Claude-Code-Sitzung mit dem Repo NYGames. Dort arbeitet der Skill <b>${SKILL[sh.mode]}</b>${isFast()?(sh.mode=='new'?' im Schnellmodus (ohne Recherche)':' im Schnellmodus (ohne Extras)'):''}, stellt bei Bedarf Rückfragen, veröffentlicht ${sh.mode=='global'?'die Änderungen':'das Spiel mit neuer Version'}, erstellt einen Pull Request und mergt ihn. Du bekommst eine Mitteilung, wenn es fertig ist.</p>
    <div id="res"></div>
-   <div class="acts"><button class="btn" id="back2">Zurück</button><button class="btn" id="copy">Kopieren</button><button class="btn pri" id="fire">Claude-Code-Sitzung starten</button></div>`;
+   <div class="acts"><button class="btn" id="back2">Zurück</button><button class="btn" id="copy">Kopieren</button><button class="btn pri" id="fire">${blocking()||waiting().length?'In Warteschlange einreihen':'Claude-Code-Sitzung starten'}</button></div>`;
   $('#out').textContent=txt;
 }
 $('#sheet').addEventListener('click',async e=>{
@@ -989,12 +1155,44 @@ async function fireText(txt,job){
     return {ok:false,msg:ERR[c]||(c=='server_unavailable'||c=='upstream_error'?'Claude Code hat nicht geantwortet. Der Auftrag ist eventuell trotzdem gestartet – schau in Claude Code nach, bevor du es erneut versuchst.':'Das hat nicht geklappt'+(c?' ('+esc(c)+')':'')+'.')};
   }
 }
+/* Warteschlange: Aufträge nacheinander. Läuft schon einer, wird eingereiht; pump() startet den nächsten, sobald keiner mehr läuft.
+   Fehler beim Start → Eintrag übersprungen (bleibt sichtbar), weiter mit dem nächsten. Gilt nur, solange die Bibliothek offen ist. */
+const QKEY='nygames.lib.queue.v1',QBLOCK=75*6e4;
+let queue=[];try{const q=JSON.parse(localStorage.getItem(QKEY)||'[]');if(Array.isArray(q))queue=q.filter(x=>x&&typeof x.txt=='string'&&x.job&&typeof x.job=='object'&&typeof x.job.t=='string')}catch(e){}
+const saveQueue=()=>{try{localStorage.setItem(QKEY,JSON.stringify(queue))}catch(e){}};
+const waiting=()=>queue.filter(x=>x.s!='skip');
+/* blockiert die Warteschlange: läuft laut Status, Lauf nicht beendet, höchstens 75 Min (Bibliothek sieht den Abschluss erst nach Neuladen) */
+const blocking=()=>jobs.some(j=>{const st=jobState(j);if(st.s!='run'||st.age>QBLOCK)return false;
+  return !(RUN&&j.sid&&RUN.sid==j.sid&&/COMPLET|FINISH|DONE|IDLE|ENDED|STOPPED|CANCEL/i.test(RUN.status))});
+async function startOrQueue(txt,job){
+  if(!await mcpNS())return {ok:false,none:1,msg:'Direktstart nur in der Claude-App oder auf claude.ai.'};
+  if(blocking()||waiting().length){
+    if(waiting().some(x=>x.job.t==job.t&&x.txt==txt))return {queued:waiting().findIndex(x=>x.job.t==job.t)+1,dup:1};
+    queue.push({txt,job,at:Date.now()});saveQueue();renderJobs();setTimeout(pump,50);return {queued:waiting().length};
+  }
+  return fireText(txt,job);
+}
+let pumping=false;
+async function pump(){
+  if(pumping||document.hidden||blocking())return;
+  const x=waiting()[0];if(!x)return;
+  pumping=true;
+  try{const r=await fireText(x.txt,{...x.job,q:1});
+    if(r.none){pumping=false;return}
+    if(r.ok)queue=queue.filter(y=>y!==x);else{x.s='skip';x.why=r.msg;x.at=Date.now()}
+    saveQueue();renderJobs();
+  }finally{pumping=false}
+  if(!blocking())pump();
+}
 async function fire(btn){
   const res=$('#res'),txt=$('#out').textContent;
   btn.disabled=true;btn.textContent='Wird gestartet …';
   const show=(ok,html)=>{res.innerHTML=`<div class="sent${ok?'':' err'}">${html}</div>`};
-  const r=await fireText(txt,sh.mode=='global'?{id:'',scope:sh.scope,t:SCOPE[sh.scope].t+(isFast()?' (schnell)':'')+': '+sh.wish.trim().slice(0,50),skill:'/global'}:{id:sh.g?sh.g.id:'',t:sh.g?sh.g.t+(isFast()?' verbessern (schnell)':' verbessern'):(isFast()?'Neues Spiel (schnell): ':'Neues Spiel: ')+sh.wish.trim().slice(0,60),skill:sh.g?'/feature':'/gamecreation',known:sh.g?undefined:GAMES.map(g=>g.id)});
+  const r=await startOrQueue(txt,sh.mode=='global'?{id:'',scope:sh.scope,t:SCOPE[sh.scope].t+(isFast()?' (schnell)':'')+': '+sh.wish.trim().slice(0,50),skill:'/global'}:{id:sh.g?sh.g.id:'',t:sh.g?sh.g.t+(isFast()?' verbessern (schnell)':' verbessern'):(isFast()?'Neues Spiel (schnell): ':'Neues Spiel: ')+sh.wish.trim().slice(0,60),skill:sh.g?'/feature':'/gamecreation',known:sh.g?undefined:GAMES.map(g=>g.id)});
   if(r.none){show(false,'<b>Direktstart hier nicht verfügbar.</b><span>Öffne die Bibliothek in der Claude-App oder auf claude.ai, oder kopiere den Auftrag und füge ihn in eine Claude-Code-Sitzung mit dem Repo NYGames ein.</span>');btn.disabled=false;btn.textContent='Claude-Code-Sitzung starten';return}
+  if(r.queued){delete drafts[dkey()];saveDraft();
+    show(true,`<b>${r.dup?'Schon in der Warteschlange':'In die Warteschlange eingereiht'} ✓ (Platz ${r.queued})</b><span>Gerade läuft noch ein Auftrag. Dieser startet automatisch als neue Claude-Code-Sitzung, sobald der laufende fertig ist – solange die Bibliothek geöffnet ist. Reihenfolge und Abbrechen im Reiter „Cloud &amp; Verlauf“.</span>`);
+    btn.textContent='Eingereiht';return}
   if(r.ok){const link=r.link;
     delete drafts[dkey()];saveDraft();
     show(true,`<b>Sitzung gestartet ✓</b><span>Eine neue Claude-Code-Sitzung („⚡ NYGames: Auftrag aus der Spielebibliothek“) arbeitet jetzt daran und schließt mit Pull Request und Merge ab. Je nach Umfang dauert das 10–40 Minuten; Rückfragen beantwortest du in der Sitzung. Bitte nicht doppelt starten.</span><a class="btn pri" style="align-self:flex-start;margin-top:6px" href="${link}">In Claude Code verfolgen</a>`);
@@ -1057,14 +1255,27 @@ function renderJobs(){
     +dr.map(([k,v],i)=>{const g=GAMES.find(x=>x.id==k);return `<div class="ditem">${ic(g,'dd'+i)}<div><strong>${g?esc(g.t)+' verbessern':k=='_global'?'Globaler Auftrag':'Neues Spiel'}</strong><small class="why">Entwurf: ${esc(v.trim())}</small></div><button class="act" data-draft="${esc(k)}">Weiter ›</button></div>`}).join('');
   const doneH=done.map(({j,st},i)=>`<a class="ditem" href="${BASE+st.g.u}">${ic(st.g,'dn'+i)}<div><strong>${esc(st.g.t)} ${esc(vlab(st.g))}</strong><small class="why">${esc(st.lg?st.lg.t:'Aktualisiert')}</small><small>fertig ${fullTime(st.g.up)} · dein Auftrag</small></div></a>`).join('')
     +extra.slice(0,3).map(({g,l},i)=>`<a class="ditem" href="${BASE+g.u}">${icon(g,'dx'+i)}<div><strong>${esc(g.t)} ${l.v&&l.v!='–'?'v'+esc(l.v):''}</strong><small class="why">${esc(l.t)}</small><small>${fullTime(l.at)}</small></div></a>`).join('');
-  el.innerHTML=`<div class="dhead"><h3>Aufträge an Claude Code</h3><div class="dstat"><span><i class="i-run"></i>${run.length} läuft</span><span><i class="i-open"></i>${nOpen} offen</span><span><i class="i-done"></i>${nDone} erledigt</span></div></div>
+  const W=waiting(),SK=queue.filter(x=>x.s=='skip'),blk=blocking();
+  const wqH=queue.length?`<div class="wq"><b><i class="i-wait" style="width:9px;height:9px;border-radius:50%;display:inline-block"></i>Warteschlange · ${W.length} ${W.length==1?'wartet':'warten'}${SK.length?` · ${SK.length} übersprungen`:''}${W.length?`<button class="btn" id="wqGo">${blk?'Nächsten jetzt starten':'Jetzt starten'}</button>`:''}</b>
+    <ol>${queue.map((x,i)=>{const g=GAMES.find(y=>y.id==x.job.id),wi=W.indexOf(x);return `<li class="${x.s=='skip'?'skip':''}"><span class="qn">${x.s=='skip'?'!':wi+1}</span>${g?icon(g,'wq'+i):plusSvg}<div><strong>${esc(x.job.t)}</strong><small>${x.s=='skip'?'übersprungen: '+esc(x.why||'Start fehlgeschlagen'):wi==0?(blk?'startet, sobald der laufende Auftrag fertig ist':'startet gleich'):'eingereiht '+when(new Date(x.at).toISOString())}</small></div>
+      ${x.s=='skip'?`<button data-wq="retry" data-i="${i}" aria-label="Erneut einreihen">↻</button>`:wi>0?`<button data-wq="up" data-i="${i}" aria-label="Nach vorn">↑</button>`:''}<button data-wq="del" data-i="${i}" aria-label="Aus der Warteschlange nehmen">✕</button></li>`}).join('')}</ol>
+    <small style="color:var(--mute);font-size:12.5px">Nacheinander, automatisch, solange die Bibliothek geöffnet ist. Ein laufender Auftrag blockiert höchstens 75 Min; Fehler beim Start werden übersprungen.</small></div>`:'';
+  el.innerHTML=`<div class="dhead"><h3>Aufträge an Claude Code</h3><div class="dstat"><span><i class="i-run"></i>${run.length} läuft</span>${W.length?`<span><i class="i-wait"></i>${W.length} wartet</span>`:''}<span><i class="i-open"></i>${nOpen} offen</span><span><i class="i-done"></i>${nDone} erledigt</span></div></div>
    <div class="dash">
     <section class="dcol"><b><i class="dstat i-run" style="width:9px;height:9px;border-radius:50%"></i>Läuft gerade<em>${run.length}</em></b>${runH||'<div class="none">Gerade arbeitet keine Sitzung. Starte einen Auftrag mit ✎ oder „Neues Spiel“.</div>'}</section>
     <section class="dcol"><b><i class="i-open" style="width:9px;height:9px;border-radius:50%;display:inline-block"></i>Noch offen<em>${nOpen}</em></b>${openH||'<div class="none">Nichts offen.</div>'}</section>
     <section class="dcol"><b><i class="i-done" style="width:9px;height:9px;border-radius:50%;display:inline-block"></i>Schon erledigt<em>${nDone}</em></b>${doneH||'<div class="none">Noch nichts abgeschlossen.</div>'}</section>
-   </div><small style="color:var(--mute);font-size:12.5px">Status aus deinen Aufträgen, dem letzten Lauf der geplanten Aufgabe und dieser Bibliotheksversion · alle Läufe auch in Claude Code unter „Geplant“ → „NYGames: Auftrag aus der Spielebibliothek“.</small>`;
+   </div>${wqH}<small style="color:var(--mute);font-size:12.5px">Status aus deinen Aufträgen, dem letzten Lauf der geplanten Aufgabe und dieser Bibliotheksversion · alle Läufe auch in Claude Code unter „Geplant“ → „NYGames: Auftrag aus der Spielebibliothek“.</small>`;
 }
-$('#jobs').addEventListener('click',e=>{const b=e.target.closest('[data-draft]');if(!b)return;e.preventDefault();const k=b.dataset.draft;openSheet(k=='_new'?'new':k=='_global'?'global':'edit',k[0]=='_'?null:GAMES.find(g=>g.id==k))});
+$('#jobs').addEventListener('click',e=>{
+  if(e.target.id=='wqGo'){const x=waiting()[0];if(!x)return;e.target.disabled=true;e.target.textContent='Wird gestartet …';
+    fireText(x.txt,{...x.job,q:1}).then(r=>{if(r.ok)queue=queue.filter(y=>y!==x);else if(!r.none){x.s='skip';x.why=r.msg}saveQueue();renderJobs()});return}
+  const w=e.target.closest('[data-wq]');if(w){const i=+w.dataset.i,x=queue[i];if(!x)return;
+    if(w.dataset.wq=='del')queue.splice(i,1);
+    else if(w.dataset.wq=='retry'){delete x.s;delete x.why;queue.splice(i,1);queue.push(x)}
+    else if(w.dataset.wq=='up'){const W=waiting(),k=W.indexOf(x);if(k>0){const j=queue.indexOf(W[k-1]);queue[i]=W[k-1];queue[j]=x}}
+    saveQueue();renderJobs();if(st.tab=='cloud')renderQueue();setTimeout(pump,50);return}
+  const b=e.target.closest('[data-draft]');if(!b)return;e.preventDefault();const k=b.dataset.draft;openSheet(k=='_new'?'new':k=='_global'?'global':'edit',k[0]=='_'?null:GAMES.find(g=>g.id==k))});
 async function pollRun(){
   const m=await mcpNS();if(!m)return;
   try{const r=await m.callTool(CCR,'list_triggers',{limit:50});
@@ -1083,7 +1294,15 @@ function themeBtn(){const c=window.THEME?THEME.get():'dark',b=$('#themeBtn');b.i
 $('#themeBtn').addEventListener('click',()=>{if(window.THEME){THEME.set(TH_NEXT[THEME.get()]);themeBtn()}});
 themeBtn();
 setTab(location.hash=='#cloud'?'cloud':st.tab);render();renderJobs();
-if(jobs.some(j=>Date.now()-j.at<3*36e5)){pollRun();setInterval(()=>{if(!document.hidden&&jobs.some(j=>jobState(j).s=='run'))pollRun()},6e4)}
+if(jobs.some(j=>Date.now()-j.at<3*36e5))pollRun().then(pump);else pump();
+setInterval(()=>{if(document.hidden)return;if(jobs.some(j=>jobState(j).s=='run'))pollRun().then(pump);else pump()},6e4);
+/* Spielzeit: Rückkehr in die Bibliothek beendet die Sitzung, dann Daumen-Abfrage */
+playEnd(true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(play.cur){play.cur.hid=1;savePlay()}}else{playEnd();pump()}});
+addEventListener('pageshow',e=>{if(e.persisted)playEnd(true)});
+$('#rate').addEventListener('click',e=>{const b=e.target.closest('[data-rate]');if(!b||!play.ask)return;
+  const m=/:(\d)$/.exec(b.dataset.rate);if(m)setStars(play.ask.id,+m[1]);
+  play.ask=null;savePlay();$('#rate').hidden=true;list();if(st.tab=='cloud')renderCloud()});
 setInterval(()=>{if(!document.hidden){renderJobs();if(!qArm)renderCloud()}},3e4);
 sampler();
 }
